@@ -1,256 +1,2668 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>دار النشر | متجر الكتب الإلكتروني</title>
-<meta name="description" content="متجر كتب إلكتروني متصل بنظام دفترة" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المحرر الاحترافي الشامل - M&H</title>
+  <meta name="description"
+    content="منصة M&H Editor Pro الشاملة لتصميم وتنسيق الامتحانات والمستندات التعليمية. ابتكار أوراق البابل شيت (Bubble Sheet) الاحترافية، إنشاء بنوك الأسئلة، وتوليد اختبارات ذكية باستخدام مساعد الذكاء الاصطناعي مجاناً." />
+  <meta name="keywords"
+    content="M&H Editor Pro, بابل شيت, تصميم امتحانات, بنك الأسئلة, محرر اختبارات, MCQ, أسئلة مقالية, ذكاء اصطناعي تعليمي, تنسيق مستندات وورد, نماذج اختبارات جامعية, Bubble sheet maker" />
+    <!-- إثبات ملكية المطور -->
+  <meta name="author" content="Eyad EL-ALFEY" />
+  <meta name="creator" content="Eyad EL-ALFEY" />
+  <meta name="publisher" content="Eyad EL-ALFEY" />
+  <meta name="copyright" content="جميع الحقوق محفوظة للمطور Eyad EL-ALFEY © 2026" />
+  
+  <!-- تعديل طفيف في الوصف لإجبار جوجل على قراءة اسم المطور -->
+  <meta property="og:description" content="منصة M&H Editor Pro الشاملة، من تطوير وهندسة Eyad EL-ALFEY. قم بتصميم امتحاناتك، تنسيق أوراق البابل شيت، وتوليد الأسئلة الذكية باحترافية." />
+  <meta name="application-name" content="M&H Editor Pro by Eyad EL-ALFEY" />
 
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="M&H Editor Pro | المحرر الاحترافي الشامل للامتحانات" />
+  <meta property="og:description"
+    content="قم بتصميم امتحاناتك، تنسيق أوراق البابل شيت، وتوليد الأسئلة الذكية في مكان واحد وبشكل احترافي متوافق مع معايير الجامعات." />
+  <meta property="og:image" content="icon.png" />
+  <meta property="og:url" content="https://editorpro-blush.vercel.app/" />
+  <meta property="og:type" content="website" />
 
-<!-- Firebase SDK -->
-<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
-
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          navy: { 700: '#12213F', 800: '#0C1830', 900: '#080F1F' },
-          sky: { 50: '#F0F9FF', 100: '#E0F2FE', 200: '#BAE6FD', 600: '#0284C7' },
-          orange: { 400: '#FB923C', 500: '#F97316', 600: '#EA580C' },
-          purple: { 200: '#E9D5FF', 500: '#A855F7' }
-        },
-        fontFamily: {
-          display: ['"Tajawal"', 'sans-serif'],
-          body: ['"Tajawal"', 'sans-serif'],
-        },
-      },
-    },
-  };
-</script>
-
-<link rel="stylesheet" href="style.css" />
+  <meta name="google-site-verification" content="Vo4o3ZiK1YA8QamVVtArlJiCXuZ6oZsACXX55Oscwec" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700;900&family=Almarai:wght@400;700;800&family=Readex+Pro:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#6366f1" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/polyfill/3.104.0/polyfill.min.js"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 
-<body class="bg-sky-50 text-navy-800 font-body antialiased selection:bg-orange-500 selection:text-white">
+<body>
+  <!-- الناف بار العلوي العصري -->
+  <nav class="top-navbar">
+    <div class="nav-right" style="position: relative">
+      <!-- أزرار الضيوف (تختفي عند تسجيل الدخول) -->
+      <div id="guestNavButtons" style="display: flex; gap: 12px">
+        <button class="nav-btn btn-outline" onclick="openLoginModal()">
+          تسجيل الدخول
+        </button>
+        <button class="nav-btn btn-primary" onclick="openSignupModal()">
+          إنشاء حساب
+        </button>
+      </div>
 
-  <!-- شريط التنقل العلوي -->
-  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-sky-100 shadow-sm">
-    <div class="max-w-6xl mx-auto px-5 md:px-8">
-      <div class="flex items-center justify-between h-20">
-        <a href="#" class="flex items-center gap-2 shrink-0">
-          <span class="font-display text-2xl font-black tracking-tight text-navy-800">دار النشر</span>
-          <span class="w-2 h-2 rounded-full bg-orange-500"></span>
-        </a>
+      <div class="f-profile-wrapper" style="display: none">
+        <button class="f-profile-btn" onclick="toggleCustomDropdown('profileDropdownMenu')">
+          <div class="f-avatar">
+            <i class="bx bx-user"></i>
+            <span class="f-online-dot"></span>
+          </div>
+          <span>حسابي</span>
+          <i class="bx bx-chevron-down arrow"></i>
+        </button>
 
-        <nav class="hidden lg:flex items-center gap-8 font-bold text-navy-700">
-          <button class="nav-link filter-btn" data-category="الكل">المتجر</button>
-          <a href="#about" class="nav-link">من نحن</a>
-          <a href="#faq" class="nav-link">الأسئلة الشائعة</a>
-          <a href="#help" class="nav-link">حل المشكلات</a>
-          <a href="#contact" class="nav-link">تواصل معنا</a>
-        </nav>
+        <div id="profileDropdownMenu" class="f-profile-glass-menu" style="display: none">
+          <div class="f-profile-header">
+            <div class="f-profile-avatar-large">
+              <i class="bx bx-user-circle"></i>
+            </div>
+            <div class="f-profile-info">
+              <h4 id="userNameDisplay">جاري التحميل...</h4>
+              <p id="userEmailDisplay">...</p>
+            </div>
+          </div>
 
-        <div class="flex items-center gap-4">
-          <button id="cart-toggle" type="button" class="relative bg-sky-100 hover:bg-sky-200 text-navy-800 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-105">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12L4 3H2" /><circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" /></svg>
-            <span id="cart-count" class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-orange-500 text-white text-[12px] font-black flex items-center justify-center shadow-md border-2 border-white">0</span>
+          <div class="f-profile-stats-grid">
+            <div class="f-stat-box">
+              <i class="bx bx-devices"></i>
+              <div>
+                <span>الأجهزة النشطة</span>
+                <strong id="activeDevicesDisplay">...</strong>
+              </div>
+            </div>
+            <div class="f-stat-box highlight-vip">
+              <i class="bx bx-crown"></i>
+              <div>
+                <span>نهاية الاشتراك</span>
+                <strong id="vipEndDateDisplay">...</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="f-menu-divider"></div>
+
+          <div class="f-profile-actions">
+            <button onclick="changePassword()" class="f-p-btn">
+              <i class="bx bx-key"></i> تغيير الباسورد
+            </button>
+            <button id="adminPanelBtn" onclick="
+                  document.getElementById('adminModal').style.display = 'flex';
+                  closeCustomDropdown('profileDropdownMenu');
+                " class="f-p-btn f-admin-btn" style="display: none">
+              <i class="bx bx-shield-quarter"></i> الإدارة
+            </button>
+          </div>
+
+          <div class="f-menu-divider"></div>
+
+          <div class="f-cloud-history">
+            <div class="f-history-title">
+              <i class="bx bx-cloud-download"></i> سجل المستندات السحابي
+            </div>
+            <div id="cloudDocsList" class="f-history-list"></div>
+          </div>
+
+          <div class="f-menu-divider"></div>
+
+          <div class="f-profile-danger-zone">
+            <button onclick="logoutUser()" class="f-p-btn f-logout-btn">
+              <i class="bx bx-log-out"></i> تسجيل خروج
+            </button>
+            <button onclick="deleteAccount()" class="f-p-btn f-delete-btn">
+              <i class="bx bx-trash"></i> حذف الحساب
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-center">
+      <img src="icon.png" alt="شعار المحرر" style="width: 35px; height: 35px; border-radius: 8px" />
+      <h2 style="
+            margin: 0;
+            font-weight: 900;
+            font-size: 20px;
+            font-family: &quot;Arial Black&quot;, Impact, sans-serif;
+            background: linear-gradient(
+              135deg,
+              var(--primary-color),
+              var(--accent-color)
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+          ">
+        M&H EDITOR PRO
+      </h2>
+      <button class="theme-toggle" onclick="toggleTheme()" title="تبديل الوضع الداكن/المضيء">
+        🌙
+      </button>
+    </div>
+
+    <div class="nav-left">
+      <button class="nav-btn btn-ai" onclick="requireVIP('ai', null)">
+        ✨ AI
+      </button>
+      <button class="nav-btn btn-vip" onclick="openVIPModalManual()">
+        👑 VIP
+      </button>
+    </div>
+  </nav>
+
+  <div class="settings-dock">
+    <button class="dock-item" onclick="toggleFloatingPanel('generalSettingsPanel')" title="التنسيق العام للمستند">
+      🎨
+    </button>
+    <button class="dock-item" onclick="toggleFloatingPanel('examSettingsPanel')" title="هندسة الترويسة العلوية">
+      🏛️
+    </button>
+    <button class="dock-item" onclick="toggleFloatingPanel('questionSettingsPanel')" title="التحكم في بنيوية الأسئلة">
+      📝
+    </button>
+
+    <div class="dock-divider"></div>
+    <button class="dock-item" onclick="toggleFloatingPanel('compactBubblePanel')" title="نظام البابل شيت المضغوط">
+      📄
+    </button>
+    <button class="dock-item" onclick="toggleFloatingPanel('multiModelSettingsPanel')" title="توليد النماذج المتعددة">
+      🔀
+    </button>
+    <button class="dock-item" onclick="toggleFloatingPanel('bubbleSettingsPanel')" title="تنسيقات ومحاذاة البابل شيت">
+      ⭕
+    </button>
+    <button class="dock-item" onclick="toggleFloatingPanel('bubbleHeaderSettingsPanel')"
+      title="تخصيص ترويسة البابل شيت">
+      📋
+    </button>
+    <div class="dock-divider"></div>
+    <button class="dock-item btn-dock-danger" onclick="document.getElementById('confirmModal').style.display = 'flex'"
+      title="مسودة جديدة (مسح الكل)">
+      🗑️
+    </button>
+  </div>
+
+  <div id="printBorderOverlay" class="print-border-overlay"></div>
+
+  <div id="imageToolbar" class="image-toolbar">
+    <div style="
+          font-size: 11px;
+          color: #64748b;
+          font-weight: bold;
+          margin-bottom: 2px;
+        ">
+      تنسيق وحجم الصورة
+    </div>
+    <div class="toolbar-row">
+      <button type="button" onclick="alignImage('right')">➡️ يمين</button>
+      <button type="button" onclick="alignImage('center')">↔️ وسط</button>
+      <button type="button" onclick="alignImage('left')">⬅️ يسار</button>
+    </div>
+    <div class="toolbar-row" style="margin-top: 5px">
+      <button type="button" onclick="resizeImage('30%', 'auto')">S</button>
+      <button type="button" onclick="resizeImage('60%', 'auto')">M</button>
+      <button type="button" onclick="resizeImage('100%', 'auto')">L</button>
+    </div>
+    <div class="toolbar-row" style="
+          margin-top: 8px;
+          background: #f1f5f9;
+          padding: 6px;
+          border-radius: 6px;
+          gap: 10px;
+        ">
+      <div style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+          ">
+        <span style="
+              font-size: 10px;
+              font-weight: bold;
+              color: var(--primary-color);
+            ">العرض (Width)</span>
+        <div style="display: flex; gap: 4px; margin-top: 4px">
+          <button type="button" onclick="adjustImageSize('width', 20)" style="background: #10b981; color: white">
+            +
+          </button>
+          <button type="button" onclick="adjustImageSize('width', -20)" style="background: #ef4444; color: white">
+            -
+          </button>
+        </div>
+      </div>
+      <div style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+          ">
+        <span style="
+              font-size: 10px;
+              font-weight: bold;
+              color: var(--primary-color);
+            ">الطول (Height)</span>
+        <div style="display: flex; gap: 4px; margin-top: 4px">
+          <button type="button" onclick="adjustImageSize('height', 20)" style="background: #10b981; color: white">
+            +
+          </button>
+          <button type="button" onclick="adjustImageSize('height', -20)" style="background: #ef4444; color: white">
+            -
           </button>
         </div>
       </div>
     </div>
-  </header>
-
-  <!-- القسم العلوي (سلايدر ديناميكي مربوط بدفترة) -->
-  <section class="bg-sky-50 pt-12 pb-24 overflow-hidden relative" id="hero-section">
-    <div class="absolute top-10 right-10 w-64 h-64 bg-sky-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob"></div>
-    <div class="absolute top-10 left-10 w-64 h-64 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000"></div>
-
-    <div class="max-w-6xl mx-auto px-5 md:px-8 relative z-10">
-      <div id="hero-slider-container" class="relative min-h-[450px]">
-          <!-- سيتم حقن الكتب هنا من الجافاسكريبت -->
-          <div class="flex items-center justify-center h-[450px]"><div class="text-orange-500 font-bold text-xl">جاري تحميل أحدث الإصدارات...</div></div>
-      </div>
-      
-      <div class="flex justify-center gap-4 mt-8 relative z-20">
-        <button id="slider-prev" class="w-12 h-12 rounded-full bg-white border-2 border-sky-200 text-navy-800 flex items-center justify-center hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all font-bold text-2xl shadow-sm leading-none">&rarr;</button>
-        <button id="slider-next" class="w-12 h-12 rounded-full bg-white border-2 border-sky-200 text-navy-800 flex items-center justify-center hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all font-bold text-2xl shadow-sm leading-none">&larr;</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- تصنيفات شبابية -->
-  <section class="max-w-6xl mx-auto px-5 md:px-8 -mt-8 relative z-20">
-    <div class="bg-white p-4 rounded-full shadow-lg border border-sky-100 flex items-center justify-center gap-3 md:gap-6 flex-wrap">
-      <button class="filter-btn font-bold px-6 py-2 rounded-full hover:bg-sky-100 text-navy-800 transition active-filter" data-category="الكل">⭐ الكل</button>
-      <button class="filter-btn font-bold px-6 py-2 rounded-full hover:bg-sky-100 text-navy-800 transition" data-category="روايات">📚 روايات</button>
-      <button class="filter-btn font-bold px-6 py-2 rounded-full hover:bg-sky-100 text-navy-800 transition" data-category="تاريخ">📜 تاريخ</button>
-      <button class="filter-btn font-bold px-6 py-2 rounded-full hover:bg-sky-100 text-navy-800 transition" data-category="فلسفة">🧠 فلسفة</button>
-      <button class="filter-btn font-bold px-6 py-2 rounded-full hover:bg-sky-100 text-navy-800 transition" data-category="أطفال">🎨 أطفال</button>
-    </div>
-  </section>
-
-  <!-- شبكة الكتب -->
-  <main>
-    <section id="latest-releases" class="max-w-6xl mx-auto px-5 md:px-8 py-20">
-      <div class="flex items-end justify-between mb-12">
-        <h2 class="font-display text-4xl font-black text-navy-800 relative inline-block">
-          تصفح المتجر
-          <span class="absolute -bottom-2 right-0 w-1/2 h-2 bg-orange-400 rounded-full"></span>
-        </h2>
-      </div>
-
-      <div id="products-loading" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
-      </div>
-      
-      <div id="products-grid" class="hidden grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 items-start pb-10"></div>
-    </section>
-  </main>
-
-  <!-- قسم من نحن -->
-  <section id="about" class="bg-white py-20">
-    <div class="max-w-4xl mx-auto px-5 md:px-8 text-center">
-      <span class="text-orange-500 font-bold text-lg mb-2 block">قصتنا</span>
-      <h2 class="font-display text-4xl font-black text-navy-800 mb-6">دار النشر المستقلة</h2>
-      <p class="text-xl text-navy-700/80 leading-relaxed font-medium">
-        نؤمن بأن الكتاب هو الجسر الذي يربط بين الثقافات، ونسعى دائماً لدعم المواهب الشابة وتوفير تجربة قراءة استثنائية من خلال انتقاء أفضل العناوين وتوفيرها بأسعار في متناول الجميع، مع ضمان جودة الطباعة وسرعة التوصيل.
-      </p>
-    </div>
-  </section>
-
-  <!-- الأسئلة الشائعة -->
-  <section id="faq" class="py-20 bg-sky-50">
-    <div class="max-w-3xl mx-auto px-5 md:px-8">
-      <h2 class="font-display text-4xl font-black text-navy-800 mb-10 text-center">الأسئلة الشائعة</h2>
-      <div class="space-y-4">
-        <details class="bg-white p-5 rounded-2xl shadow-sm border-2 border-transparent hover:border-sky-200 group cursor-pointer transition-all">
-          <summary class="font-black text-navy-800 text-xl outline-none flex justify-between items-center">
-            كم يستغرق توصيل الطلبات؟
-            <span class="bg-sky-100 text-sky-600 w-8 h-8 rounded-full flex items-center justify-center group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
-          </summary>
-          <p class="text-navy-700 font-medium mt-4 pt-4 border-t border-sky-100">يتم شحن الطلبات خلال 24 ساعة، ويستغرق التوصيل داخل القاهرة والجيزة من يوم إلى يومين، وباقي المحافظات من 3 إلى 5 أيام عمل.</p>
-        </details>
-        <details class="bg-white p-5 rounded-2xl shadow-sm border-2 border-transparent hover:border-sky-200 group cursor-pointer transition-all">
-          <summary class="font-black text-navy-800 text-xl outline-none flex justify-between items-center">
-            هل يمكنني استرجاع أو استبدال الكتاب؟
-            <span class="bg-sky-100 text-sky-600 w-8 h-8 rounded-full flex items-center justify-center group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
-          </summary>
-          <p class="text-navy-700 font-medium mt-4 pt-4 border-t border-sky-100">نعم، يمكنك استرجاع أو استبدال الكتاب خلال 14 يوماً من الاستلام بشرط أن يكون بحالته الأصلية.</p>
-        </details>
-        <details class="bg-white p-5 rounded-2xl shadow-sm border-2 border-transparent hover:border-sky-200 group cursor-pointer transition-all">
-          <summary class="font-black text-navy-800 text-xl outline-none flex justify-between items-center">
-            ما هي طرق الدفع المتاحة؟
-            <span class="bg-sky-100 text-sky-600 w-8 h-8 rounded-full flex items-center justify-center group-open:rotate-45 transition-transform text-2xl leading-none">+</span>
-          </summary>
-          <p class="text-navy-700 font-medium mt-4 pt-4 border-t border-sky-100">نوفر حالياً خدمة الدفع نقداً عند الاستلام (Cash on Delivery) لضمان راحة عملائنا وثقتهم.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- حل المشكلات -->
-  <section id="help" class="bg-navy-900 py-20 relative overflow-hidden">
-    <div class="max-w-6xl mx-auto px-5 md:px-8 relative z-10">
-      <h2 class="font-display text-4xl font-black text-white mb-12 text-center">واجهتك مشكلة؟</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-navy-800/80 backdrop-blur border border-navy-700 p-8 rounded-3xl hover:-translate-y-2 transition-transform">
-          <div class="text-4xl mb-4">🚚</div>
-          <h3 class="font-black text-orange-400 text-2xl mb-3">تأخر الطلب</h3>
-          <p class="text-sky-100/80 font-medium">زودنا برقم الفاتورة عبر الواتساب وسنقوم بمتابعة المندوب فوراً.</p>
-        </div>
-        <div class="bg-navy-800/80 backdrop-blur border border-navy-700 p-8 rounded-3xl hover:-translate-y-2 transition-transform">
-          <div class="text-4xl mb-4">📦</div>
-          <h3 class="font-black text-purple-400 text-2xl mb-3">كتاب تالف أو خاطئ</h3>
-          <p class="text-sky-100/80 font-medium">صور الكتاب وأرسله لنا وسنقوم بإرسال نسخة جديدة مجاناً واستلام الخاطئة.</p>
-        </div>
-        <div class="bg-navy-800/80 backdrop-blur border border-navy-700 p-8 rounded-3xl hover:-translate-y-2 transition-transform">
-          <div class="text-4xl mb-4">✍️</div>
-          <h3 class="font-black text-sky-400 text-2xl mb-3">تعديل بيانات الشحن</h3>
-          <p class="text-sky-100/80 font-medium">تواصل معنا هاتفياً خلال 12 ساعة من تسجيل الطلب لتعديل العنوان أو الهاتف.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- تواصل معنا -->
-  <section id="contact" class="py-20 bg-white">
-    <div class="max-w-4xl mx-auto px-5 md:px-8">
-      <div class="bg-sky-50 p-8 md:p-12 rounded-3xl grid grid-cols-1 md:grid-cols-2 gap-12 items-center border border-sky-100">
-        <div>
-          <h2 class="font-display text-4xl font-black text-navy-800 mb-6">ابقى على تواصل</h2>
-          <ul class="space-y-6 text-navy-800 font-bold text-lg">
-            <li class="flex items-center gap-4"><span class="bg-white w-12 h-12 rounded-full flex items-center justify-center shadow-sm text-2xl">📍</span> القاهرة، مصر</li>
-            <li class="flex items-center gap-4"><span class="bg-white w-12 h-12 rounded-full flex items-center justify-center shadow-sm text-2xl">📞</span> 010XXXXXXXX</li>
-            <li class="flex items-center gap-4"><span class="bg-white w-12 h-12 rounded-full flex items-center justify-center shadow-sm text-2xl">✉️</span> info@dar-alnasher.com</li>
-          </ul>
-        </div>
-        <form onsubmit="event.preventDefault(); alert('تم الإرسال بنجاح!');" class="space-y-4 bg-white p-6 rounded-2xl shadow-sm border border-sky-100">
-          <input type="text" required placeholder="الاسم بالكامل" class="w-full bg-sky-50 border-none p-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 font-bold text-navy-800">
-          <input type="text" required placeholder="رقم الهاتف أو الإيميل" class="w-full bg-sky-50 border-none p-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 font-bold text-navy-800">
-          <textarea rows="3" required placeholder="رسالتك..." class="w-full bg-sky-50 border-none p-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 resize-none font-bold text-navy-800"></textarea>
-          <button type="submit" class="bg-orange-500 text-white font-black text-lg px-6 py-4 rounded-xl hover:bg-orange-600 transition w-full shadow-lg shadow-orange-500/30">إرسال الرسالة</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <footer class="bg-navy-900 text-sky-100/70 border-t border-navy-700 text-center py-8">
-    <p class="text-sm font-bold">&copy; 2026 جميع الحقوق محفوظة لدار النشر. يتم إدارة المتجر بواسطة نظام دفترة.</p>
-  </footer>
-
-  <!-- السلة (Cart Panel) -->
-  <div id="cart-overlay" class="cart-overlay" hidden></div>
-  <aside id="cart-panel" class="cart-panel" role="dialog" aria-modal="true" hidden>
-    <div class="flex items-center justify-between px-6 py-6 border-b border-sky-100">
-      <h2 class="font-display text-2xl font-black text-navy-800">السلة</h2>
-      <button id="cart-close" type="button" class="bg-sky-100 text-navy-800 w-10 h-10 rounded-full font-bold hover:bg-orange-500 hover:text-white transition-colors text-xl leading-none">&times;</button>
-    </div>
-    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-4 space-y-6"></div>
-    <div id="cart-footer" class="border-t border-sky-100 px-6 py-6 space-y-4 bg-white">
-      <div class="flex items-center justify-between font-display text-xl font-black text-navy-800">
-        <span>الإجمالي</span><span id="cart-total" class="text-orange-500">0 ج.م</span>
-      </div>
-      <button id="checkout-open" type="button" class="w-full bg-navy-800 hover:bg-navy-900 text-white font-black text-lg py-4 rounded-xl transition-colors shadow-lg">
-        إتمام الطلب
-      </button>
-    </div>
-  </aside>
-
-  <!-- تأكيد الطلب (Checkout Modal) -->
-  <div id="checkout-overlay" class="cart-overlay" hidden></div>
-  <div id="checkout-modal" class="checkout-modal" role="dialog" aria-modal="true" hidden>
-    <div class="flex items-center justify-between px-6 py-6 border-b border-sky-100">
-      <h2 class="font-display text-2xl font-black text-navy-800">تأكيد الطلب</h2>
-      <button id="checkout-close" type="button" class="bg-sky-100 text-navy-800 w-10 h-10 rounded-full font-bold hover:bg-orange-500 hover:text-white transition-colors text-xl leading-none">&times;</button>
-    </div>
-    <form id="checkout-form" class="px-6 py-6 space-y-5 overflow-y-auto bg-white">
-      <div>
-        <label class="block text-sm font-bold text-navy-700 mb-1">الاسم بالكامل</label>
-        <input id="customer-name" name="name" type="text" required placeholder="محمد أحمد" class="w-full bg-sky-50 border-none p-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 font-bold text-navy-800" />
-      </div>
-      <div>
-        <label class="block text-sm font-bold text-navy-700 mb-1">رقم الهاتف</label>
-        <input id="customer-phone" name="phone" type="tel" required placeholder="010XXXXXXXX" class="w-full bg-sky-50 border-none p-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 font-bold text-navy-800" />
-      </div>
-      <div>
-        <label class="block text-sm font-bold text-navy-700 mb-1">عنوان التوصيل بالتفصيل</label>
-        <textarea id="customer-address" name="address" required rows="3" placeholder="المحافظة، المدينة، اسم الشارع، رقم العمارة" class="w-full bg-sky-50 border-none p-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 resize-none font-bold text-navy-800"></textarea>
-      </div>
-      
-      <p id="checkout-status" class="hidden text-sm font-bold"></p>
-      <button id="checkout-submit" type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-black text-lg py-4 rounded-xl transition-colors mt-2 shadow-lg shadow-orange-500/30">
-        تأكيد وإرسال الطلب
-      </button>
-    </form>
   </div>
 
-  <div id="toast" class="toast" hidden></div>
-  <script src="app.js"></script>
+  <div id="wordPrintModal" class="word-print-modal">
+    <div class="word-sidebar">
+      <div style="
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+          ">
+        <h2 style="margin: 0; font-size: 24px; color: var(--primary-color)">
+          معاينة الطباعة الاحترافية
+        </h2>
+        <p style="color: #64748b; font-size: 13px; margin-top: 5px">
+          جاهز للتصدير بنفس التنسيق المعروض
+        </p>
+      </div>
+      <button class="word-btn btn-print" onclick="window.print()">
+        <span style="font-size: 20px">🖨️</span> طباعة المستند الآن
+      </button>
+      <div class="print-warning-note">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+        </svg>
+        <span><strong>ملحوظة هامة:</strong> قد يقوم المتصفح بإضافة ورقة بيضاء
+          زائدة في النهاية. يُرجى الانتباه وتحديد أرقام الصفحات المطلوبة فقط
+          أثناء الحفظ.</span>
+      </div>
+      <button style="margin-bottom: 305px !important" class="word-btn btn-close" onclick="closeWordPrint()">
+        <span style="font-size: 20px">🔙</span> العودة للمحرر
+      </button>
+    </div>
+    <div class="word-preview-area" id="wordPrintPreviewArea"></div>
+  </div>
+
+  <div class="setup-container" id="setupContainer">
+    <div class="tabs">
+      <button id="btnTabQuestions" class="tab-btn active" onclick="switchTab('questions', this)">
+        📝 بنك الأسئلة الشامل
+      </button>
+      <button id="btnTabClassrooms" class="tab-btn" onclick="switchTab('classrooms', this)">
+        👨‍🏫 فصولي وطلابي
+      </button>
+      <!-- <button class="tab-btn" id="btnTabBooklet" onclick="switchTab('booklet', this)">
+        <i class='bx bx-book-open'></i> صانع الملازم
+      </button> -->
+      <button id="btnTabText" class="tab-btn" onclick="switchTab('text', this)">
+        📄 محرر النصوص والمستندات
+      </button>
+    </div>
+    <div id="questionsTab" class="input-section active">
+      <!-- شريط التحكم المستقبلي (يجمع كل شيء في سطر واحد أنيق) -->
+      <div class="futuristic-control-bar">
+        <!-- أزرار التراجع والتقدم -->
+        <div class="f-undo-redo-group">
+          <button class="f-action-btn" onclick="execUndo()" title="تراجع">
+            <i class="bx bx-undo"></i>
+          </button>
+          <button class="f-action-btn" onclick="execRedo()" title="إعادة">
+            <i class="bx bx-redo"></i>
+          </button>
+        </div>
+
+        <!-- مجموعة القوائم المنسدلة الذكية -->
+        <div class="f-dropdowns-group">
+          <!-- 1. قائمة أنظمة التنسيق -->
+          <div class="f-dropdown-container">
+            <button class="f-main-drop-btn sys-btn" onclick="toggleCustomDropdown('systemMenu')">
+              <i class="bx bx-slider-alt"></i> <span>أنظمة التنسيق</span>
+              <i class="bx bx-chevron-down arrow"></i>
+            </button>
+            <div id="systemMenu" class="f-glass-menu" style="display: none">
+              <button onclick="
+                    setQuestionSystem('arabic');
+                    closeCustomDropdown('systemMenu');
+                  ">
+                <span style="font-size: 16px">🇸🇦</span> النظام العربي المطور
+              </button>
+              <button onclick="
+                    setQuestionSystem('foreign');
+                    closeCustomDropdown('systemMenu');
+                  ">
+                <span style="font-size: 16px">🇬🇧</span> نظام اللغات (LTR)
+              </button>
+              <button onclick="
+                    setQuestionSystem('science');
+                    closeCustomDropdown('systemMenu');
+                  ">
+                <span style="font-size: 16px">⚛️</span> النظام العلمي
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. قائمة العمليات الذكية -->
+          <div class="f-dropdown-container">
+            <button class="f-main-drop-btn tools-btn" onclick="toggleCustomDropdown('smartToolsMenu')">
+              <i class="bx bx-magic-wand"></i> <span>العمليات الذكية</span>
+              <i class="bx bx-chevron-down arrow"></i>
+            </button>
+            <div id="smartToolsMenu" class="f-glass-menu" style="display: none">
+
+              <button onclick="
+                    showAnalytics();
+                    closeCustomDropdown('smartToolsMenu');
+                  ">
+                <i class="bx bx-pie-chart-alt-2"></i> تحليل البنك
+              </button>
+              <button onclick="
+                    shuffleQuestions();
+                    closeCustomDropdown('smartToolsMenu');
+                  ">
+                <i class="bx bx-shuffle"></i> خلط شامل
+              </button>
+              <button onclick="
+                    smartFormatAndClean();
+                    closeCustomDropdown('smartToolsMenu');
+                  " style="color: #10b981">
+                <i class="bx bx-brush"></i> إعادة تنسيق ذكي
+              </button>
+              <div class="f-menu-divider"></div>
+              <!-- زر الأرشيف السحابي -->
+              <button onclick="
+                    document.getElementById('archiveBankModal').style.display =
+                      'flex';
+                    renderArchiveQuestionsList();
+                    closeCustomDropdown('smartToolsMenu');
+                  " style="color: #8b5cf6">
+                <i class="bx bx-cloud"></i> الأرشيف السحابي
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. قائمة أدوات الإدراج -->
+          <div class="f-dropdown-container">
+            <button class="f-main-drop-btn insert-btn" onclick="toggleCustomDropdown('insertMenu')">
+              <i class="bx bx-plus-circle"></i> <span>أدوات الإدراج</span>
+              <i class="bx bx-chevron-down arrow"></i>
+            </button>
+            <div id="insertMenu" class="f-glass-menu" style="display: none">
+              <button onclick="
+                    insertQuestionTemplate('mcq');
+                    closeCustomDropdown('insertMenu');
+                  ">
+                🔘 سؤال اختياري
+              </button>
+              <button onclick="
+                    insertQuestionTemplate('tf');
+                    closeCustomDropdown('insertMenu');
+                  ">
+                ✅ سؤال صح/خطأ
+              </button>
+              <button onclick="
+                    insertQuestionTemplate('essay');
+                    closeCustomDropdown('insertMenu');
+                  ">
+                📝 سؤال مقالي
+              </button>
+              <div class="f-menu-divider"></div>
+              <button onclick="
+                    document.getElementById('ocrImageUpload').click();
+                    closeCustomDropdown('insertMenu');
+                  ">
+                📄 استخراج نص (OCR)
+              </button>
+              <input type="file" id="ocrImageUpload" accept="image/*" style="display: none"
+                onchange="extractTextFromImage(event)" />
+              <button onclick="
+                    document.getElementById('qImageUpload').click();
+                    closeCustomDropdown('insertMenu');
+                  ">
+                🖼️ إدراج صورة
+              </button>
+              <input type="file" id="qImageUpload" accept="image/*" style="display: none"
+                onchange="insertImageToQuestion(event)" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grid-layout">
+        <div class="form-group">
+          <label>1. محرر العناوين والأسئلة:</label>
+          <div class="editor-toolbar" style="
+                border-radius: 8px 8px 0 0;
+                border: 1px solid var(--ui-border);
+                border-bottom: none;
+              ">
+            <button type="button" class="btn-voice" onclick="toggleSpeechRecognition('questionsInput', this)"
+              title="إملاء صوتي بالذكاء الاصطناعي" style="
+                  color: #8b5cf6;
+                  font-weight: 900;
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 5px;
+                  background: transparent;
+                  border: none;
+                  cursor: pointer;
+                ">
+              🎙️ إملاء
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="formatText('bold')" title="عريض"
+              style="font-weight: 900">
+              B
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="formatText('italic')" title="مائل"
+              style="font-style: italic">
+              I
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="formatText('underline')" title="تسطير"
+              style="text-decoration: underline">
+              U
+            </button>
+            <div class="divider"></div>
+            <button type="button" onmousedown="event.preventDefault()" onclick="formatText('justifyRight')"
+              title="محاذاة لليمين">
+              ➡️
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="formatText('justifyCenter')"
+              title="توسيط">
+              ↔️
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="formatText('justifyLeft')"
+              title="محاذاة لليسار">
+              ⬅️
+            </button>
+            <div class="divider"></div>
+            <input type="color" onchange="formatText('foreColor', this.value)" title="لون النص" style="
+                  width: 30px;
+                  height: 30px;
+                  padding: 0;
+                  border: none;
+                  border-radius: 4px;
+                " />
+            <select onchange="formatText('fontSize', this.value)" title="حجم الخط"
+              style="max-width: 90px; height: 32px; padding: 2px 8px">
+              <option value="">حجم</option>
+              <option value="3">عادي</option>
+              <option value="4">متوسط</option>
+              <option value="5">كبير</option>
+              <option value="6">ضخم</option>
+              <option value="7">عملاق</option>
+            </select>
+          </div>
+          <div id="scientificToolbar" class="editor-toolbar" style="
+                display: none;
+                border-radius: 0;
+                border-bottom: none;
+                background: #f0fdf4;
+                border-top: 1px dashed var(--ui-border);
+                padding: 8px;
+                border-left: 1px solid var(--ui-border);
+                border-right: 1px solid var(--ui-border);
+              ">
+            <span style="
+                  font-size: 12px;
+                  font-weight: bold;
+                  color: #065f46;
+                  margin-left: 5px;
+                ">رموز علمية:</span>
+            <button type="button" onmousedown="event.preventDefault()" class="btn-sci"
+              onclick="insertSci('\\( x^2 \\)')">
+              x²
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" class="btn-sci"
+              onclick="insertSci('\\( x_2 \\)')">
+              x₂
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" class="btn-sci"
+              onclick="insertSci('\\( \\frac{a}{b} \\)')">
+              a/b
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" class="btn-sci"
+              onclick="insertSci('\\( \\sqrt{x} \\)')">
+              √
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" class="btn-sci"
+              onclick="insertSci('\\( \\sum \\)')">
+              ∑
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" class="btn-sci"
+              onclick="insertSci('\\( \\infty \\)')">
+              ∞
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" class="btn-sci"
+              onclick="insertSci('\\( \\pm \\)')">
+              ±
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" class="btn-sci"
+              onclick="insertSci('\\( \\rightarrow \\)')">
+              →
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" class="btn-sci"
+              onclick="insertSci('\\( \\Delta \\)')">
+              Δ
+            </button>
+            <div class="divider"></div>
+            <button type="button" onmousedown="event.preventDefault()" onclick="insertMathEquation()"
+              style="color: #ef4444; font-weight: bold; font-size: 13px">
+              { } كتابة كود LaTeX حر
+            </button>
+            <button type="button" class="btn-tool" onclick="insertCustomTable()"
+              style="border-color: #0ea5e9; color: #0ea5e9; font-weight: bold">
+              📊 إدراج جدول مخصص
+            </button>
+          </div>
+          <div id="questionsInput" contenteditable="true" class="rich-textarea" dir="auto"
+            placeholder="اكتب العنوان الرئيسي هنا، ثم انزل سطراً واكتب:&#10;1. اكتب سؤالك الأول هنا...&#10;أ) الخيار الأول&#10;ب) الخيار الثاني [✓]&#10;ج) الخيار الثالث&#10;د) الخيار الرابع">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>2. مفتاح الإجابات: (يتم التوليد تلقائياً أو الصق يدوياً)</label>
+          <div class="editor-toolbar" style="
+                border-radius: 8px 8px 0 0;
+                border: 1px solid var(--ui-border);
+                border-bottom: none;
+              ">
+            <button type="button" onmousedown="event.preventDefault()" onclick="formatText('bold')" title="عريض"
+              style="font-weight: 900">
+              B
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="formatText('italic')" title="مائل"
+              style="font-style: italic">
+              I
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="formatText('underline')" title="تسطير"
+              style="text-decoration: underline">
+              U
+            </button>
+            <div class="divider"></div>
+            <button type="button" onmousedown="event.preventDefault()" onclick="formatText('justifyRight')"
+              title="محاذاة لليمين">
+              ➡️
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="formatText('justifyCenter')"
+              title="توسيط">
+              ↔️
+            </button>
+            <button type="button" onmousedown="event.preventDefault()" onclick="formatText('justifyLeft')"
+              title="محاذاة لليسار">
+              ⬅️
+            </button>
+            <div class="divider"></div>
+            <input type="color" onchange="formatText('foreColor', this.value)" title="لون النص" style="
+                  width: 30px;
+                  height: 30px;
+                  padding: 0;
+                  border: none;
+                  border-radius: 4px;
+                " />
+            <select onchange="formatText('fontSize', this.value)" title="حجم الخط"
+              style="max-width: 90px; height: 32px; padding: 2px 8px">
+              <option value="">حجم</option>
+              <option value="3">عادي</option>
+              <option value="4">متوسط</option>
+              <option value="5">كبير</option>
+              <option value="6">ضخم</option>
+              <option value="7">عملاق</option>
+            </select>
+          </div>
+          <div id="answersInput" contenteditable="true" class="rich-textarea" dir="auto"
+            placeholder="عنوان صفحة الإجابات هنا...&#10;إذا لم تضع الإجابة بجوار الخيار، اكتبها هنا:&#10;1- ب&#10;2- صح">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="textTab" class="input-section">
+      <div style="
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            margin-bottom: 20px;
+          ">
+        <button class="btn-icon" onclick="execUndo()" title="تراجع خطوة للخلف (Undo)">
+          ↩️
+        </button>
+        <button class="btn-icon" onclick="execRedo()" title="تقدم خطوة للأمام (Redo)">
+          ↪️
+        </button>
+      </div>
+      <div class="form-group">
+        <label>📝 محرر المستندات المتقدم (متوافق مع أدوات وتنسيقات Word
+          مجاناً):</label>
+        <div class="editor-toolbar">
+          <button type="button" onmousedown="event.preventDefault()" onclick="formatText('bold')" title="عريض"
+            style="font-weight: 900">
+            B
+          </button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="formatText('italic')" title="مائل"
+            style="font-style: italic">
+            I
+          </button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="formatText('underline')" title="تسطير"
+            style="text-decoration: underline">
+            U
+          </button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="formatText('strikeThrough')"
+            title="يتوسطه خط" style="text-decoration: line-through">
+            S
+          </button>
+          <div class="divider"></div>
+          <button type="button" onmousedown="event.preventDefault()" onclick="formatText('justifyRight')"
+            title="محاذاة لليمين">
+            ➡️
+          </button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="formatText('justifyCenter')"
+            title="توسيط">
+            ↔️
+          </button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="formatText('justifyLeft')"
+            title="محاذاة لليسار">
+            ⬅️
+          </button>
+          <div class="divider"></div>
+          <button type="button" onmousedown="event.preventDefault()" onclick="formatText('insertOrderedList')"
+            title="قائمة رقمية">
+            1.
+          </button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="formatText('insertUnorderedList')"
+            title="قائمة نقطية">
+            •
+          </button>
+          <div class="divider"></div>
+          <input type="color" onchange="formatText('foreColor', this.value)" title="لون النص" style="
+                width: 30px;
+                height: 30px;
+                padding: 0;
+                border: none;
+                border-radius: 4px;
+              " />
+          <input type="color" onchange="formatText('hiliteColor', this.value)" title="لون التمييز" style="
+                width: 30px;
+                height: 30px;
+                padding: 0;
+                border: none;
+                border-radius: 4px;
+              " value="#ffff00" />
+          <select onchange="formatText('fontSize', this.value)" title="حجم الخط"
+            style="max-width: 90px; height: 32px; padding: 2px 8px">
+            <option value="">حجم</option>
+            <option value="3">عادي</option>
+            <option value="4">متوسط</option>
+            <option value="5">كبير</option>
+            <option value="6">ضخم</option>
+            <option value="7">عملاق</option>
+          </select>
+          <div class="divider"></div>
+          <button type="button" onmousedown="event.preventDefault()"
+            onclick="document.getElementById('imageUploadEditor').click()" style="color: #3b82f6">
+            🖼️ إدراج صورة
+          </button>
+          <input type="file" id="imageUploadEditor" accept="image/*" style="display: none"
+            onchange="insertImage(event)" />
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertTable()" style="color: #10b981">
+            📊 جدول
+          </button>
+          <button type="button" onmousedown="event.preventDefault()" onclick="insertMathEquation()"
+            style="color: #ef4444; font-weight: bold">
+            ∑ معادلة LaTeX
+          </button>
+        </div>
+
+        <div class="editor-area-wrapper">
+          <div id="generalTextInput" contenteditable="true" class="editor-area" dir="auto">
+            اكتب محتوى المستند الخاص بك هنا...
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ========================================== -->
+    <!-- 🏫 قسم إدارة الفصول والطلاب (LMS Dashboard) -->
+    <!-- ========================================== -->
+    <div id="classroomsTab" class="input-section">
+      <div class="futuristic-control-bar" style="justify-content: space-between; margin-bottom: 20px;">
+        <h3 style="margin:0; color: var(--primary-color); display: flex; align-items: center; gap: 10px;">
+          <i class='bx bx-chalkboard' style="font-size: 24px;"></i> لوحة تحكم المعلم (LMS)
+        </h3>
+        <div class="lms-buttons-container" style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <!-- زر التوليد بالذكاء الاصطناعي -->
+          <button class="btn-tool" onclick="generateFromLessonPrompt()"
+            style="background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; font-size: 14px; padding: 8px 15px; font-weight: bold; border-radius: 10px;">
+            <i class='bx bx-brain'></i> توليد أسئلة من درس
+          </button>
+
+          <!-- زر نشر الامتحان أونلاين -->
+          <button class="btn-tool" onclick="openPublishOnlineModal()"
+            style="background: linear-gradient(135deg, #8b5cf6, #d946ef); color: white; border: none; font-size: 14px; padding: 8px 15px; font-weight: bold; border-radius: 10px; box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);">
+            <i class='bx bx-globe'></i> نشر امتحان أونلاين
+          </button>
+
+          <!-- زر إنشاء الفصل -->
+          <button class="btn-tool" onclick="createNewClassroom()"
+            style="background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; font-size: 14px; padding: 8px 15px; font-weight: bold; border-radius: 10px; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);">
+            <i class='bx bx-plus-circle'></i> إنشاء فصل جديد
+          </button>
+          <button onclick="openManageExamsModal()"
+            style="background: #3b82f6; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2); transition: 0.2s;"
+            onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+            <i class='bx bx-server'></i> إدارة الامتحانات
+          </button>
+        </div>
+      </div>
+
+      <!-- لوحة إحصائيات المعلم -->
+      <div class="grid-layout" style="margin-bottom: 25px;">
+        <div class="stat-box"
+          style="flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 25px;">
+          <i class='bx bxs-graduation' style="font-size: 38px; color: #3b82f6;"></i>
+          <span style="font-size: 14px; color: #64748b; font-weight: bold;">إجمالي الطلاب (كل الفصول)</span>
+          <strong id="lmsTotalStudents" style="font-size: 28px; color: #0f172a;">0 / 30</strong>
+          <span
+            style="font-size: 12px; font-weight: bold; background: #fef3c7; color: #b45309; padding: 4px 12px; border-radius: 20px;"
+            id="lmsPlanNotice">الباقة المجانية</span>
+        </div>
+        <div class="stat-box"
+          style="flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 25px;">
+          <i class='bx bx-line-chart' style="font-size: 38px; color: #10b981;"></i>
+          <span style="font-size: 14px; color: #64748b; font-weight: bold;">إجمالي الفصول النشطة</span>
+          <strong id="lmsTotalClasses" style="font-size: 28px; color: #0f172a;">0</strong>
+        </div>
+      </div>
+      <!-- 📱 إعدادات تواصل المعلم مع الطلاب -->
+      <div style="background: var(--ui-container, #ffffff); border: 1px solid var(--ui-border, #e2e8f0); border-radius: 16px; padding: 18px 20px; margin-bottom: 25px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(37, 211, 102, 0.12); color: #25d366; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0;">
+            <i class='bx bxl-whatsapp'></i>
+          </div>
+          <div>
+            <h4 style="margin: 0 0 3px 0; font-size: 15px; color: var(--primary-color);">رقم الواتساب للتواصل مع طلابك</h4>
+            <span style="font-size: 12px; color: #64748b;">سيظهر زر تواصل مباشر لطلاب فصولك فقط على هذا الرقم</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex: 1; min-width: 260px; max-width: 420px;">
+          <input type="tel" id="teacherWhatsappInput" placeholder="اكتب رقمك (مثال: 01012345678)"
+            style="flex: 1; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--ui-border, #cbd5e1); background: var(--ui-input-bg, #f8fafc); color: inherit; font-family: inherit; font-size: 14px; outline: none; direction: ltr; text-align: right;" />
+          <button type="button" onclick="saveTeacherWhatsApp()"
+            style="background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 10px 20px; border-radius: 10px; font-weight: bold; font-family: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25);">
+            حفظ الرقم ✅
+          </button>
+        </div>
+      </div>
+            <!-- 📢 إعدادات شريط تنبيهات المعلم المخصصة للفصول -->
+      <div style="background: var(--ui-container, #ffffff); border: 1px solid var(--ui-border, #e2e8f0); border-radius: 18px; padding: 20px; margin-bottom: 25px; box-shadow: 0 6px 18px rgba(0,0,0,0.04);">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 44px; height: 44px; border-radius: 13px; background: rgba(245, 158, 11, 0.14); color: #f59e0b; display: flex; align-items: center; justify-content: center; font-size: 25px; flex-shrink: 0;">
+              <i class='bx bxs-megaphone'></i>
+            </div>
+            <div>
+              <h4 style="margin: 0 0 3px 0; font-size: 15.5px; color: var(--primary-color); font-weight: 900;">إرسال تنبيه لطلاب فصولك</h4>
+              <span style="font-size: 12px; color: #64748b;">اختر فصلاً واحداً، أو مجموعة فصول معاً، أو كل الفصول</span>
+            </div>
+          </div>
+          <span id="annSelectedCounter" style="font-size: 12px; font-weight: 800; background: rgba(99, 102, 241, 0.1); color: var(--primary-color); padding: 5px 12px; border-radius: 20px;">
+            جاري تحميل الفصول...
+          </span>
+        </div>
+
+        <!-- أزرار اختيار الفصول المستهدفة -->
+        <div id="annClassroomsSelector" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding: 12px; background: var(--ui-input-bg, #f8fafc); border: 1px dashed var(--ui-border, #cbd5e1); border-radius: 12px;">
+          <span style="font-size: 12.5px; color: #64748b;">جاري جلب قائمة فصولك...</span>
+        </div>
+
+        <!-- حقل كتابة التنبيه وأزرار النشر والمسح -->
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <input type="text" id="teacherAnnouncementInput" placeholder="اكتب نص التنبيه هنا (مثال: امتحان الوحدة الأولى غداً الساعة 8 مساءً)..."
+            style="flex: 1; min-width: 240px; padding: 11px 15px; border-radius: 11px; border: 1.5px solid var(--ui-border, #cbd5e1); background: var(--ui-input-bg, #f8fafc); color: inherit; font-family: inherit; font-size: 14px; outline: none;" />
+          
+          <button type="button" onclick="saveTeacherAnnouncement(false)"
+            style="background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; padding: 11px 20px; border-radius: 11px; font-weight: 800; font-family: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);">
+            نشر للفصول المحددة 📢
+          </button>
+
+          <button type="button" onclick="saveTeacherAnnouncement(true)" title="حذف التنبيه من الفصول المحددة وإعادتها للرسالة الافتراضية"
+            style="background: #fef2f2; color: #ef4444; border: 1px solid #fecaca; padding: 11px 15px; border-radius: 11px; font-weight: 800; font-family: inherit; font-size: 13px; cursor: pointer; white-space: nowrap;">
+            مسح التنبيه 🗑️
+          </button>
+        </div>
+
+        <!-- عرض سريع للتنبيهات النشطة حالياً في كل فصل -->
+        <div id="activeClassAnnouncementsList" style="margin-top: 12px; display: none; flex-direction: column; gap: 6px; padding-top: 12px; border-top: 1px solid var(--ui-border, #e2e8f0);"></div>
+      </div>
+
+
+      <!-- شبكة الفصول الافتراضية -->
+      <div id="classroomsGrid"
+        style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px;">
+        <!-- يتم ملء الفصول هنا برمجياً -->
+      </div>
+    </div>
+    <!-- ============================================== -->
+    <!-- 📚 القسم الرابع الجديد: ستوديو صانع الملازم -->
+    <!-- ============================================== -->
+    <div id="bookletTab" class="input-section">
+      <!-- 🪄 شريط أدوات الملازم الاحترافية -->
+      <div
+        style="background: linear-gradient(135deg, #f8fafc, #e2e8f0); border: 1px solid #cbd5e1; padding: 12px; border-radius: 12px 12px 0 0; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; border-bottom: none;">
+        <span style="font-weight: 900; color: #3b82f6; font-size: 13px; margin-left: 10px;"><i
+            class='bx bxs-magic-wand'></i> أدوات الملزمة:</span>
+
+        <button type="button" onclick="insertBookletBox('important')"
+          style="background: #fef2f2; color: #ef4444; border: 1px solid #fecaca; padding: 6px 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px;">🚨
+          هام</button>
+        <button type="button" onclick="insertBookletBox('exam')"
+          style="background: #fffbeb; color: #f59e0b; border: 1px solid #fde68a; padding: 6px 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px;">🎯
+          امتحان</button>
+        <button type="button" onclick="insertQRLink()"
+          style="background: #1e293b; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px;"><i
+            class='bx bx-qr-scan'></i> باركود</button>
+
+        <div style="width: 1px; height: 20px; background: #cbd5e1; margin: 0 5px;"></div>
+
+        <!-- الأدوات الجديدة الاحترافية -->
+        <button type="button" onclick="generateTableOfContents()"
+          style="background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; padding: 6px 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px;"><i
+            class='bx bx-list-ol'></i> فهرس آلي</button>
+        <button type="button" onclick="insertCornellNotes()"
+          style="background: #faf5ff; color: #9333ea; border: 1px solid #e9d5ff; padding: 6px 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px;"><i
+            class='bx bx-layout'></i> قالب كورنيل</button>
+        <button type="button" onclick="insertGridPaper()"
+          style="background: #f8fafc; color: #475569; border: 1px solid #cbd5e1; padding: 6px 10px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px;"><i
+            class='bx bx-grid-alt'></i> رسم بياني</button>
+
+        <div style="flex: 1;"></div> <!-- مسافة لدفع أزرار الطباعة والمسح لليسار -->
+
+        <!-- 🗑️ زر مسح الملزمة الجديد -->
+        <button type="button" onclick="clearBookletArea()"
+          style="background: #fee2e2; color: #ef4444; border: 1px solid #fecaca; padding: 6px 15px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; transition: 0.2s;"
+          onmouseover="this.style.background='#fecaca'" onmouseout="this.style.background='#fee2e2'"><i
+            class='bx bx-trash'></i> مسح الملزمة</button>
+
+        <!-- 🖨️ زر الطباعة -->
+        <button type="button" onclick="printBooklet()"
+          style="background: #3b82f6; color: white; border: none; padding: 6px 15px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);"><i
+            class='bx bx-printer'></i> تصدير وطباعة</button>
+      </div>
+      <!-- نهاية شريط الملازم -->
+      <!-- شريط أدوات الملزمة (مستقل تماماً) -->
+      <div class="futuristic-control-bar"
+        style="margin-bottom: 20px; display: flex; justify-content: space-between; flex-wrap: wrap;">
+        <h3 style="margin:0; color: #10b981; display: flex; align-items: center; gap: 10px;">
+          <i class='bx bx-book-open' style="font-size: 24px;"></i> ستوديو الملازم
+        </h3>
+        <div class="editor-toolbar"
+          style="border: none; padding: 0; background: transparent; margin: 0; box-shadow: none;">
+          <button class="tool-btn" title="إدراج صفحة غلاف" onclick="openCoverModal()"
+            style="color: #6366f1; border-color: #6366f1;"><i class='bx bx-image-add'></i> غلاف آلي</button>
+          <button class="tool-btn" title="فاصل صفحات (لبدء صفحة جديدة)" onclick="insertPageBreak()"><i
+              class='bx bx-minus'></i> صفحة جديدة</button>
+          <button class="tool-btn" title="إدراج جدول" onclick="insertCustomTable('bookletEditorArea')"><i
+              class='bx bx-table'></i></button>
+          <button class="tool-btn" title="إدراج صورة"
+            onclick="document.getElementById('bookletImageUploader').click()"><i class='bx bx-image'></i></button>
+          <input type="file" id="bookletImageUploader" accept="image/*" style="display:none;"
+            onchange="handleImageInsertion(event, 'bookletEditorArea')">
+        </div>
+      </div>
+
+      <!-- مساحة العمل الأساسية لتأليف الملزمة -->
+      <div
+        style="background: #e2e8f0; padding: 30px 10px; border-radius: 12px; height: 75vh; overflow-y: auto; border: 2px solid #cbd5e1;">
+        <!-- الورقة الوهمية (A4) -->
+        <div id="bookletEditorArea" class="ui-input" contenteditable="true"
+          style="background: white; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 25mm 20mm; box-shadow: 0 15px 35px rgba(0,0,0,0.1); outline: none; direction: rtl; text-align: right; font-size: 18px; line-height: 1.8;">
+          <!-- سيتم الكتابة هنا -->
+          <div style="text-align: center; color: #94a3b8; font-weight: bold; margin-top: 100px; font-size: 24px;">
+            ابدأ بتأليف وتنسيق ملزمتك هنا...
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!-- نافذة عرض بيانات الفصل (Modal) -->
+  <div id="classDetailsModal" class="custom-modal">
+    <div class="modal-content" style="max-width: 700px; text-align: right;">
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary-color); padding-bottom: 15px; margin-bottom: 20px;">
+        <h2 id="modalClassName" style="margin: 0; color: var(--primary-color);">اسم الفصل</h2>
+        <button onclick="document.getElementById('classDetailsModal').style.display='none'"
+          style="background: #fee2e2; color: #ef4444; border: none; width: 35px; height: 35px; border-radius: 8px; font-size: 20px; cursor: pointer;">✖</button>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+        <strong style="color: #475569;">قائمة الطلاب:</strong>
+        <button id="btnAddStudentModal" class="btn-tool"
+          style="background: #3b82f6; color: white; border: none; padding: 6px 15px;">+ إضافة طالب</button>
+      </div>
+
+      <div
+        style="background: var(--ui-input-bg); border: 1px solid var(--ui-border); border-radius: 12px; max-height: 350px; overflow-y: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: center;">
+          <thead style="background: #e2e8f0; color: #1e293b; position: sticky; top: 0;">
+            <tr>
+              <th style="padding: 12px;">م</th>
+              <th style="padding: 12px;">اسم الطالب</th>
+              <th style="padding: 12px;">كود النظام</th>
+              <th style="padding: 12px;">الدرجات</th>
+            </tr>
+          </thead>
+          <tbody id="modalStudentsList">
+            <!-- يملأ برمجياً -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <!-- نافذة إعدادات النشر الإلكتروني للامتحان -->
+  <div id="publishOnlineModal" class="custom-modal">
+    <div class="modal-content" style="max-width: 600px; text-align: right;">
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary-color); padding-bottom: 15px; margin-bottom: 20px;">
+        <h2 style="margin: 0; color: var(--primary-color);">🌐 نشر الامتحان إلكترونياً</h2>
+        <button onclick="document.getElementById('publishOnlineModal').style.display='none'"
+          style="background: #fee2e2; color: #ef4444; border: none; width: 35px; height: 35px; border-radius: 8px; font-size: 20px; cursor: pointer;">✖</button>
+      </div>
+
+      <div class="settings-grid" style="grid-template-columns: 1fr; gap: 15px;">
+        <div class="form-group">
+          <label>عنوان الامتحان</label>
+          <input type="text" id="onlineExamTitle" class="ui-input" placeholder="مثال: امتحان الشهر الأول">
+        </div>
+
+        <div class="form-group">
+          <label>اختر الفصل المراد اختباره</label>
+          <select id="onlineExamClassSelect" class="ui-select"
+            style="padding: 12px; border-radius: 10px; border: 1px solid var(--ui-border); font-family: inherit;">
+            <option value="all">جميع الفصول (عام / مفتوح للكل)</option>
+            <!-- سيتم حقن فصول المدرس هنا برمجياً -->
+          </select>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+          <div class="form-group">
+            <label>موعد بداية الامتحان 🚀 <span style="font-size: 11px; color: #64748b; font-weight: normal;">(اختياري - فوري لو فارغ)</span></label>
+            <input type="datetime-local" id="onlineExamStartTime" class="ui-input"
+              style="padding: 12px; border-radius: 10px; border: 1px solid var(--ui-border); font-family: inherit;">
+          </div>
+          <div class="form-group">
+            <label>موعد انتهاء وإغلاق الامتحان ⏰</label>
+            <input type="datetime-local" id="onlineExamEndTime" class="ui-input"
+              style="padding: 12px; border-radius: 10px; border: 1px solid var(--ui-border); font-family: inherit;">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>طريقة دخول الطلاب للامتحان 🎯</label>
+          <select id="onlineExamAccessMode" class="ui-select" onchange="togglePublishModeUI()"
+            style="padding: 12px; border-radius: 10px; border: 1px solid var(--ui-border); font-family: inherit;">
+            <option value="code">🔑 كود للمنصة (يظهر للطلاب تلقائياً في بوابة الطالب)</option>
+            <option value="qr">📱 QR Code مباشر (مسح ودخول فوري بدون تسجيل دخول)</option>
+            <option value="both">✨ الاثنين معاً (في المنصة + QR Code مباشر)</option>
+          </select>
+          <small id="accessModeHint" style="display: block; margin-top: 6px; color: #64748b; font-size: 12px;">
+            سيظهر الامتحان تلقائياً للطلاب المسجلين في الفصل المختار داخل منصة الطالب.
+          </small>
+        </div>
+        <div class="form-group">
+          <label>إظهار النتيجة للطالب فور التسليم؟</label>
+          <select id="onlineExamShowResults" class="ui-select"
+            style="padding: 12px; border-radius: 10px; border: 1px solid var(--ui-border); font-family: inherit;">
+            <option value="yes">نعم، إظهار الدرجة فور التسليم</option>
+            <option value="no">لا، إخفاء النتيجة (المعلم فقط يراها)</option>
+          </select>
+        </div>
+
+        <!-- صندوق يظهر بعد نجاح النشر ليعرض الكود و/أو الـ QR Code -->
+        <div id="publishSuccessBox"
+          style="display: none; margin-top: 15px; background: #ecfdf5; border: 1px solid #10b981; padding: 20px; border-radius: 14px; text-align: center;">
+          <h4 style="color: #047857; margin: 0 0 10px 0; font-size: 18px;">✅ تم نشر الامتحان على السحابة بنجاح!</h4>
+          <p id="publishScheduleSummary" style="margin: 0 0 14px 0; color: #065f46; font-size: 13px; font-weight: bold;"></p>
+
+          <!-- قسم الكود -->
+          <div id="publishCodeSection" style="margin-bottom: 16px;">
+            <p style="margin: 0 0 8px 0; color: #065f46; font-size: 13px;">كود الامتحان للطلاب:</p>
+            <div
+              style="font-size: 30px; font-weight: 900; letter-spacing: 4px; color: #10b981; background: #fff; padding: 10px 22px; border-radius: 10px; display: inline-block; margin-bottom: 12px; border: 2px dashed #10b981;"
+              id="generatedExamCode">EXM-XXXX</div>
+            <br>
+            <button type="button" onclick="copyExamCode()" class="btn-tool"
+              style="background: #10b981; color: #fff; border: none; padding: 9px 22px; margin: 0 auto;">📋 نسخ الكود</button>
+          </div>
+
+          <!-- قسم الـ QR Code المباشر -->
+          <div id="publishQrSection" style="display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed #6ee7b7;">
+            <p style="margin: 0 0 10px 0; color: #065f46; font-size: 14px; font-weight: bold;">📱 امسح هذا الـ QR Code للدخول المباشر للامتحان (بدون منصة):</p>
+            <div id="generatedExamQR"
+              style="display: inline-flex; justify-content: center; align-items: center; background: #fff; padding: 14px; border-radius: 14px; border: 2px solid #10b981; margin-bottom: 12px; box-shadow: 0 8px 20px rgba(16,185,129,0.15);"></div>
+            <div style="background: #fff; border: 1px solid #a7f3d0; border-radius: 8px; padding: 8px 12px; margin: 0 auto 12px auto; max-width: 100%; overflow-wrap: anywhere; direction: ltr; font-size: 12px; color: #065f46; font-family: monospace;"
+              id="generatedExamUrl"></div>
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+              <button type="button" onclick="downloadExamQR()" class="btn-tool"
+                style="background: #0f172a; color: #fff; border: none; padding: 9px 20px;">💾 تحميل QR كصورة</button>
+              <button type="button" onclick="copyExamLink()" class="btn-tool"
+                style="background: #3b82f6; color: #fff; border: none; padding: 9px 20px;">🔗 نسخ رابط الامتحان</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="btnConfirmPublish" onclick="publishExamToCloud()" class="btn-tool"
+          style="background: linear-gradient(135deg, #8b5cf6, #d946ef); color: white; border: none; padding: 15px; font-size: 16px; font-weight: 900; border-radius: 10px; justify-content: center; margin-top: 10px; width: 100%;">
+          🚀 تأكيد ونشر الامتحان
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="action-buttons" id="questionActionButtons">
+    <button class="action-btn btn-pdf-student" onclick="requireVIP('export', 'student')">
+      <i class="icon">🧑‍🎓</i> طباعة نسخة الطالب
+    </button>
+    <button class="action-btn btn-pdf-teacher" onclick="requireVIP('export', 'teacher')">
+      <i class="icon">👨‍🏫</i> طباعة نموذج الإجابة
+    </button>
+    <button class="action-btn btn-pdf-both" onclick="requireVIP('export', 'both')">
+      <i class="icon">📑</i> تصدير المستند كاملاً
+    </button>
+    <button class="action-btn btn-pdf-multi" onclick="requireVIP('multi', null)">
+      <i class="icon">🔀</i> توليد نماذج متعددة
+    </button>
+    <!-- زر التصحيح بالكاميرا
+        <button
+          class="action-btn"
+          style="background: linear-gradient(135deg, #86e3b3, #686625) !important; box-shadow: 0 10px 20px rgba(168, 85, 247, 0.3);"
+          onclick="openScannerModal()"
+        >
+          <i class="icon" style="font-size: 30px !important; background: rgba(255,255,255,0.2);">📷</i> 
+          <span>تصحيح بالكاميرا</span>
+        </button> -->
+    <button class="action-btn btn-json-export" onclick="exportQuestionsToJSON()">
+      <i class="icon">💾</i>حفظ بصيغة json
+    </button>
+
+    <input type="file" id="importJsonInput" accept=".json" style="display: none"
+      onchange="importQuestionsFromJSON(event)" />
+    <button class="action-btn btn-json-import" onclick="document.getElementById('importJsonInput').click()">
+      <i class="icon">📥</i> استيراد بنك أسئلة json
+    </button>
+  </div>
+
+  <div class="action-buttons" id="textActionButtons" style="display: none">
+    <button class="action-btn btn-pdf-general" onclick="executeExport('text')">
+      <i>🖨️</i> بدء عملية الطباعة
+    </button>
+  </div>
+  </div>
+  <div id="compactBubblePanel" class="settings-panel floating-panel">
+    <div class="panel-header">
+      <h3>📄 البابل شيت المضغوط</h3>
+      <button class="close-panel-btn" onclick="closeFloatingPanel('compactBubblePanel')">
+        ✖
+      </button>
+    </div>
+    <div class="panel-body">
+      <div class="settings-grid">
+        <div class="setting-item">
+          <label>عدد النماذج (A, B, C)</label><input type="number" id="compactModelsCount" class="ui-input" value="1"
+            min="1" max="10" />
+        </div>
+        <div class="setting-item">
+          <label>تنسيق اسم النموذج</label><select id="compactModelNaming" class="ui-select">
+            <option value="arabic_letters">حروف عربية (أ، ب، ج، د)</option>
+            <option value="english_letters">
+              حروف إنجليزية (A, B, C, D)
+            </option>
+            <option value="numbers">أرقام (1، 2، 3، 4)</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label>مكان ظهور اسم النموذج</label><select id="compactModelPlacement" class="ui-select">
+            <option value="top">أعلى الورقة (فوق الترويسة)</option>
+            <option value="above_student">
+              تحت الترويسة (أعلى اسم الطالب)
+            </option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label>نوع أحرف الاختيارات</label><select id="compactLettersType" class="ui-select">
+            <option value="arabic">أ، ب، ج، د</option>
+            <option value="english">A, B, C, D</option>
+            <option value="numbers">1, 2, 3, 4</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label>لون تصميم الورقة</label><input type="color" id="compactColor" value="#4c1d95" style="
+                width: 100%;
+                height: 40px;
+                border-radius: 8px;
+                cursor: pointer;
+              " />
+        </div>
+        <div class="setting-item">
+          <label>الحقل الأول (الرئيسي)</label><input type="text" id="compactField1" class="ui-input"
+            value="اسم الطالب:" />
+        </div>
+        <div class="setting-item">
+          <label>الحقل الثاني</label><input type="text" id="compactField2" class="ui-input" value="المادة:" />
+        </div>
+        <div class="setting-item">
+          <label>الحقل الثالث</label><input type="text" id="compactField3" class="ui-input" value="الفرقة/الصف:" />
+        </div>
+        <div class="setting-item">
+          <label>تخطيط وشكل الترويسة</label><select id="compactHeaderStyle" class="ui-select">
+            <option value="basic">صندوق أفقي كلاسيكي (بإطار)</option>
+            <option value="lines">خطوط كتابة حرة (بدون إطار)</option>
+            <option value="advanced">متقدم (مع شبكة تظليل)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-tool" onclick="generateCompactEmptyBubbleSheet()" style="
+            background: #10b981;
+            color: white;
+            border: none;
+            font-weight: bold;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+            margin-top: 15px;
+            justify-content: center;
+          ">
+        ⚡ توليد النموذج المضغوط
+      </button>
+    </div>
+  </div>
+
+  <div id="multiModelSettingsPanel" class="settings-panel floating-panel">
+    <div class="panel-header">
+      <h3>🔀 إعدادات النماذج المتعددة</h3>
+      <button class="close-panel-btn" onclick="closeFloatingPanel('multiModelSettingsPanel')">
+        ✖
+      </button>
+    </div>
+    <div class="panel-body">
+      <div class="settings-grid">
+        <!-- 💡 التعديل الجديد: خيار البابل شيت -->
+        <div class="form-group">
+          <label>نظام الإجابة والطباعة</label>
+          <select id="multiAnswerMode" class="ui-select">
+            <option value="with_bubble" selected>مع ورقة بابل شيت (للتصحيح الآلي)</option>
+            <option value="on_paper">بدون بابل شيت (الأسئلة فقط)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>تنسيق الترقيم للنموذج</label><select id="modelNumberType">
+            <option value="arabic">حروف عربية (أ, ب, ج)</option>
+            <option value="english" selected>حروف إنجليزية (A, B, C)</option>
+            <option value="number">أرقام (1, 2, 3)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>مكان الظهور في الورقة</label><select id="modelLabelPos">
+            <option value="watermark">كعلامة مائية شفافة</option>
+            <option value="header_right">تحت الترويسة - يمين</option>
+            <option value="header_center" selected>
+              تحت الترويسة - منتصف
+            </option>
+            <option value="header_left">تحت الترويسة - يسار</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bubbleSettingsPanel" class="settings-panel floating-panel">
+    <div class="panel-header">
+      <h3>⭕ تنسيقات ومحاذاة البابل شيت</h3>
+      <button class="close-panel-btn" onclick="closeFloatingPanel('bubbleSettingsPanel')">
+        ✖
+      </button>
+    </div>
+    <div class="panel-body">
+      <div class="settings-grid">
+        <div class="form-group">
+          <label>شكل الفقاعة</label><select id="bubbleShape">
+            <option value="circle">دائرة ⭕</option>
+            <option value="square">مربع ⏹️</option>
+            <option value="oval">بيضاوي ⬭</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>موضع أحرف الإجابة</label><select id="bubbleTextPosition">
+            <option value="above">أعلى الفقاعة</option>
+            <option value="beside">بجانب الفقاعة</option>
+            <option value="inside">داخل الفقاعة</option>
+            <option value="hidden">بدون أحرف</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>نوع الأحرف</label><select id="bubbleLettersType">
+            <option value="arabic">أ ، ب ، ج ، د ، هـ ، و</option>
+            <option value="english">A, B, C, D, E, F</option>
+            <option value="numbers">1, 2, 3, 4, 5, 6</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>خيارات لكل سؤال</label><input type="number" id="bubbleOptionsCount" value="4" min="2" max="6" />
+        </div>
+        <div class="form-group">
+          <label>عدد الأعمدة في الورقة</label><select id="bubbleColumns">
+            <option value="1">عمود واحد</option>
+            <option value="2">عمودين</option>
+            <option value="3" selected>3 أعمدة</option>
+            <option value="4">4 أعمدة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>حجم الفقاعة (px)</label><input type="number" id="bubbleSize" value="26" min="15" max="50" />
+        </div>
+        <div class="form-group">
+          <label>لون الفقاعات</label><input type="color" id="bubbleStrokeColor" value="#334155" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bubbleHeaderSettingsPanel" class="settings-panel floating-panel">
+    <div class="panel-header">
+      <h3>📋 تخصيص ترويسة البابل شيت</h3>
+      <button class="close-panel-btn" onclick="closeFloatingPanel('bubbleHeaderSettingsPanel')">
+        ✖
+      </button>
+    </div>
+    <div class="panel-body">
+      <div class="settings-grid">
+        <div class="form-group">
+          <label>تفعيل وإخفاء الترويسة</label><select id="bHdrStyle">
+            <option value="advanced">متقدمة (مع شبكة)</option>
+            <option value="basic">بسيطة</option>
+            <option value="none">بدون ترويسة</option>
+          </select>
+        </div>
+        <!-- الحقول الجديدة الخاصة بترويسة البابل شيت المستقلة -->
+        <div class="form-group">
+          <label>النص الأيمن (ترويسة عليا)</label>
+          <input type="text" id="bHdrTopRight" value="إدارة الامتحانات" />
+        </div>
+        <div class="form-group">
+          <label>النص الأوسط</label>
+          <input type="text" id="bHdrTopCenter" value="ورقة إجابة (بابل شيت)" />
+        </div>
+        <div class="form-group">
+          <label>النص الأيسر</label>
+          <input type="text" id="bHdrTopLeft" value="العام الدراسي 2026" />
+        </div>
+        <div class="form-group">
+          <label>الحقل الأول</label><input type="text" id="bHdrField1"
+            value="اسم الطالب: ..........................................................." />
+        </div>
+        <div class="form-group">
+          <label>الحقل الثاني</label><input type="text" id="bHdrField2"
+            value="المادة: ........................................." />
+        </div>
+        <div class="form-group">
+          <label>الحقل الثالث</label><input type="text" id="bHdrField3"
+            value="الفرقة/الصف: ........................." />
+        </div>
+        <div class="form-group">
+          <label>عنوان شبكة التظليل</label><input type="text" id="bHdrIdTitle" value="رقم الجلوس" />
+        </div>
+        <div class="form-group">
+          <label>ملاحظات</label><input type="text" id="bHdrNote" value="* التظليل بالقلم الرصاص." />
+        </div>
+        <div class="form-group">
+          <label>حجم الخط</label><input type="number" id="bHdrSize" value="16" />
+        </div>
+        <div class="form-group">
+          <label>لون النصوص</label><input type="color" id="bHdrColor" value="#1e293b" />
+        </div>
+        <div class="form-group">
+          <label>لون الإطار</label><input type="color" id="bHdrBorderColor" value="#4A00E0" />
+        </div>
+        <div class="form-group">
+          <label>لون الخلفية</label><input type="color" id="bHdrBgColor" value="#f8fafc" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="examSettingsPanel" class="settings-panel floating-panel">
+    <div class="panel-header">
+      <h3>🏛️ هندسة الترويسة العلوية للامتحان</h3>
+      <button class="close-panel-btn" onclick="closeFloatingPanel('examSettingsPanel')">
+        ✖
+      </button>
+    </div>
+    <div class="panel-body">
+      <div class="settings-grid">
+        <div class="form-group">
+          <label>الترويسة</label><select id="enableHdr">
+            <option value="yes">مفعلة</option>
+            <option value="no">مخفية</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>النص الأيمن</label><input type="text" id="hdrRight" value="وزارة التربية والتعليم" />
+        </div>
+        <div class="form-group">
+          <label>النص الأوسط</label><input type="text" id="hdrCenter" value="امتحان دوري شامل" />
+        </div>
+        <div class="form-group">
+          <label>النص الأيسر</label><input type="text" id="hdrLeft" value="الزمن: ساعتان" />
+        </div>
+        <div class="form-group">
+          <label>حجم الخط</label><input type="number" id="hdrSize" value="16" />
+        </div>
+        <div class="form-group">
+          <label>لون النص</label><input type="color" id="hdrTextColor" value="#1a237e" />
+        </div>
+        <div class="form-group">
+          <label>لون الخلفية</label><input type="color" id="hdrBgColor" value="#ffffff" />
+        </div>
+        <div class="form-group">
+          <label>مربع بيانات الطالب</label><select id="enableStudentBox">
+            <option value="yes">إظهار</option>
+            <option value="no">إخفاء</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>تصميم الإطار</label><select id="hdrBorderType">
+            <option value="bottom">خط سفلي</option>
+            <option value="box">مربع كامل</option>
+            <option value="none">بدون</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الزوايا</label><input type="number" id="hdrRadius" value="0" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="questionSettingsPanel" class="settings-panel floating-panel">
+    <div class="panel-header">
+      <h3>📝 التحكم في بنيوية الأسئلة</h3>
+      <button class="close-panel-btn" onclick="closeFloatingPanel('questionSettingsPanel')">
+        ✖
+      </button>
+    </div>
+    <div class="panel-body">
+      <div class="settings-grid">
+        <div class="form-group">
+          <label>النمط</label><select id="qDisplayMode">
+            <option value="card">كروت</option>
+            <option value="text">نص حر</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الخيارات</label><select id="optionsLayout">
+            <option value="row">أفقي</option>
+            <option value="grid">شبكة</option>
+            <option value="col">عمودي</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>حجم السؤال</label><input type="number" id="qFontSize" value="20" />
+        </div>
+        <div class="form-group">
+          <label>لون السؤال</label><input type="color" id="qColor" value="#1e293b" />
+        </div>
+        <div class="form-group">
+          <label>حجم الخيارات</label><input type="number" id="optFontSize" value="16" />
+        </div>
+        <div class="form-group">
+          <label>لون الخيارات</label><input type="color" id="optColor" value="#334155" />
+        </div>
+        <div class="form-group">
+          <label>لون الإجابة</label><input type="color" id="correctColor" value="#10b981" />
+        </div>
+        <div class="form-group">
+          <label>الأعمدة</label><select id="columnsLayout">
+            <option value="1">1</option>
+            <option value="2">2</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="generalSettingsPanel" class="settings-panel floating-panel">
+    <div class="panel-header">
+      <h3>🎨 التنسيق العام والطباعة للورقة</h3>
+      <button class="close-panel-btn" onclick="closeFloatingPanel('generalSettingsPanel')">
+        ✖
+      </button>
+    </div>
+    <div class="panel-body">
+      <div class="settings-grid">
+        <div class="form-group">
+          <label>البرواز</label><select id="enableBorder">
+            <option value="yes">تفعيل</option>
+            <option value="no">إلغاء</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>النمط</label><select id="borderStyle">
+            <option value="solid">متصل</option>
+            <option value="double">مزدوج</option>
+            <option value="dashed">متقطع</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>سُمك</label><input type="number" id="borderWidth" value="8" />
+        </div>
+        <div class="form-group">
+          <label>اللون</label><input type="color" id="borderColor" value="#4A00E0" />
+        </div>
+        <div class="form-group">
+          <label>خلفية الورقة</label><input type="color" id="pageBgColor" value="#ffffff" />
+        </div>
+        <div class="form-group">
+          <label>الخط</label><select id="userFont">
+            <option value="'Cairo', sans-serif">Cairo</option>
+            <option value="'Tajawal', sans-serif">Tajawal</option>
+            <option value="'Almarai', sans-serif">Almarai</option>
+            <option value="'Readex Pro', sans-serif">Readex Pro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>المحاذاة</label><select id="textAlign">
+            <option value="right">يمين</option>
+            <option value="center">وسط</option>
+            <option value="left">يسار</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>لون النصوص</label><input type="color" id="textColor" value="#1e293b" />
+        </div>
+        <div class="form-group">
+          <label>الالون الرئيسي</label><input type="color" id="userPrimaryColor" value="#4A00E0" />
+        </div>
+        <div class="form-group">
+          <label>خلفية الكروت</label><select id="textBgToggle">
+            <option value="color">تلوين</option>
+            <option value="transparent">شفافة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>لون الكروت</label><input type="color" id="textBgColor" value="#ffffff" />
+        </div>
+        <div class="form-group">
+          <label>انحناء الكروت</label><input type="number" id="cardRadius" value="8" />
+        </div>
+        <div class="form-group">
+          <label>المائية</label><input type="text" id="wmText" placeholder="العلامة المائية" />
+        </div>
+        <div class="form-group">
+          <label>لون المائية</label><input type="color" id="wmColor" value="#4a00e0" />
+        </div>
+        <div class="form-group">
+          <label>نوع المائية</label><select id="wmType">
+            <option value="repeat">تكرار</option>
+            <option value="single">مركزية</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- نافذة تسجيل الدخول وإنشاء الحساب المدمجة -->
+  <div id="authModal" class="custom-modal">
+    <!-- حاوية التصميم المبهر -->
+    <div class="auth-container" id="authMainContainer" dir="ltr">
+      <!-- زر الإغلاق -->
+      <button onclick="document.getElementById('authModal').style.display = 'none'" style="
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 26px;
+            cursor: pointer;
+            z-index: 100;
+            transition: 0.3s;
+          " onmouseover="this.style.color = '#ff007a'" onmouseout="this.style.color = '#fff'">
+        ✖
+      </button>
+
+      <!-- قسم تسجيل الدخول (Login) -->
+      <div class="form-box login" dir="rtl">
+        <h2 class="animation" style="--i: 0; --j: 21">تسجيل الدخول</h2>
+        <form>
+          <div class="input-box animation" style="--i: 1; --j: 22">
+            <input type="email" id="loginEmailInput" required />
+            <label>البريد الإلكتروني</label>
+            <i class="bx bxs-envelope"></i>
+          </div>
+          <div class="input-box animation" style="--i: 2; --j: 23">
+            <input type="password" id="loginPasswordInput" required />
+            <label>كلمة المرور</label>
+            <i class="bx bxs-hide eye-icon" onclick="toggleAuthPassword('loginPasswordInput', this)"
+              style="cursor: pointer; pointer-events: auto"></i>
+          </div>
+          <div class="animation" style="--i: 3; --j: 24"
+            style="text-align: right; margin-top: -15px; margin-bottom: 15px">
+            <a href="#" onclick="handleResetPassword()" style="
+                  color: #ff007a;
+                  font-size: 13px;
+                  text-decoration: none;
+                  font-weight: bold;
+                ">هل نسيت كلمة المرور؟</a>
+          </div>
+          <button type="button" onclick="handleLoginCloud()" class="btn animation" style="--i: 4; --j: 25">
+            دخول
+          </button>
+          <!-- زر الدخول بجوجل -->
+          <button type="button" onclick="handleGoogleSignIn()" class="btn-google animation" style="--i: 6; --j: 27">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" />
+            المتابعة باستخدام جوجل
+          </button>
+          <div class="logreg-link animation" style="--i: 5; --j: 26">
+            <p>
+              ليس لديك حساب؟
+              <a href="#" class="register-link" onclick="
+                    document
+                      .getElementById('authMainContainer')
+                      .classList.add('active')
+                  ">إنشاء حساب جديد</a>
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <!-- قسم إنشاء الحساب (Register) -->
+      <div class="form-box register" dir="rtl">
+        <h2 class="animation" style="--i: 17; --j: 0">إنشاء حساب</h2>
+        <form>
+          <div class="input-box animation" style="--i: 18; --j: 1">
+            <input type="text" id="signupNameInput" required />
+            <label>الاسم الكامل</label>
+            <i class="bx bxs-user"></i>
+          </div>
+          <div class="input-box animation" style="--i: 19; --j: 2">
+            <input type="email" id="signupEmailInput" required />
+            <label>البريد الإلكتروني</label>
+            <i class="bx bxs-envelope"></i>
+          </div>
+          <div class="input-box animation" style="--i: 20; --j: 3">
+            <input type="password" id="signupPasswordInput" required />
+            <label>كلمة المرور</label>
+            <i class="bx bxs-hide eye-icon" onclick="toggleAuthPassword('signupPasswordInput', this)"
+              style="cursor: pointer; pointer-events: auto"></i>
+          </div>
+          <div class="input-box animation" style="--i: 21; --j: 4">
+            <input type="password" id="signupConfirmPasswordInput" required />
+            <label>تأكيد كلمة المرور</label>
+            <i class="bx bxs-hide eye-icon" onclick="toggleAuthPassword('signupConfirmPasswordInput', this)"
+              style="cursor: pointer; pointer-events: auto"></i>
+          </div>
+          <button type="button" onclick="handleSignupCloud()" class="btn animation" style="--i: 22; --j: 5">
+            تأكيد وإنشاء
+          </button>
+          <!-- زر الدخول بجوجل -->
+          <button type="button" onclick="handleGoogleSignIn()" class="btn-google animation" style="--i: 6; --j: 27">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" />
+            المتابعة باستخدام جوجل
+          </button>
+          <div class="logreg-link animation" style="--i: 23; --j: 6">
+            <p>
+              لديك حساب بالفعل؟
+              <a href="#" class="login-link" onclick="
+                    document
+                      .getElementById('authMainContainer')
+                      .classList.remove('active')
+                  ">تسجيل الدخول</a>
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <!-- النصوص الترحيبية -->
+      <div class="info-text login" dir="rtl">
+        <h2 class="animation" style="--i: 0; --j: 20">مرحباً بعودتك!</h2>
+        <p class="animation" style="--i: 1; --j: 21">
+          سعداء برؤيتك مجدداً. سجل دخولك للوصول إلى أرشيفك السحابي واستكمال
+          أعمالك.
+        </p>
+      </div>
+
+      <div class="info-text register" dir="rtl">
+        <h2 class="animation" style="--i: 17; --j: 0">أهلاً بك معنا!</h2>
+        <p class="animation" style="--i: 18; --j: 1">
+          انضم إلينا لإنشاء وتنسيق امتحاناتك باحترافية، وحفظ مسوداتك سحابياً
+          ومزامنتها عبر أجهزتك.
+        </p>
+
+        <!-- الرسائل التحذيرية (تم تغيير لون الإطار الجانبي للسيان المضيء) -->
+        <div class="animation" style="
+              --i: 19;
+              --j: 2;
+              margin-top: 25px;
+              padding: 15px;
+              background: rgba(0, 0, 0, 0.25);
+              border-radius: 15px;
+              border-right: 4px solid #43cbff;
+              line-height: 1.6;
+              box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            ">
+          <span style="
+                color: #fff;
+                font-size: 12.5px;
+                font-weight: bold;
+                display: block;
+              ">💡 برجاء وضع حساب جيميل حقيقي للتأكد منه.</span>
+          <span style="
+                color: #fff;
+                font-size: 12px;
+                font-weight: bold;
+                display: block;
+                margin-top: 4px;
+              ">⚠️ ملحوظة: يمكن إنشاء حساب واحد فقط لكل جهاز.</span>
+        </div>
+      </div>
+
+      <!-- اللوحة الخلفية ذات الزاوية المائلة -->
+      <div class="bg-panel"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer"></div>
+
+  <!-- بطاقة الـ VIP المستقبلية الفاخرة -->
+  <div id="vipModal" class="custom-modal">
+    <div class="modal-content f-vip-modal">
+      <!-- الترويسة الذهبية -->
+      <div class="f-vip-header">
+        <div class="f-vip-crown-glow">
+          <i class="bx bxs-crown"></i>
+        </div>
+        <h3 class="f-vip-title">تفعيل النسخة الاحترافية (VIP)</h3>
+        <p id="vipModalText" class="f-vip-subtitle">
+          يرجى إدخال كود التفعيل الفريد للاستمرار.
+        </p>
+      </div>
+
+      <!-- حقل إدخال الكود -->
+      <div class="f-vip-body">
+        <div class="f-vip-input-group">
+          <i class="bx bx-key f-input-icon"></i>
+          <input type="text" id="vipCodeInput" class="f-vip-input" placeholder="أدخل كود التفعيل هنا..."
+            autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- أزرار التفعيل -->
+      <div class="f-vip-actions">
+        <button class="f-vip-btn f-vip-cancel" onclick="document.getElementById('vipModal').style.display = 'none'">
+          إلغاء
+        </button>
+        <button class="f-vip-btn f-vip-activate" onclick="verifyVIPCode()">
+          تفعيل الكود <i class="bx bx-check-shield"></i>
+        </button>
+      </div>
+
+      <!-- التواصل الاجتماعي (الفوتر) -->
+      <div class="f-vip-footer">
+        <p>للاشتراك والحصول على الأكواد المخصصة، تواصل معي عبر:</p>
+        <div class="f-vip-socials">
+          <!-- تم دمج روابطك الخاصة لتعمل مع الأيقونات المضيئة الجديدة -->
+          <a href="https://m.me/eyad.m.d.2025" target="_blank" class="f-social-btn f-messenger" title="ماسنجر"><i
+              class="bx bxl-messenger"></i></a>
+          <a href="https://t.me/+201155324374" target="_blank" class="f-social-btn f-telegram" title="تيليجرام"><i
+              class="bx bxl-telegram"></i></a>
+          <a href="https://wa.me/+201155324374" target="_blank" class="f-social-btn f-whatsapp" title="واتساب"><i
+              class="bx bxl-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="adminModal" class="custom-modal">
+    <div class="modal-content admin-premium-modal">
+      <!-- الترويسة -->
+      <div class="admin-header">
+        <div class="admin-icon-wrapper">
+          <i data-lucide="shield-alert"></i>
+        </div>
+        <div>
+          <h3>لوحة التحكم الإدارية (Admin)</h3>
+          <p>توليد الأكواد وإدارة صلاحيات المستخدمين</p>
+        </div>
+      </div>
+
+      <!-- مصنع الأكواد -->
+      <div class="admin-section">
+        <h4 class="section-title">
+          <i data-lucide="key"></i> مصنع الأكواد السحابي
+        </h4>
+        <div class="admin-grid-2">
+          <div class="form-group">
+            <label>نوع الباقة</label>
+            <select id="adminCodeType" class="premium-input">
+              <option value="7">أسبوع (7 أيام)</option>
+              <option value="30">شهر (30 يوماً)</option>
+              <option value="365">سنة (365 يوماً)</option>
+              <option value="9999">مدى الحياة</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>العدد المطلوب</label>
+            <input type="number" id="adminCodeCount" value="5" min="1" max="100" class="premium-input" />
+          </div>
+        </div>
+        <button onclick="generateDynamicCodes()" class="btn-premium btn-generate">
+          <i data-lucide="zap"></i> توليد الأكواد وحفظها
+        </button>
+        <textarea id="generatedCodesOutput" rows="4" class="premium-textarea"
+          placeholder="ستظهر الأكواد هنا بمجرد توليدها..." readonly></textarea>
+      </div>
+
+      <!-- حاوية إدارة المستخدمين (تُحقن من الـ JS) -->
+      <div id="adminDynamicToolsContainer"></div>
+
+      <!-- التذييل -->
+      <div class="admin-footer">
+        <button onclick="
+              document.getElementById('adminModal').style.display = 'none'
+            " class="btn-premium btn-close-admin">
+          إغلاق اللوحة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="analyticsModal" class="custom-modal">
+    <div class="modal-content" style="text-align: right">
+      <h3 style="
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+          ">
+        📊 التقرير التحليلي
+      </h3>
+      <div class="stat-box">
+        <span>العدد الإجمالي للمفردات:</span><span class="stat-value" id="statTotal">0</span>
+      </div>
+      <div style="margin-bottom: 20px">
+        <div style="
+              display: flex;
+              justify-content: space-between;
+              font-weight: bold;
+              font-size: 14px;
+            ">
+          <span>اختيار من متعدد (MCQ)</span><span id="statMcqCount">0</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="statMcqBar" style="width: 0%; background: var(--primary-color)"></div>
+        </div>
+      </div>
+      <div style="margin-bottom: 20px">
+        <div style="
+              display: flex;
+              justify-content: space-between;
+              font-weight: bold;
+              font-size: 14px;
+            ">
+          <span>صواب وخطأ (T/F)</span><span id="statTfCount">0</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="statTfBar" style="width: 0%; background: #f59e0b"></div>
+        </div>
+      </div>
+      <div style="margin-bottom: 20px">
+        <div style="
+              display: flex;
+              justify-content: space-between;
+              font-weight: bold;
+              font-size: 14px;
+            ">
+          <span>أسئلة مقالية (Essay)</span><span id="statEssayCount">0</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="statEssayBar" style="width: 0%; background: #8b5cf6"></div>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 30px">
+        <button onclick="
+              document.getElementById('analyticsModal').style.display = 'none'
+            " style="
+              background: #e2e8f0;
+              border: none;
+              padding: 12px 30px;
+              border-radius: 8px;
+              cursor: pointer;
+              font-weight: bold;
+            ">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة المساعد الذكي المستقبلية (نظام المحادثة مع الأرشيف السحابي) -->
+  <div id="aiModal" class="custom-modal">
+    <div class="modal-content f-ai-modal"
+      style="display: flex; flex-direction: row; height: 85vh; padding: 0; max-width: 950px; overflow: hidden;">
+
+      <!-- القائمة الجانبية (الأرشيف السحابي) -->
+      <div class="f-ai-sidebar"
+        style="width: 260px; background: rgba(255,255,255,0.6); border-left: 1px solid rgba(168, 85, 247, 0.2); display: flex; flex-direction: column; z-index: 10;">
+        <div style="padding: 15px; border-bottom: 1px solid rgba(168, 85, 247, 0.2);">
+          <button
+            style="width: 100%; justify-content: center; background: linear-gradient(135deg, #a855f7, #06b6d4); color: white; padding: 12px; border-radius: 12px; border: none; font-weight: 900; font-family: inherit; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 5px 15px rgba(168, 85, 247, 0.3);"
+            onclick="startNewAIChat()">
+            <i class="bx bx-plus" style="font-size: 18px;"></i> محادثة جديدة
+          </button>
+        </div>
+        <div style="padding: 10px 15px 5px; font-size: 12px; font-weight: 900; color: #64748b;">سجل المحادثات السحابي
+        </div>
+        <div id="aiHistoryList"
+          style="flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 6px;">
+          <div style="text-align: center; color: #94a3b8; font-size: 12px; margin-top: 20px;">جاري تحميل الأرشيف...
+          </div>
+        </div>
+      </div>
+
+      <!-- منطقة المحادثة الرئيسية -->
+      <div style="flex: 1; display: flex; flex-direction: column; position: relative;">
+
+        <!-- الترويسة العلوية -->
+        <div class="f-ai-header" style="justify-content: space-between; padding: 15px 25px;">
+          <div style="display: flex; align-items: center; gap: 15px;">
+            <div class="f-ai-icon-pulse"><i class="bx bx-bot"></i></div>
+            <h3 class="f-ai-title" id="currentChatTitle">محادثة جديدة</h3>
+          </div>
+          <button onclick="document.getElementById('aiModal').style.display = 'none'"
+            style="background:transparent; border:none; font-size:26px; color:#ef4444; cursor:pointer; padding:0;"><i
+              class="bx bx-x"></i></button>
+        </div>
+
+        <!-- مساحة المحادثة (الشات) -->
+        <div id="aiChatOutput" class="f-ai-chat-output"
+          style="display: flex; flex-direction: column; gap: 15px; flex: 1; overflow-y: auto; padding: 20px; background: transparent; border: none; box-shadow: none;">
+          <!-- ستظهر المحادثات هنا -->
+        </div>
+
+        <!-- مساحة الإدخال والأزرار -->
+        <div class="f-ai-input-area"
+          style="padding: 15px 25px; border-top: 1px solid rgba(168, 85, 247, 0.2); background: rgba(255,255,255,0.4);">
+          <div class="f-ai-upload-zone"
+            style="padding: 8px; min-height: unset; margin-bottom: 10px; flex-direction: row; justify-content: center; border-radius: 10px; gap: 5px;"
+            onclick="document.getElementById('aiFileInput').click()">
+            <input type="file" id="aiFileInput" accept="image/*,.pdf,.txt" multiple hidden
+              onchange="document.getElementById('aiFileName').innerText = this.files.length > 0 ? 'تم إرفاق ' + this.files.length + ' ملفات 📎' : 'إرفاق ملف للتحليل'" />
+            <i class="bx bx-cloud-upload" style="font-size: 20px;"></i> <span id="aiFileName"
+              style="font-size: 13px;">إرفاق ملف للتحليل</span>
+          </div>
+
+          <textarea id="aiTextInput" class="f-ai-textarea"
+            style="height: 60px; padding: 12px; margin-bottom: 12px; border-radius: 12px; font-size: 14px;"
+            placeholder="اكتب رسالتك أو تعديلك هنا..."></textarea>
+
+          <div class="f-ai-main-actions" style="display: flex; justify-content: flex-end; align-items: center;">
+            <div style="display: flex; gap: 8px;">
+              <button class="f-ai-btn f-ai-orange" style="padding: 10px 15px;"
+                onclick="generateAIQuestions('classify')"><i class="bx bx-bar-chart-square"></i> تحليل</button>
+              <button class="f-ai-btn f-ai-purple" style="padding: 10px 15px;" onclick="generateAIQuestions('quiz')"><i
+                  class="bx bx-sparkles"></i> توليد</button>
+              <button class="f-ai-btn f-ai-blue" style="padding: 10px 20px;" onclick="generateAIQuestions('general')"><i
+                  class="bx bx-send"></i> إرسال</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="custom-modal">
+    <div class="modal-content">
+      <h3 style="color: #ef4444; margin-top: 0">⚠️ تأكيد الإجراء</h3>
+      <p>هل أنت متأكد من مسح البيانات والبدء بمشروع جديد؟</p>
+      <div style="
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+          ">
+        <button onclick="
+              executeClearData();
+              document.getElementById('confirmModal').style.display = 'none';
+            " style="
+              background: #ef4444;
+              color: white;
+              border: none;
+              padding: 12px 30px;
+              border-radius: 8px;
+            ">
+          تأكيد المسح
+        </button>
+        <button onclick="
+              document.getElementById('confirmModal').style.display = 'none'
+            " style="
+              background: #e2e8f0;
+              border: none;
+              padding: 12px 30px;
+              border-radius: 8px;
+            ">
+          إلغاء
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="printArea"></div>
+
+  <script src="script.js"></script>
+  <script src="main.js"></script>
+
+  <!-- سكريبت القوائم العائمة والمراقب الذكي (Observer) -->
+  <script>
+    function toggleFloatingPanel(panelId) {
+      const panel = document.getElementById(panelId);
+      document.querySelectorAll(".floating-panel").forEach((p) => {
+        if (p.id !== panelId) p.style.display = "none";
+      });
+      panel.style.display =
+        panel.style.display === "none" || panel.style.display === ""
+          ? "block"
+          : "none";
+    }
+    function closeFloatingPanel(panelId) {
+      document.getElementById(panelId).style.display = "none";
+    }
+    function toggleCustomDropdown(menuId) {
+      const menu = document.getElementById(menuId);
+      menu.style.display =
+        menu.style.display === "none" || menu.style.display === ""
+          ? "flex"
+          : "none";
+    }
+    function closeCustomDropdown(menuId) {
+      document.getElementById(menuId).style.display = "none";
+    }
+
+    // إغلاق القوائم الذكي عند الضغط خارجها
+    document.addEventListener("click", function (event) {
+      const menus = [
+        "insertMenu",
+        "profileDropdownMenu",
+        "systemMenu",
+        "smartToolsMenu",
+      ];
+
+      menus.forEach((menuId) => {
+        const menuEl = document.getElementById(menuId);
+        const toggleBtn = event.target.closest(
+          `button[onclick*="toggleCustomDropdown('${menuId}')"]`,
+        );
+
+        if (
+          menuEl &&
+          menuEl.style.display === "flex" &&
+          !toggleBtn &&
+          !menuEl.contains(event.target)
+        ) {
+          menuEl.style.display = "none";
+        }
+      });
+    });
+
+    // المراقب السحري: يقوم بتبديل أزرار الناف بار وإغلاق نافذة الدخول تلقائياً بمجرد تسجيل الدخول
+    window.addEventListener("DOMContentLoaded", () => {
+      const profileSec = document.getElementById("userProfileSection");
+      if (profileSec) {
+        const observer = new MutationObserver(() => {
+          const guestNav = document.getElementById("guestNavButtons");
+          const loggedInNav = document.getElementById("loggedInNav");
+          const authModal = document.getElementById("authModal");
+
+          if (profileSec.style.display !== "none") {
+            guestNav.style.display = "none";
+            loggedInNav.style.display = "block";
+            authModal.style.display = "none"; // يغلق المربع المنبثق فور الدخول
+          } else {
+            guestNav.style.display = "flex";
+            loggedInNav.style.display = "none";
+          }
+        });
+        observer.observe(profileSec, {
+          attributes: true,
+          attributeFilter: ["style"],
+        });
+      }
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <div id="adminPanelModal" class="modal" style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 99999;
+        justify-content: center;
+        align-items: center;
+      ">
+    <div class="modal-content admin-dashboard" style="
+          background: white;
+          width: 90%;
+          max-width: 1000px;
+          padding: 25px;
+          border-radius: 20px;
+          max-height: 90vh;
+          overflow-y: auto;
+        ">
+      <div style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+          ">
+        <h2 style="color: var(--primary-color)">
+          📊 لوحة تحكم الإدارة (Admin Panel)
+        </h2>
+        <button onclick="
+              document.getElementById('adminPanelModal').style.display = 'none'
+            " style="
+              background: red;
+              color: white;
+              border: none;
+              padding: 10px 15px;
+              border-radius: 10px;
+              cursor: pointer;
+            ">
+          إغلاق ✖
+        </button>
+      </div>
+
+      <div class="stats-grid" style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+          ">
+        <div class="stat-card" style="
+              background: #f8fafc;
+              padding: 15px;
+              border-radius: 15px;
+              box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            ">
+          <canvas id="usersActivityChart"></canvas>
+        </div>
+        <div class="stat-card" style="
+              background: #f8fafc;
+              padding: 15px;
+              border-radius: 15px;
+              box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            ">
+          <canvas id="aiUsageChart"></canvas>
+        </div>
+        <div class="stat-card" style="
+              background: #f8fafc;
+              padding: 15px;
+              border-radius: 15px;
+              box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            ">
+          <canvas id="codesUsageChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="changePasswordModal" class="custom-modal">
+    <div class="modal-content" style="
+          border-top: 5px solid #0284c7;
+          text-align: right;
+          max-width: 400px;
+        ">
+      <h3 style="color: #0284c7; margin-top: 0; text-align: center">
+        🔑 تغيير كلمة المرور
+      </h3>
+      <div class="settings-grid" style="grid-template-columns: 1fr; gap: 15px">
+        <div class="form-group">
+          <label>كلمة المرور القديمة</label>
+          <div class="password-wrapper">
+            <input type="password" id="oldPasswordInput" placeholder="أدخل الباسورد القديم" />
+            <button type="button" class="toggle-password-btn"
+              onclick="togglePasswordVisibility('oldPasswordInput', this)">
+              👁️
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور الجديدة</label>
+          <div class="password-wrapper">
+            <input type="password" id="newPasswordInput" placeholder="أدخل الباسورد الجديد" />
+            <button type="button" class="toggle-password-btn"
+              onclick="togglePasswordVisibility('newPasswordInput', this)">
+              👁️
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>تأكيد كلمة المرور الجديدة</label>
+          <div class="password-wrapper">
+            <input type="password" id="confirmNewPasswordInput" placeholder="تأكيد الباسورد الجديد" />
+            <button type="button" class="toggle-password-btn" onclick="
+                  togglePasswordVisibility('confirmNewPasswordInput', this)
+                ">
+              👁️
+            </button>
+          </div>
+        </div>
+        <button class="btn-tool" onclick="handleChangePassword()" style="
+              justify-content: center;
+              background: #0284c7;
+              color: white;
+              padding: 12px;
+              font-size: 16px;
+              border: none;
+            ">
+          حفظ وتغيير الباسورد
+        </button>
+        <button class="btn-tool" onclick="
+              document.getElementById('changePasswordModal').style.display =
+                'none'
+            " style="
+              justify-content: center;
+              background: #e2e8f0;
+              color: #1e293b;
+              padding: 12px;
+              font-size: 16px;
+              border: none;
+            ">
+          إلغاء
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- ======================================================== -->
+  <!-- 📷 منظومة التصحيح الإلكتروني المؤسسية (Enterprise OMR) -->
+  <!-- ======================================================== -->
+  <div id="scannerModal" class="custom-modal" style="z-index: 9999999;">
+    <div class="modal-content"
+      style="max-width: 800px; padding: 0; overflow: hidden; background: #0f172a; border: 1px solid rgba(16, 185, 129, 0.4); box-shadow: 0 25px 50px rgba(0,0,0,0.8), 0 0 30px rgba(16, 185, 129, 0.2); border-radius: 24px;">
+
+      <!-- الترويسة -->
+      <div
+        style="padding: 20px 25px; background: linear-gradient(135deg, #064e3b, #0f172a); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1);">
+        <h3 style="color: #10b981; margin: 0; display: flex; align-items: center; gap: 10px; font-weight: 900;">
+          <i class='bx bx-scan' style="font-size: 28px;"></i> نظام التصحيح الإلكتروني (OMR)
+        </h3>
+        <button onclick="closeScannerModal()"
+          style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); width: 35px; height: 35px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 22px; transition: 0.3s;">
+          <i class='bx bx-x'></i>
+        </button>
+      </div>
+
+      <!-- شاشة الكاميرا النظيفة -->
+      <div
+        style="position: relative; width: 100%; height: 55vh; min-height: 400px; background: #000; display: flex; justify-content: center; align-items: center; overflow: hidden;">
+        <video id="scannerVideo" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
+
+        <!-- رسالة توجيه بسيطة في الأعلى لا تعيق الرؤية -->
+        <div
+          style="position: absolute; top: 15px; background: rgba(0,0,0, 0.7); color: #10b981; padding: 8px 15px; border-radius: 10px; font-size: 13px; font-weight: bold; pointer-events: none;">
+          املأ الشاشة بالورقة البيضاء كاملة وتأكد من ظهور المربعات الأربعة
+        </div>
+        <canvas id="scannerCanvas" style="display: none;"></canvas>
+      </div>
+
+      <!-- لوحة التحكم والنتائج (محدثة بخزنة الامتحانات) -->
+      <div style="padding: 25px; background: #1e293b; display: flex; flex-direction: column; gap: 20px;">
+        <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
+          <div
+            style="flex: 1; min-width: 250px; background: #0f172a; border: 1px solid rgba(255,255,255,0.1); padding: 12px 15px; border-radius: 12px; display: flex; align-items: center; gap: 10px;">
+            <i class='bx bx-archive' style="color: #f59e0b; font-size: 24px;"></i>
+            <div style="display: flex; flex-direction: column; text-align: right; width: 100%;">
+              <span style="font-size: 11px; color: #94a3b8;">اختر الامتحان المراد تصحيحه:</span>
+              <div style="display: flex; gap: 10px; align-items: center;">
+                <select id="scannerExamSelect"
+                  style="flex:1; background: transparent; color: #10b981; border: none; font-family: inherit; font-size: 14px; font-weight: 900; outline: none; margin-top: 4px; padding: 0; cursor: pointer;">
+                  <option value="">جاري تحميل الخزنة...</option>
+                </select>
+                <!-- زر حذف امتحان واحد -->
+                <button onclick="deleteExamFromVault()" title="حذف الامتحان المحدد فقط"
+                  style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; width: 30px; height: 30px; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s; padding: 0; flex-shrink: 0;">
+                  <i class='bx bx-trash' style="font-size: 16px;"></i>
+                </button>
+                <!-- زر تفريغ الخزنة بالكامل -->
+                <button onclick="clearEntireVault()" title="تفريغ الخزنة بالكامل"
+                  style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; padding: 0 10px; height: 30px; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.2s; font-size: 11px; font-weight: bold; flex-shrink: 0;">
+                  مسح الكل
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- قائمة اختيار النموذج -->
+          <div style="margin-bottom: 15px; text-align: right;">
+            <label style="color: #94a3b8; font-size: 13px; margin-bottom: 5px; display: block;">تحديد نموذج
+              الاختبار:</label>
+            <select id="manualModelSelect"
+              style="width: 100%; background: #1e293b; color: #fff; border: 1px solid #334155; padding: 10px; border-radius: 8px; font-size: 15px; outline: none;">
+              <option value="auto">🤖 تحديد النموذج تلقائياً (ذكاء اصطناعي)</option>
+              <option value="0">نموذج أ</option>
+              <option value="1">نموذج ب</option>
+              <option value="2">نموذج ج</option>
+              <option value="3">نموذج د</option>
+            </select>
+          </div>
+          <button onclick="captureAndGradeEnterprise()"
+            style="background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 15px 30px; border-radius: 12px; font-weight: 900; font-family: inherit; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4); transition: 0.3s; flex-shrink: 0;">
+            <i class='bx bx-camera' style="font-size: 22px;"></i> مسح وتصحيح
+          </button>
+        </div>
+        <!-- زر رفع الصورة من الاستوديو (الفكرة العبقرية) -->
+        <input type="file" id="uploadImageInput" accept="image/*" style="display: none;"
+          onchange="handleImageUpload(event)">
+        <button class="word-btn" style="background: #8b5cf6; color: white; border: none; margin-top: 10px;"
+          onclick="document.getElementById('uploadImageInput').click()">
+          <span style="font-size: 20px">📁</span> رفع وتصحيح صورة من الاستوديو
+        </button>
+        <div id="scannerResult"
+          style="background: rgba(0,0,0,0.2); border-radius: 16px; padding: 0; color: #fff; min-height: 120px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.05); overflow: hidden;">
+          <div
+            style="padding: 30px; color: #64748b; font-weight: bold; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+            <i class='bx bx-qr-scan' style="font-size: 40px; opacity: 0.5;"></i>
+            سيتم عرض التقرير الأكاديمي للطالب هنا بعد المسح
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+<!-- 🎨 ستوديو التصميم (الاقتراحات الجاهزة + AI Chat) -->
+<div id="coverGeneratorModal" class="custom-modal" style="display:none; z-index: 999999; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.95); justify-content: center; align-items: center; backdrop-filter: blur(10px); direction: rtl;">
+    <div class="modal-content" style="width: 98vw; height: 95vh; max-width: 1600px; background: #f1f5f9; border-radius: 20px; box-shadow: 0 25px 50px rgba(0,0,0,0.5); display: flex; flex-direction: column; overflow: hidden; padding: 0;">
+        
+        <!-- الهيدر (ثابت) -->
+        <div style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 15px 30px; border-bottom: 1px solid #e2e8f0; z-index: 20;">
+            <h2 style="margin: 0; color: #7e22ce; font-size: 22px; font-weight: 900; display: flex; align-items: center; gap: 10px;"><i class='bx bx-palette' style="font-size: 28px; background: #f3e8ff; padding: 8px; border-radius: 10px; color: #9333ea;"></i> ستوديو الأغلفة (تصاميم جاهزة + AI)</h2>
+            <button onclick="document.getElementById('coverGeneratorModal').style.display='none'" style="background: #fee2e2; color: #ef4444; border: none; width: 40px; height: 40px; border-radius: 10px; font-size: 20px; cursor: pointer; font-weight: bold;">✖</button>
+        </div>
+        
+        <div style="display: flex; flex: 1; overflow: hidden; height: 100%;">
+            
+            <!-- الجزء الأيمن: لوحة التحكم والاقتراحات والشات -->
+            <div style="width: 35%; min-width: 380px; display: flex; flex-direction: column; background: #ffffff; border-left: 2px solid #e2e8f0; z-index: 10; height: 100%;">
+                
+                <div style="flex: 1; overflow-y: auto; display: flex; flex-direction: column;">
+                    <!-- 1. إدخال البيانات -->
+                    <div style="padding: 15px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                            <input type="text" id="covTitle" value="المراجعة النهائية" oninput="updateCoverElements()" placeholder="العنوان" style="padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; font-weight: bold;">
+                            <input type="text" id="covSubject" value="كيمياء - 3 ثانوي" oninput="updateCoverElements()" placeholder="المادة" style="padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; font-weight: bold;">
+                            <input type="text" id="covTeacher" value="إعداد الأستاذ" oninput="updateCoverElements()" placeholder="المعلم" style="padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; font-weight: bold;">
+                            <input type="text" id="covPhone" value="01xxxxxxxxx" oninput="updateCoverElements()" placeholder="التواصل" style="padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; font-weight: bold;">
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <input type="color" id="covTitleColor" value="#ffffff" oninput="updateCoverElements()" style="width: 40px; height: 35px; border-radius: 6px; cursor: pointer;">
+                            <input type="color" id="covTextColor" value="#fbbf24" oninput="updateCoverElements()" style="width: 40px; height: 35px; border-radius: 6px; cursor: pointer;">
+                            <button onclick="document.getElementById('covCustomBgFile').click()" style="flex: 1; height: 35px; border-radius: 6px; background: #1e293b; color: white; border: none; cursor: pointer; font-size: 12px; font-weight: bold;">صورة من جهازك <i class='bx bx-upload'></i></button>
+                            <input type="file" id="covCustomBgFile" accept="image/*" style="display: none;" onchange="handleCustomBgUpload(event)">
+                        </div>
+                    </div>
+
+                    <!-- 2. قسم الاقتراحات الجاهزة (الجديد) -->
+                    <div style="padding: 15px; background: #eff6ff; border-bottom: 1px solid #e2e8f0;">
+                        <button onclick="generateAISuggestions()" style="width: 100%; background: #3b82f6; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3); transition: 0.2s;"><i class='bx bx-magic-wand'></i> توليد تصاميم جاهزة للمادة</button>
+                        <div id="aiSuggestionsGrid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;"></div>
+                    </div>
+
+                    <!-- 3. شات الذكاء الاصطناعي -->
+                    <div id="aiDesignerChat" style="flex: 1; padding: 15px; display: flex; flex-direction: column; gap: 12px; background: #fdfaf5; min-height: 200px;">
+                        <div style="background: #f3e8ff; color: #6b21a8; padding: 12px 15px; border-radius: 15px 15px 0 15px; align-self: flex-start; max-width: 85%; font-size: 13px; line-height: 1.6; border: 1px solid #e9d5ff;">
+                            <strong>مرحباً يا هندسة! 🚀</strong><br>
+                            يمكنك اختيار تصميم جاهز من الأعلى، أو اطلب مني هنا: "غير اللون لأحمر" أو "اكتبلي 3 أسئلة".
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. صندوق الإدخال والاعتماد (ثابت بالأسفل) -->
+                <div style="flex-shrink: 0; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; flex-direction: column; padding: 15px;">
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                        <input type="text" id="aiCoverPrompt" placeholder="اطلب من الذكاء الاصطناعي..." style="flex: 1; padding: 12px 15px; border-radius: 12px; border: 2px solid #e9d5ff; outline: none; font-size: 13px;">
+                        <button onclick="sendPromptToAIDesigner()" style="background: linear-gradient(135deg, #a855f7, #7e22ce); color: white; border: none; width: 45px; height: 45px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 20px;"><i class='bx bx-send'></i></button>
+                    </div>
+                    <button onclick="insertLiveCoverToEditor()" style="width: 100%; background: #10b981; color: white; font-size: 15px; padding: 12px; font-weight: bold; border-radius: 10px; border: none; cursor: pointer;"><i class='bx bx-check-double'></i> اعتماد وإدراج الغلاف في الملزمة</button>
+                </div>
+            </div>
+            
+            <!-- الجزء الأيسر: مساحة العمل (Canvas) -->
+            <div id="previewContainerWrapper" style="width: 65%; flex: 1; background: #0f172a; display: flex; justify-content: center; align-items: center; padding: 20px; position: relative; overflow: hidden; box-shadow: inset 10px 0 30px rgba(0,0,0,0.5);">
+                <div style="position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.7); color: #34d399; padding: 8px 15px; border-radius: 20px; font-size: 12px; font-weight: bold; z-index:100;">
+                    <i class='bx bx-move'></i> اسحب النصوص بالماوس لتحريكها
+                </div>
+                
+                <div id="scaleWrapper" style="transform-origin: center center; display: flex; align-items: center; justify-content: center; transition: transform 0.1s;">
+                    <!-- تم دمج خصائص الخلفية بشكل صحيح لتمنع اللون الأسود من تغطية الصورة -->
+                    <div id="liveCoverPreview" style="width: 794px; height: 1122px; background: url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80') center/cover no-repeat; box-shadow: 0 25px 60px rgba(0,0,0,0.8); position: relative; overflow: hidden;">
+                        
+                        <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.6); pointer-events: none; z-index: 1;"></div>
+                        
+                        <div id="dragSubject" class="draggable-item" style="position: absolute; top: 150px; left: 0; width: 100%; text-align: center; font-size: 40px; font-weight: 900; color: #fbbf24; cursor: grab; user-select: none; padding: 0 20px; box-sizing: border-box; text-shadow: 2px 2px 10px rgba(0,0,0,0.8); z-index: 10;">كيمياء - 3 ثانوي</div>
+                        <div id="dragTitle" class="draggable-item" style="position: absolute; top: 250px; left: 0; width: 100%; text-align: center; font-size: 75px; font-weight: 900; color: #ffffff; cursor: grab; user-select: none; padding: 0 20px; box-sizing: border-box; text-shadow: 4px 4px 15px rgba(0,0,0,0.9); z-index: 10;">المراجعة النهائية</div>
+                        <div id="dragTeacher" class="draggable-item" style="position: absolute; top: 800px; left: 0; width: 100%; text-align: center; font-size: 45px; font-weight: bold; color: #ffffff; cursor: grab; user-select: none; padding: 0 20px; box-sizing: border-box; text-shadow: 2px 2px 10px rgba(0,0,0,0.8); z-index: 10;">إعداد الأستاذ</div>
+                        <div id="dragPhone" class="draggable-item" style="position: absolute; top: 900px; left: 0; width: 100%; text-align: center; font-size: 30px; font-weight: bold; color: #fbbf24; cursor: grab; user-select: none; padding: 0 20px; box-sizing: border-box; text-shadow: 2px 2px 10px rgba(0,0,0,0.8); z-index: 10;">01xxxxxxxxx</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+  <!-- ⚙️ نافذة إعدادات طباعة الملزمة (ترويسة وعلامة مائية) -->
+  <div id="bookletSettingsModal" class="custom-modal"
+    style="display:none; z-index: 999999; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); justify-content: center; align-items: center; backdrop-filter: blur(5px);">
+    <div class="modal-content"
+      style="max-width: 600px; width: 95%; text-align: right; background: var(--ui-container); border: 1px solid var(--ui-border); padding: 30px; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.3);">
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary-color); padding-bottom: 15px; margin-bottom: 20px;">
+        <h2 style="margin: 0; color: var(--primary-color);"><i class='bx bx-printer'></i> إعدادات طباعة الملزمة</h2>
+        <button onclick="document.getElementById('bookletSettingsModal').style.display='none'"
+          style="background: #fee2e2; color: #ef4444; border: none; width: 35px; height: 35px; border-radius: 8px; font-size: 20px; cursor: pointer;">✖</button>
+      </div>
+
+      <div class="settings-grid" style="grid-template-columns: 1fr; gap: 15px;">
+        <div class="form-group"
+          style="background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0;">
+          <label style="color: #3b82f6;"><i class='bx bx-heading'></i> الترويسة العلوية (تتكرر آلياً في كل صفحة)</label>
+          <input type="text" id="bkHeader" class="ui-input" placeholder="مثال: الباب الأول - مادة الكيمياء">
+        </div>
+
+        <div class="form-group"
+          style="background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0;">
+          <label style="color: #3b82f6;"><i class='bx bx-watermark'></i> العلامة المائية الشفافة (لحماية حقوقك)</label>
+          <input type="text" id="bkWatermark" class="ui-input" placeholder="مثال: يمنع التصوير - إعداد أ/ فلان">
+        </div>
+
+        <div class="form-group"
+          style="background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0;">
+          <label style="color: #3b82f6;"><i class='bx bx-border-bottom'></i> التذييل السفلي (يتكرر آلياً في كل
+            صفحة)</label>
+          <input type="text" id="bkFooter" class="ui-input" placeholder="مثال: رقم الحجز: 01xxxxxxxxx">
+        </div>
+      </div>
+
+      <button onclick="printBookletFinal()" class="btn"
+        style="margin-top: 20px; width: 100%; background: linear-gradient(135deg, #3b82f6, #2563eb); font-size: 18px;"><i
+          class='bx bx-printer'></i> تطبيق وتصدير الملزمة الآن</button>
+    </div>
+  </div>
+    <script>
+    // دالة حفظ رقم واتساب المدرس في حسابه الشخصي فقط
+    async function saveTeacherWhatsApp() {
+      const user = firebase.auth().currentUser;
+      if (!user) {
+        alert("⚠️ يرجى تسجيل الدخول بحساب المعلم أولاً!");
+        return;
+      }
+
+      const inputEl = document.getElementById("teacherWhatsappInput");
+      const cleanPhone = (inputEl ? inputEl.value : "").replace(/[^0-9]/g, "");
+
+      if (cleanPhone.length < 10) {
+        alert("⚠️ يرجى إدخال رقم واتساب صحيح (مثال: 01012345678)");
+        return;
+      }
+
+      try {
+        await firebase.firestore().collection("users").doc(user.uid).set({
+          whatsapp: cleanPhone
+        }, { merge: true });
+
+        if (typeof showToast === "function") {
+          showToast("✅ تم حفظ رقم الواتساب بنجاح لطلابك!", "success");
+        } else {
+          alert("✅ تم حفظ رقم الواتساب بنجاح! سيظهر الآن لطلابك.");
+        }
+      } catch (err) {
+        alert("❌ حدث خطأ أثناء الحفظ: " + err.message);
+      }
+    }
+
+    // جلب الرقم المحفوظ تلقائياً عند فتح المدرس للصفحة
+    window.addEventListener("DOMContentLoaded", () => {
+      const waitFirebase = setInterval(() => {
+        if (typeof firebase !== "undefined" && firebase.apps.length > 0) {
+          clearInterval(waitFirebase);
+          firebase.auth().onAuthStateChanged(async (user) => {
+            if (user) {
+              try {
+                const doc = await firebase.firestore().collection("users").doc(user.uid).get();
+                if (doc.exists && doc.data().whatsapp) {
+                  const inputEl = document.getElementById("teacherWhatsappInput");
+                  if (inputEl) inputEl.value = doc.data().whatsapp;
+                }
+              } catch (e) {}
+            }
+          });
+        }
+      }, 300);
+    });
+    
+    let teacherAnnClassrooms = [];
+    let selectedAnnClassIds = new Set();
+    let annFirstLoadDone = false;
+
+    function renderAnnClassroomPills() {
+      const container = document.getElementById("annClassroomsSelector");
+      const counterEl = document.getElementById("annSelectedCounter");
+      const activeListEl = document.getElementById("activeClassAnnouncementsList");
+      if (!container) return;
+
+      if (teacherAnnClassrooms.length === 0) {
+        container.innerHTML = `<span style="font-size: 13px; color: #64748b;">لا توجد فصول حالياً — أنشئ فصلاً أولاً لتوجيه التنبيهات إليه.</span>`;
+        if (counterEl) counterEl.innerText = "0 فصول";
+        if (activeListEl) activeListEl.style.display = "none";
+        return;
+      }
+
+      const allSelected = selectedAnnClassIds.size === teacherAnnClassrooms.length;
+      if (counterEl) {
+        counterEl.innerText = allSelected
+          ? `محدد: كل الفصول (${teacherAnnClassrooms.length})`
+          : `محدد: ${selectedAnnClassIds.size} من ${teacherAnnClassrooms.length} فصل`;
+      }
+
+      // زر تحديد / إلغاء تحديد كل الفصول
+      let html = `
+        <button type="button" onclick="toggleAllAnnClassrooms()"
+          style="padding: 6px 13px; border-radius: 20px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px;
+          background: ${allSelected ? 'linear-gradient(135deg, #4f46e5, #7c3aed)' : 'var(--ui-container, #ffffff)'};
+          color: ${allSelected ? '#ffffff' : 'var(--ui-text, #334155)'};
+          border: 1.5px solid ${allSelected ? 'transparent' : 'var(--ui-border, #cbd5e1)'};">
+          ${allSelected ? '✅ كل الفصول' : '🌐 تحديد كل الفصول'}
+        </button>
+      `;
+
+      // أزرار الفصول الفردية
+      teacherAnnClassrooms.forEach(cls => {
+        const isSelected = selectedAnnClassIds.has(cls.id);
+        const hasAnn = cls.announcement && cls.announcement.trim().length > 0;
+        html += `
+          <button type="button" onclick="toggleSingleAnnClassroom('${cls.id}')"
+            style="padding: 6px 13px; border-radius: 20px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+            background: ${isSelected ? 'rgba(245, 158, 11, 0.16)' : 'var(--ui-container, #ffffff)'};
+            color: ${isSelected ? '#b45309' : 'var(--ui-text, #475569)'};
+            border: 1.5px solid ${isSelected ? '#f59e0b' : 'var(--ui-border, #cbd5e1)'};">
+            <span>${isSelected ? '☑️' : '⬜'}</span>
+            <span>${cls.name}</span>
+            ${hasAnn ? '<span title="يوجد تنبيه نشط لهذا الفصل" style="width:7px; height:7px; border-radius:50%; background:#10b981; display:inline-block;"></span>' : ''}
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      // عرض ملخص التنبيهات النشطة حالياً لكل فصل مع إمكانية تعديلها بضغطة
+      if (activeListEl) {
+        const classesWithAnn = teacherAnnClassrooms.filter(c => c.announcement && c.announcement.trim());
+        if (classesWithAnn.length > 0) {
+          activeListEl.style.display = "flex";
+          activeListEl.innerHTML = `<span style="font-size: 11.5px; font-weight: 800; color: #64748b; margin-bottom: 2px;">📌 التنبيهات النشطة حالياً (اضغط على أي تنبيه لتعديله):</span>` +
+            classesWithAnn.map(c => `
+              <div onclick="editClassroomAnn('${c.id}')" title="اضغط لتحميل هذا التنبيه وتعديله"
+                style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 12px; border-radius: 9px; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); font-size: 12.5px; cursor: pointer;">
+                <span style="font-weight: 800; color: #b45309; white-space: nowrap;">🏫 ${c.name}:</span>
+                <span style="flex: 1; color: var(--ui-text, #334155); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${c.announcement}</span>
+                <span style="font-size: 11px; color: var(--primary-color); font-weight: 800;">تعديل ✏️</span>
+              </div>
+            `).join('');
+        } else {
+          activeListEl.style.display = "none";
+        }
+      }
+    }
+
+    function toggleAllAnnClassrooms() {
+      if (selectedAnnClassIds.size === teacherAnnClassrooms.length) {
+        selectedAnnClassIds.clear();
+      } else {
+        teacherAnnClassrooms.forEach(c => selectedAnnClassIds.add(c.id));
+      }
+      renderAnnClassroomPills();
+    }
+
+    function toggleSingleAnnClassroom(classId) {
+      if (selectedAnnClassIds.has(classId)) {
+        selectedAnnClassIds.delete(classId);
+      } else {
+        selectedAnnClassIds.add(classId);
+      }
+      renderAnnClassroomPills();
+    }
+
+    function editClassroomAnn(classId) {
+      const target = teacherAnnClassrooms.find(c => c.id === classId);
+      if (!target) return;
+      const inputEl = document.getElementById("teacherAnnouncementInput");
+      if (inputEl) {
+        inputEl.value = target.announcement || "";
+        inputEl.focus();
+      }
+      selectedAnnClassIds.clear();
+      selectedAnnClassIds.add(classId);
+      renderAnnClassroomPills();
+    }
+
+    // حفظ أو مسح التنبيه للفصول المحددة فقط
+    async function saveTeacherAnnouncement(clearMode = false) {
+      const user = firebase.auth().currentUser;
+      if (!user) {
+        alert("⚠️ يرجى تسجيل الدخول بحساب المعلم أولاً!");
+        return;
+      }
+
+      if (selectedAnnClassIds.size === 0) {
+        const msg = "⚠️ اختر فصلاً واحداً على الأقل من القائمة، أو اضغط (تحديد كل الفصول).";
+        typeof showToast === "function" ? showToast(msg, "error") : alert(msg);
+        return;
+      }
+
+      const inputEl = document.getElementById("teacherAnnouncementInput");
+      const text = clearMode ? "" : (inputEl ? inputEl.value : "").trim();
+
+      if (!clearMode && !text) {
+        const msg = "⚠️ اكتب نص التنبيه أولاً، أو اضغط على زر (مسح التنبيه).";
+        typeof showToast === "function" ? showToast(msg, "error") : alert(msg);
+        return;
+      }
+
+      try {
+        const userRef = firebase.firestore().collection("users").doc(user.uid);
+        const snap = await userRef.get();
+        if (!snap.exists) return;
+
+        let classrooms = snap.data().classrooms || [];
+        let updatedCount = 0;
+
+        classrooms = classrooms.map(cls => {
+          if (selectedAnnClassIds.has(cls.id)) {
+            updatedCount++;
+            return { ...cls, announcement: text };
+          }
+          return cls;
+        });
+
+        await userRef.update({
+          classrooms: classrooms,
+          announcement: firebase.firestore.FieldValue.delete()
+        });
+
+        if (clearMode && inputEl) inputEl.value = "";
+
+        const successMsg = clearMode
+          ? `✅ تم مسح التنبيه عن ${updatedCount} فصل بنجاح!`
+          : `📢 تم نشر التنبيه لـ ${updatedCount} فصل بنجاح!`;
+
+        if (typeof showToast === "function") {
+          showToast(successMsg, "success");
+        } else {
+          alert(successMsg);
+        }
+      } catch (err) {
+        alert("❌ حدث خطأ أثناء الحفظ: " + err.message);
+      }
+    }
+
+    // مزامنة حية لفصول المعلم وتنبيهاتها
+    window.addEventListener("DOMContentLoaded", () => {
+      const waitAnnFirebase = setInterval(() => {
+        if (typeof firebase !== "undefined" && firebase.apps.length > 0) {
+          clearInterval(waitAnnFirebase);
+          firebase.auth().onAuthStateChanged((user) => {
+            if (user) {
+              firebase.firestore().collection("users").doc(user.uid).onSnapshot((doc) => {
+                if (doc.exists) {
+                  const data = doc.data();
+                  teacherAnnClassrooms = (data.classrooms || []).map(c => ({
+                    id: c.id,
+                    name: c.name,
+                    announcement: c.announcement || ""
+                  }));
+
+                  // في أول فتح للصفحة فقط: نحدد كل الفصول افتراضياً لسهولة النشر السريع
+                  if (!annFirstLoadDone) {
+                    teacherAnnClassrooms.forEach(c => selectedAnnClassIds.add(c.id));
+                    annFirstLoadDone = true;
+                  } else {
+                    // تنظيف أي فصل تم حذفه
+                    const validIds = new Set(teacherAnnClassrooms.map(c => c.id));
+                    selectedAnnClassIds.forEach(id => {
+                      if (!validIds.has(id)) selectedAnnClassIds.delete(id);
+                    });
+                  }
+
+                  renderAnnClassroomPills();
+                }
+              });
+            }
+          });
+        }
+      }, 300);
+    });
+  </script>
 </body>
 </html>

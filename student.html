@@ -1,0 +1,2770 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>بوابة الطالب الذكية - M&H Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="icon.png" />
+    
+    <!-- مكتبات Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+
+    <style>
+        /* =========================================================
+           🚀 NEO-SPATIAL HOLO-PRISM UI (FUTURISTIC ARCHITECTURE 2030)
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-canvas: #eef2ff;
+            --surface-glass: rgba(255, 255, 255, 0.78);
+            --surface-solid: rgba(255, 255, 255, 0.94);
+            --border-holo: rgba(255, 255, 255, 0.95);
+            --border-tech: rgba(99, 102, 241, 0.22);
+            --primary: #4f46e5;
+            --indigo-deep: #1e1b4b;
+            --violet: #7c3aed;
+            --cyan: #0284c7;
+            --neon-cyan: #06b6d4;
+            --neon-emerald: #10b981;
+            --neon-amber: #f59e0b;
+            --neon-rose: #f43f5e;
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --text-muted: #64748b;
+            --elevation-1: 0 14px 35px -10px rgba(30, 27, 75, 0.12), 0 2px 6px rgba(79, 70, 229, 0.06);
+            --elevation-2: 0 26px 55px -12px rgba(79, 70, 229, 0.26), 0 0 0 1.5px rgba(99, 102, 241, 0.25);
+        }
+
+        html, body {
+            font-family: 'Cairo', sans-serif;
+            background: #f0f4ff;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* شبكة هندسية مستقبلية + هالات طاقة متحركة */
+        .cyber-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(79, 70, 229, 0.14), transparent 42%),
+                radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.16), transparent 40%),
+                radial-gradient(circle at 50% 92%, rgba(124, 58, 237, 0.12), transparent 48%),
+                linear-gradient(160deg, #f5f7ff 0%, #eef2ff 50%, #e6f4fe 100%);
+        }
+        .cyber-grid-lines {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(79, 70, 229, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(79, 70, 229, 0.045) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+        }
+        .holo-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            animation: driftOrb 18s ease-in-out infinite alternate;
+        }
+        .holo-orb.one {
+            width: 380px; height: 380px;
+            background: rgba(99, 102, 241, 0.25);
+            top: -90px; right: -60px;
+        }
+        .holo-orb.two {
+            width: 340px; height: 340px;
+            background: rgba(6, 182, 212, 0.24);
+            bottom: -80px; left: -60px;
+            animation-delay: -6s;
+        }
+        @keyframes driftOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-35px, 30px) scale(1.12); }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(79, 70, 229, 0.3); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* =========================================================
+           1. بوابة الدخول المستقبلية (Orbital Holo-Portal)
+           ========================================================= */
+        #authScreen, #renewalScreen {
+            position: fixed; inset: 0; z-index: 999999;
+            display: flex; justify-content: center; align-items: center; padding: 16px;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(79, 70, 229, 0.2), transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.22), transparent 45%),
+                linear-gradient(135deg, #eef2ff 0%, #f8fafc 50%, #e0f2fe 100%);
+        }
+
+        .auth-box {
+            position: relative;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            padding: 36px 28px 30px 28px;
+            border-radius: 34px;
+            box-shadow: 0 32px 70px -15px rgba(30, 27, 75, 0.22), inset 0 1.5px 0 #ffffff;
+            width: 100%; max-width: 440px;
+            text-align: center;
+            border: 1.5px solid #ffffff;
+            max-height: 94vh; overflow-y: auto;
+            animation: portalAscend 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* شريط علوي متوهج للبوابة */
+        .auth-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 18%; right: 18%; height: 4px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--neon-cyan), transparent);
+            border-radius: 0 0 10px 10px;
+        }
+
+        @keyframes portalAscend {
+            0% { opacity: 0; transform: translateY(30px) scale(0.93); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* شعار الحلقات المدارية */
+        .orbital-emblem {
+            position: relative;
+            width: 88px; height: 88px;
+            margin: 0 auto 16px auto;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .orbital-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            border: 2px dashed rgba(79, 70, 229, 0.35);
+            animation: spinSlow 14s linear infinite;
+        }
+        .orbital-core {
+            width: 68px; height: 68px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, var(--primary), var(--violet), var(--neon-cyan));
+            display: flex; align-items: center; justify-content: center;
+            color: #ffffff; font-size: 36px;
+            box-shadow: 0 14px 30px rgba(79, 70, 229, 0.38);
+        }
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .ui-input {
+            width: 100%; padding: 14px 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px; font-size: 14.5px; font-family: inherit;
+            margin-bottom: 13px; outline: none;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            background: rgba(248, 250, 252, 0.9); color: var(--text-main);
+            font-weight: 600;
+        }
+        .ui-input::placeholder { color: #94a3b8; font-weight: 600; }
+        .ui-input:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12), 0 8px 20px -6px rgba(79, 70, 229, 0.18);
+            transform: translateY(-2px);
+        }
+
+        .btn {
+            position: relative;
+            overflow: hidden;
+            width: 100%; padding: 14px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--violet) 50%, var(--cyan) 100%);
+            background-size: 200% 200%;
+            color: white; border: none; border-radius: 16px;
+            font-size: 15.5px; font-weight: 800;
+            cursor: pointer; transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); font-family: inherit;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            box-shadow: 0 14px 28px -6px rgba(79, 70, 229, 0.45);
+        }
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+            transform: skewX(-25deg);
+            transition: 0.6s;
+        }
+        .btn:hover:not(:disabled)::after { left: 140%; }
+        .btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            background-position: 100% 50%;
+            box-shadow: 0 20px 38px -6px rgba(79, 70, 229, 0.55);
+        }
+        .btn:active:not(:disabled) { transform: scale(0.98); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* =========================================================
+           2. هيكل المنصة المستقبلي (Floating HUD + Spatial Bento)
+           ========================================================= */
+        .app-wrapper {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* كبسولة القيادة العلوية */
+        .top-command-hud {
+            position: sticky;
+            top: 12px;
+            width: calc(100% - 28px);
+            max-width: 1200px;
+            z-index: 500;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1.5px solid #ffffff;
+            border-radius: 24px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 14px 34px -10px rgba(30, 27, 75, 0.14);
+            margin-top: 12px;
+            animation: hudDrop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes hudDrop {
+            from { opacity: 0; transform: translateY(-24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hud-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .hud-hex-logo {
+            width: 44px; height: 44px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--indigo-deep), var(--primary), var(--neon-cyan));
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 22px;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.32);
+            position: relative;
+        }
+        .hud-status-pill {
+            display: inline-flex; align-items: center; gap: 5px;
+            background: #ecfdf5; border: 1px solid #a7f3d0; color: #059669;
+            padding: 2px 9px; border-radius: 50px; font-size: 10px; font-weight: 900;
+        }
+        .hud-status-dot {
+            width: 6px; height: 6px; border-radius: 50%; background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulseLive 1.8s infinite;
+        }
+        @keyframes pulseLive {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.35); }
+        }
+
+        .hud-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .hud-pill-btn {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.25s ease;
+        }
+        .hud-pill-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(79, 70, 229, 0.25);
+        }
+        .hud-pill-btn.exit {
+            background: #fff1f2;
+            border-color: #fecdd3;
+            color: #e11d48;
+        }
+        .hud-pill-btn.exit:hover {
+            background: #e11d48;
+            border-color: #e11d48;
+            color: #ffffff;
+            box-shadow: 0 8px 18px rgba(225, 29, 72, 0.25);
+        }
+
+        /* الحاوية الرئيسية */
+        .main-content {
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px 14px 115px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* شريط التنقل العائم (Spatial Floating Dock) */
+        .floating-dock-wrapper {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 900;
+            width: auto;
+            max-width: calc(100% - 16px);
+            animation: dockRise 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes dockRise {
+            from { opacity: 0; transform: translate(-50%, 40px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        .sidebar-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            padding: 7px 9px;
+            border-radius: 26px;
+            border: 1.5px solid #ffffff;
+            box-shadow: 0 22px 48px -10px rgba(30, 27, 75, 0.26), 0 0 0 1px rgba(79, 70, 229, 0.14);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 17px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 13.5px;
+            border-radius: 19px;
+            cursor: pointer;
+            transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+            white-space: nowrap;
+        }
+        .nav-item i { font-size: 20px; transition: transform 0.3s ease; }
+        .nav-item:hover {
+            color: var(--primary);
+            background: rgba(79, 70, 229, 0.08);
+            transform: translateY(-2px);
+        }
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--indigo-deep) 0%, var(--primary) 55%, var(--cyan) 100%);
+            color: #ffffff;
+            box-shadow: 0 10px 24px -4px rgba(79, 70, 229, 0.48);
+            transform: translateY(-3px);
+        }
+        .nav-item.active i { transform: scale(1.15); }
+
+        .content-tab {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            animation: spatialTabIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes spatialTabIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* 📢 شريط البث المباشر من المعلم (Holo-Ticker) */
+        .announcement-bar {
+            position: relative;
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(20px);
+            border: 1.5px solid #ffffff;
+            border-radius: 22px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: var(--elevation-1);
+            overflow: hidden;
+        }
+        .announcement-bar::before {
+            content: '';
+            position: absolute;
+            right: 0; top: 14%; bottom: 14%; width: 5px;
+            background: linear-gradient(180deg, #f59e0b, #ea580c);
+            border-radius: 10px 0 0 10px;
+        }
+        .announcement-icon {
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border: 1.5px solid #fde68a;
+            color: #d97706;
+            width: 46px; height: 46px;
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; flex-shrink: 0;
+            animation: pulseBell 2.8s ease-in-out infinite;
+        }
+        @keyframes pulseBell {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(-10deg); }
+            40% { transform: rotate(10deg); }
+            60% { transform: rotate(-6deg); }
+            80% { transform: rotate(6deg); }
+        }
+
+        /* 🌟 محطة الطالب المستقبلية (Bento Command Deck + 4-Pod Timer Reactor) */
+        .spatial-hero-deck {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 18px;
+            width: 100%;
+        }
+
+        .holo-identity-card {
+            position: relative;
+            background: linear-gradient(130deg, #1e1b4b 0%, #3730a3 42%, #0369a1 82%, #0891b2 100%);
+            border-radius: 30px;
+            padding: 28px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 24px 52px -14px rgba(30, 27, 75, 0.45);
+            overflow: hidden;
+        }
+
+        /* شبكة هندسية داخل بطاقة الهوية */
+        .holo-identity-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+            background-size: 18px 18px;
+            opacity: 0.45;
+            pointer-events: none;
+        }
+        .holo-identity-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -120%; width: 70%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+            transform: skewX(-24deg);
+            animation: holoSweep 6s infinite;
+            pointer-events: none;
+        }
+        @keyframes holoSweep {
+            0% { left: -120%; }
+            40%, 100% { left: 160%; }
+        }
+
+        .student-avatar-monogram {
+            width: 58px; height: 58px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; font-weight: 900; color: #fde047;
+            flex-shrink: 0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .class-chip-holo {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            padding: 4px 13px; border-radius: 50px;
+            font-size: 12px; font-weight: 800; color: #e0f2fe;
+            margin-bottom: 10px;
+        }
+
+        .hero-reactor-orb {
+            width: 78px; height: 78px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.06));
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; z-index: 2;
+            animation: levitate 3.6s ease-in-out infinite;
+        }
+        @keyframes levitate {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(5deg); }
+        }
+
+        /* ⏱️ مفاعل عداد الاشتراك باليوم والساعة والدقيقة والثانية */
+        .subscription-reactor-card {
+            position: relative;
+            background: var(--surface-solid);
+            backdrop-filter: blur(24px);
+            border: 1.5px solid #ffffff;
+            border-radius: 30px;
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: var(--elevation-1);
+        }
+        .reactor-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .reactor-pods-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            direction: ltr;
+        }
+        .time-pod {
+            background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+            border: 1.5px solid #c7d2fe;
+            border-radius: 18px;
+            padding: 10px 6px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease;
+        }
+        .time-pod:hover { transform: translateY(-3px); }
+        .time-pod.seconds-pod {
+            background: linear-gradient(180deg, #ecfeff 0%, #cffafe 100%);
+            border-color: #67e8f9;
+        }
+        .time-pod.warning-pod {
+            background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+            border-color: #fcd34d;
+        }
+        .time-pod-val {
+            font-size: 21px;
+            font-weight: 900;
+            color: var(--indigo-deep);
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+        }
+        .time-pod.seconds-pod .time-pod-val { color: var(--cyan); }
+        .time-pod.warning-pod .time-pod-val { color: #d97706; }
+        .time-pod-lbl {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        /* عناوين الأقسام المستقبلية */
+        .section-heading {
+            color: var(--text-main);
+            margin: 2px 0 0 0;
+            font-size: 18px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-heading-badge {
+            width: 38px; height: 38px; border-radius: 13px;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 20px; flex-shrink: 0;
+        }
+
+        /* شبكة الكروت */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        /* ✨ الكروت الزجاجية ذات الإضاءة التفاعلية وزوايا الـ HUD */
+        .material-card {
+            position: relative;
+            background: var(--surface-solid) !important;
+            backdrop-filter: blur(22px) !important;
+            -webkit-backdrop-filter: blur(22px) !important;
+            padding: 20px 22px !important;
+            border-radius: 24px !important;
+            border: 1.5px solid #ffffff !important;
+            box-shadow: var(--elevation-1) !important;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease !important;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            width: 100% !important;
+            color: var(--text-main) !important;
+            overflow: hidden;
+            animation: cardHoloReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        }
+
+        /* انعكاس الضوء التفاعلي عند تحريك الماوس */
+        .material-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(79, 70, 229, 0.11), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .material-card:hover::before { opacity: 1; }
+
+        .material-card:nth-child(1) { animation-delay: 0.04s; }
+        .material-card:nth-child(2) { animation-delay: 0.08s; }
+        .material-card:nth-child(3) { animation-delay: 0.12s; }
+        .material-card:nth-child(4) { animation-delay: 0.16s; }
+        .material-card:nth-child(5) { animation-delay: 0.20s; }
+        .material-card:nth-child(6) { animation-delay: 0.24s; }
+
+        @keyframes cardHoloReveal {
+            0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .material-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            border-color: #a5b4fc !important;
+            box-shadow: var(--elevation-2) !important;
+        }
+        .material-card h3, .material-card h4 {
+            color: var(--text-main) !important;
+            font-size: 16px !important;
+            font-weight: 800 !important;
+        }
+        .material-card span { color: var(--text-muted) !important; }
+        .material-card button, .material-card a {
+            font-family: 'Cairo', sans-serif !important;
+            border-radius: 14px !important;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            position: relative;
+            z-index: 2;
+        }
+        .material-card button:hover:not(:disabled), .material-card a:hover {
+            transform: scale(1.06);
+        }
+
+        .material-icon {
+            width: 52px; height: 52px; border-radius: 17px; display: flex;
+            align-items: center; justify-content: center; font-size: 24px; color: white;
+            box-shadow: 0 10px 22px -4px rgba(15, 23, 42, 0.22);
+            transition: transform 0.3s ease;
+        }
+        .material-card:hover .material-icon { transform: rotate(-8deg) scale(1.08); }
+
+        .exam-start-pulse {
+            animation: rocketPulse 2.4s infinite;
+        }
+        @keyframes rocketPulse {
+            0% { box-shadow: 0 6px 18px rgba(79, 70, 229, 0.38), 0 0 0 0 rgba(79, 70, 229, 0.45); }
+            70% { box-shadow: 0 6px 18px rgba(79, 70, 229, 0.38), 0 0 0 10px rgba(79, 70, 229, 0); }
+            100% { box-shadow: 0 6px 18px rgba(79, 70, 229, 0.38), 0 0 0 0 rgba(79, 70, 229, 0); }
+        }
+
+        /* 🏆 منصة تتويج الأوائل (Champions Holo-Podium) */
+        .leaderboard-box {
+            background: var(--surface-solid);
+            backdrop-filter: blur(24px);
+            border-radius: 28px;
+            padding: 24px;
+            border: 1.5px solid #ffffff;
+            box-shadow: var(--elevation-1);
+            margin-top: 6px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            animation: cardHoloReveal 0.5s ease backwards;
+        }
+        .leaderboard-box::before {
+            content: ''; position: absolute; top: 0; right: 0; left: 0; height: 5px;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24, #4f46e5, #06b6d4);
+        }
+        .leaderboard-header {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
+            padding-bottom: 14px; border-bottom: 1.5px dashed #e2e8f0;
+        }
+        .leaderboard-select {
+            padding: 10px 16px; border-radius: 14px;
+            border: 1.5px solid #c7d2fe;
+            background: #f8fafc;
+            font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 13px;
+            color: var(--primary); outline: none; cursor: pointer; max-width: 100%;
+            transition: 0.2s;
+        }
+        .leaderboard-select:focus {
+            background: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+        }
+        .rank-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 13px 16px; border-radius: 18px;
+            background: #f8fafc;
+            margin-bottom: 10px;
+            border: 1.5px solid #e2e8f0;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: cardHoloReveal 0.4s ease backwards;
+        }
+        .rank-row:hover { transform: translateX(-6px); background: #ffffff; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07); }
+        .rank-row.top-1 { background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%); border-color: #fcd34d; }
+        .rank-row.top-2 { background: linear-gradient(90deg, #f8fafc 0%, #e2e8f0 100%); border-color: #cbd5e1; }
+        .rank-row.top-3 { background: linear-gradient(90deg, #fff7ed 0%, #ffedd5 100%); border-color: #fdba74; }
+        .rank-row.is-me { box-shadow: 0 0 0 2px var(--primary), 0 10px 24px rgba(79, 70, 229, 0.18); }
+        .rank-badge {
+            width: 40px; height: 40px; border-radius: 13px;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 18px; flex-shrink: 0;
+        }
+
+        /* 📊 لوحة مؤشرات الدرجات بالحلقة الدائرية */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%;
+        }
+        .stat-box {
+            background: var(--surface-solid);
+            backdrop-filter: blur(20px);
+            border: 1.5px solid #ffffff;
+            border-radius: 24px;
+            padding: 20px 14px;
+            text-align: center;
+            box-shadow: var(--elevation-1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .stat-box:hover { transform: translateY(-4px); box-shadow: var(--elevation-2); }
+        .stat-val { font-size: 27px; font-weight: 900; color: var(--primary); line-height: 1.2; }
+        .stat-lbl { font-size: 12.5px; font-weight: 800; color: var(--text-muted); margin-top: 6px; }
+
+        /* 📋 مراجعة الإجابات */
+        .review-box {
+            margin-top: 20px; text-align: right; display: none;
+            flex-direction: column; gap: 14px;
+            border-top: 1.5px dashed #cbd5e1;
+            padding-top: 20px;
+            animation: spatialTabIn 0.35s ease;
+        }
+        .review-item {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 18px;
+            color: var(--text-main);
+        }
+        .review-item.correct { background: #f0fdf4; border-color: #bbf7d0; border-right: 5px solid #10b981; }
+        .review-item.wrong { background: #fef2f2; border-color: #fecaca; border-right: 5px solid #ef4444; }
+        .review-item.essay { background: #eff6ff; border-color: #bfdbfe; border-right: 5px solid #3b82f6; }
+
+        /* 💬 زر واتساب العائم */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 90px;
+            left: 20px;
+            background: linear-gradient(135deg, #25d366 0%, #059669 100%);
+            color: white;
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            border-radius: 50px;
+            padding: 12px 18px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 13.5px;
+            cursor: pointer;
+            box-shadow: 0 12px 28px rgba(16, 185, 129, 0.38);
+            z-index: 890;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .whatsapp-float:hover { transform: translateY(-4px) scale(1.05); }
+
+        /* =========================================================
+           3. غرفة الامتحان المستقبلية (Focus HUD Chamber)
+           ========================================================= */
+        .exam-container {
+            margin: 28px auto; width: 92%; max-width: 850px; display: none;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(26px);
+            padding: 32px; border-radius: 30px;
+            box-shadow: 0 28px 65px -15px rgba(30, 27, 75, 0.2);
+            border: 1.5px solid #ffffff;
+            position: relative; z-index: 10;
+            animation: portalAscend 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .exam-live-progress-track {
+            width: 100%; height: 8px; background: #e2e8f0;
+            border-radius: 50px; overflow: hidden; margin-top: 14px;
+        }
+        .exam-live-progress-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--neon-cyan), var(--neon-emerald));
+            border-radius: 50px;
+            transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .question-card {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            padding: 22px; border-radius: 22px; margin-bottom: 18px;
+            transition: all 0.25s ease;
+        }
+        .question-card:hover { border-color: #c7d2fe; background: #ffffff; }
+        .question-title { font-weight: 800; font-size: 17px; margin-bottom: 14px; color: var(--text-main); line-height: 1.65; }
+        .option-label {
+            display: flex; align-items: center; padding: 14px 16px;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 15px; margin-bottom: 10px;
+            cursor: pointer; transition: all 0.22s ease; font-weight: 700; font-size: 15px;
+            color: var(--text-sub);
+        }
+        .option-label:hover { border-color: #a5b4fc; background: #eef2ff; transform: translateX(-4px); }
+        .option-label:has(input:checked) {
+            border-color: var(--primary);
+            background: linear-gradient(90deg, #eef2ff, #e0f2fe);
+            color: var(--indigo-deep);
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.14);
+            transform: translateX(-5px);
+        }
+        .option-label input[type="radio"] { accent-color: var(--primary); width: 19px; height: 19px; margin-left: 12px; }
+
+        .result-box {
+            text-align: center; padding: 40px 26px; border-radius: 30px;
+            margin: 28px auto; width: 92%; max-width: 720px; display: none;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(26px);
+            box-shadow: 0 28px 65px -15px rgba(30, 27, 75, 0.2);
+            border: 1.5px solid #ffffff;
+            position: relative; z-index: 10;
+            animation: portalAscend 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .timer-display {
+            position: fixed; top: 16px; right: 16px;
+            background: rgba(255, 255, 255, 0.95); color: #e11d48;
+            padding: 10px 20px; border-radius: 50px; font-weight: 900; font-size: 14px;
+            border: 2px solid #fecdd3;
+            box-shadow: 0 10px 28px rgba(225, 29, 72, 0.18);
+            z-index: 9999999; display: none; direction: rtl; backdrop-filter: blur(12px);
+        }
+
+        /* =========================================================
+           4. استجابة الموبايل المتكاملة
+           ========================================================= */
+        @media (max-width: 860px) {
+            .spatial-hero-deck { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .top-command-hud {
+                top: 10px;
+                width: calc(100% - 20px);
+                padding: 9px 13px;
+                border-radius: 20px;
+                margin-top: 10px;
+            }
+            .hud-pill-btn span { display: none; }
+            .hud-pill-btn { padding: 8px 10px; }
+
+            .floating-dock-wrapper {
+                bottom: 10px;
+                width: calc(100% - 16px);
+                max-width: 100%;
+            }
+            .sidebar-nav {
+                width: 100%;
+                justify-content: space-around;
+                padding: 6px 4px;
+                border-radius: 22px;
+                gap: 2px;
+            }
+            .nav-item {
+                flex-direction: column;
+                gap: 3px;
+                font-size: 10.5px;
+                padding: 6px 4px;
+                border-radius: 15px;
+                flex: 1;
+                justify-content: center;
+            }
+            .nav-item i { font-size: 19px; }
+
+            .main-content { padding: 16px 12px 96px 12px; }
+            .holo-identity-card { padding: 22px 18px; border-radius: 24px; }
+            .hero-reactor-orb { width: 62px; height: 62px; border-radius: 18px; }
+            .hero-reactor-orb i { font-size: 32px !important; }
+            .subscription-reactor-card { padding: 18px 16px; border-radius: 24px; }
+            .time-pod-val { font-size: 18px; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .stats-grid { gap: 8px; }
+            .stat-val { font-size: 20px; }
+
+            .whatsapp-float {
+                bottom: 84px;
+                left: 12px;
+                padding: 10px 15px;
+                font-size: 12.5px;
+            }
+            .exam-container { padding: 22px 16px; margin: 72px auto 25px auto; width: 94%; }
+        }
+
+        .toast {
+            position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%);
+            background: #0f172a; color: white; padding: 12px 24px; border-radius: 50px;
+            font-weight: 700; font-size: 14px; display: none; z-index: 1000000;
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.28);
+            text-align: center; max-width: 90%;
+        }
+        .anti-cheat-shield { -webkit-user-select: none; -ms-user-select: none; user-select: none; }
+        @media print { body { display: none !important; } }
+    </style>
+</head>
+
+<body>
+
+    <!-- خلفية الشبكة الهندسية وهالات الطاقة -->
+    <div class="cyber-backdrop">
+        <div class="cyber-grid-lines"></div>
+        <div class="holo-orb one"></div>
+        <div class="holo-orb two"></div>
+    </div>
+
+    <div id="initialLoader" style="position: fixed; inset: 0; background: linear-gradient(135deg, #f4f7fe, #e0f2fe); z-index: 99999999; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <div class="orbital-emblem" style="margin-bottom: 10px;">
+            <div class="orbital-ring"></div>
+            <div class="orbital-core"><i class='bx bx-loader-alt bx-spin'></i></div>
+        </div>
+        <h3 style="color: #0f172a; margin-top: 10px; font-weight: 900;">جاري تهيئة بيئة التعلم الذكية...</h3>
+    </div>
+
+    <!-- 1️⃣ بوابة الدخول المستقبلية -->
+    <div id="authScreen" style="display: none;">
+        <div class="auth-box">
+            <div class="orbital-emblem">
+                <div class="orbital-ring"></div>
+                <div class="orbital-core"><i class='bx bxs-graduation'></i></div>
+            </div>
+            <div style="display: inline-flex; align-items: center; gap: 6px; background: #eef2ff; border: 1px solid #c7d2fe; color: #4f46e5; padding: 3px 12px; border-radius: 50px; font-size: 11px; font-weight: 900; margin-bottom: 8px;">
+                <span class="hud-status-dot"></span> M&H STUDENT OS
+            </div>
+            <h2 style="margin: 0 0 4px 0; color: #0f172a; font-weight: 900; font-size: 24px;">بوابة الطالب الذكية</h2>
+            <p style="color: #64748b; font-size: 13.5px; margin: 0 0 20px 0;">ادخل إلى مساحتك الدراسية التفاعلية</p>
+            
+            <div style="display: flex; gap: 6px; margin-bottom: 20px; background: #f1f5f9; padding: 5px; border-radius: 16px;">
+                <button id="tabLogin" onclick="switchAuthMode('login')" style="flex: 1; padding: 10px; border-radius: 12px; border: none; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; font-weight: 800; cursor: pointer; transition: 0.25s; font-family: inherit; box-shadow: 0 4px 12px rgba(79,70,229,0.25);">تسجيل الدخول</button>
+                <button id="tabRegister" onclick="switchAuthMode('register')" style="flex: 1; padding: 10px; border-radius: 12px; border: none; background: transparent; color: #64748b; font-weight: 800; cursor: pointer; transition: 0.25s; font-family: inherit;">تفعيل حساب جديد</button>
+            </div>
+
+            <div id="loginFormSection">
+                <input type="email" id="loginEmail" class="ui-input" placeholder="البريد الإلكتروني (جيميل)">
+                <div style="position: relative; display: flex; align-items: center; margin-bottom: 13px;">
+                    <input type="password" id="loginPass" class="ui-input" placeholder="كلمة المرور" style="margin-bottom: 0; padding-left: 42px;">
+                    <i class='bx bx-show toggle-password-btn' onclick="togglePassword('loginPass', this)" style="position: absolute; left: 14px; font-size: 22px; cursor: pointer; color: #94a3b8; z-index: 10;"></i>
+                </div>
+                <div style="text-align: right; margin-top: -4px; margin-bottom: 16px;">
+                    <a href="#" onclick="resetStudentPassword()" style="font-size: 13px; color: #4f46e5; text-decoration: none; font-weight: 800;">نسيت كلمة المرور؟</a>
+                </div>
+                <button class="btn" onclick="studentLogin()">انطلق للمنصة 🚀</button>
+            </div>
+
+            <div id="registerFormSection" style="display: none;">
+                <input type="text" id="regName" class="ui-input" placeholder="اسمك الثلاثي (كما سيظهر للمعلم)">
+                <input type="email" id="regEmail" class="ui-input" placeholder="البريد الإلكتروني (جيميل)">
+                <div style="position: relative; display: flex; align-items: center; margin-bottom: 13px;">
+                    <input type="password" id="regPass" class="ui-input" placeholder="كلمة مرور (6 أحرف أو أكثر)" style="margin-bottom: 0; padding-left: 42px;">
+                    <i class='bx bx-show toggle-password-btn' onclick="togglePassword('regPass', this)" style="position: absolute; left: 14px; font-size: 22px; cursor: pointer; color: #94a3b8; z-index: 10;"></i>
+                </div>
+                <div style="border-top: 1.5px dashed #cbd5e1; margin: 14px 0;"></div>
+                <input type="text" id="regClassCode" class="ui-input" placeholder="كود الفصل العام (مثال: C1X9P)" style="text-transform: uppercase;">
+                <input type="text" id="regActivationCode" class="ui-input" placeholder="كود التفعيل (من المعلم)" style="text-transform: uppercase; border-color: #f59e0b; background: #fffbeb;">
+                
+                <button class="btn" onclick="studentRegister()" style="background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 12px 26px -5px rgba(16, 185, 129, 0.42);">إنشاء وتفعيل الحساب ✅</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🛑 شاشة انتهاء الاشتراك -->
+    <div id="renewalScreen" style="display: none;">
+        <div class="auth-box" style="border-top: 6px solid #f43f5e;">
+            <i class='bx bx-time-five' style="font-size: 62px; color: #f43f5e; margin-bottom: 10px;"></i>
+            <h2 style="margin-top: 0; color: #0f172a; font-weight: 900;">انتهى وقت اشتراكك!</h2>
+            <p style="color: #64748b; font-size: 14px; margin-bottom: 22px;">لقد انتهت مدة صلاحية اشتراكك في هذا الفصل. أدخل كود تفعيل جديد لاستكمال رحلتك التعليمية.</p>
+            <input type="text" id="renewalCodeInput" class="ui-input" placeholder="كود التفعيل الجديد" style="text-transform: uppercase; border-color: #f43f5e; color: #e11d48; font-weight: 900; text-align: center; letter-spacing: 2px;">
+            <button class="btn" onclick="renewSubscription()" style="background: linear-gradient(135deg, #f43f5e, #e11d48); margin-bottom: 14px;">تجديد الاشتراك فوراً 🚀</button>
+            <button onclick="logoutStudent()" style="background: transparent; color: #64748b; border: none; font-weight: 800; cursor: pointer; font-family: inherit;">تسجيل خروج مبدئياً</button>
+        </div>
+    </div>
+
+    <!-- 2️⃣ لوحة التحكم المستقبلية للطالب -->
+    <div class="app-wrapper" id="studentDashboard">
+        
+        <!-- كبسولة القيادة العلوية -->
+        <header class="top-command-hud">
+            <div class="hud-brand">
+                <div class="hud-hex-logo"><i class='bx bxs-graduation'></i></div>
+                <div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 17px; font-weight: 900; color: var(--indigo-deep);">M&H Portal</span>
+                        <span class="hud-status-pill"><span class="hud-status-dot"></span> متصل</span>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted); font-weight: 700;">منصة الطالب التفاعلية</span>
+                </div>
+            </div>
+
+            <div class="hud-actions">
+                <button onclick="changeStudentPassword()" title="تغيير كلمة المرور" class="hud-pill-btn">
+                    <i class='bx bx-lock-open-alt' style="font-size: 17px;"></i>
+                    <span>كلمة المرور</span>
+                </button>
+                <button onclick="logoutStudent()" title="تسجيل خروج" class="hud-pill-btn exit">
+                    <i class='bx bx-log-out' style="font-size: 17px;"></i>
+                    <span>خروج</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- شريط التنقل العائم السفلي -->
+        <div class="floating-dock-wrapper">
+            <nav class="sidebar-nav">
+                <a class="nav-item active" id="navExams" onclick="switchTab('tabExams', this)"><i class='bx bx-laptop'></i> <span>الامتحانات</span></a>
+                <a class="nav-item" id="navPDFs" onclick="switchTab('tabPDFs', this)"><i class='bx bxs-file-pdf'></i> <span>الملازم</span></a>
+                <a class="nav-item" id="navVideos" onclick="switchTab('tabVideos', this)"><i class='bx bx-video'></i> <span>الفيديوهات</span></a>
+                <a class="nav-item" id="navHomework" onclick="switchTab('tabHomework', this)"><i class='bx bx-edit'></i> <span>الواجبات</span></a>
+                <a class="nav-item" id="navGrades" onclick="switchTab('tabGrades', this)"><i class='bx bx-bar-chart-alt-2'></i> <span>درجاتي</span></a>
+            </nav>
+        </div>
+
+        <main class="main-content" id="mainDashboardContent">
+            
+            <!-- 📢 شريط تنبيهات المعلم -->
+            <div id="teacherAnnouncementBar" class="announcement-bar">
+                <div class="announcement-icon"><i class='bx bxs-megaphone'></i></div>
+                <div style="flex: 1;">
+                    <div style="font-size: 11.5px; font-weight: 900; color: #d97706; margin-bottom: 2px;">📡 رسالة مباشرة من معلمك</div>
+                    <div id="teacherAnnouncementText" style="line-height: 1.55; color: var(--text-main);">أهلاً بك في فصلك الدراسي! تابع مواعيد الامتحانات والملازم الجديدة باستمرار.</div>
+                </div>
+            </div>
+
+            <!-- 🌟 محطة الطالب المستقبلية: بطاقة الهوية + مفاعل عدّاد الاشتراك بالثانية -->
+            <div class="spatial-hero-deck">
+                <div class="holo-identity-card">
+                    <div style="display: flex; align-items: center; gap: 16px; z-index: 2;">
+                        <div class="student-avatar-monogram" id="stuAvatarInitial">ط</div>
+                        <div>
+                            <div class="class-chip-holo">
+                                <i class='bx bxs-school'></i>
+                                <span id="displayClassName">الفصل الدراسي</span>
+                            </div>
+                            <h2 style="margin: 0 0 6px 0; font-size: 22px; font-weight: 900; line-height: 1.35;">
+                                <span id="timeGreetingText">مرحباً</span> يا <span id="displayStuName" style="color: #fde047;">بطل</span> 👋
+                            </h2>
+                            <p style="margin: 0; font-size: 13px; color: #bae6fd;">
+                                جاهز لتحقيق مركز متقدم في لوحة الشرف اليوم؟ 🚀
+                            </p>
+                        </div>
+                    </div>
+                    <div class="hero-reactor-orb">
+                        <i class='bx bx-trophy' style="font-size: 42px; color: #fde047; filter: drop-shadow(0 4px 12px rgba(253, 224, 71, 0.5));"></i>
+                    </div>
+                </div>
+
+                <!-- ⏱️ مفاعل عداد الاشتراك الحي باليوم والساعة والدقيقة والثانية -->
+                <div class="subscription-reactor-card" id="subscriptionBadge" style="display: none;">
+                    <div class="reactor-header">
+                        <span style="font-size: 13px; font-weight: 900; color: var(--indigo-deep); display: flex; align-items: center; gap: 6px;">
+                            <i class='bx bx-timer' style="font-size: 19px; color: var(--primary);"></i> صلاحية اشتراكك المباشرة
+                        </span>
+                        <span id="subscriptionStatusPill" style="background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 3px 10px; border-radius: 50px; font-size: 11px; font-weight: 900;">نشط ⚡</span>
+                    </div>
+
+                    <div class="reactor-pods-grid" id="reactorPodsGrid">
+                        <div class="time-pod" id="podDays">
+                            <div class="time-pod-val" id="subDaysVal">00</div>
+                            <div class="time-pod-lbl">يوم</div>
+                        </div>
+                        <div class="time-pod" id="podHours">
+                            <div class="time-pod-val" id="subHoursVal">00</div>
+                            <div class="time-pod-lbl">ساعة</div>
+                        </div>
+                        <div class="time-pod" id="podMins">
+                            <div class="time-pod-val" id="subMinsVal">00</div>
+                            <div class="time-pod-lbl">دقيقة</div>
+                        </div>
+                        <div class="time-pod seconds-pod" id="podSecs">
+                            <div class="time-pod-val" id="subSecsVal">00</div>
+                            <div class="time-pod-lbl">ثانية</div>
+                        </div>
+                    </div>
+
+                    <div id="subscriptionDaysText" style="font-size: 11.5px; font-weight: 800; color: var(--text-muted); text-align: center; font-variant-numeric: tabular-nums;">
+                        باقي: 0 يوم | 00 ساعة | 00 دقيقة | 00 ثانية
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1️⃣ تبويب الامتحانات + منصة تتويج الأوائل -->
+            <div id="tabExams" class="content-tab" style="display: flex;">
+                <h3 class="section-heading">
+                    <span class="section-heading-badge" style="background: #eef2ff; color: #4f46e5;"><i class='bx bx-list-check'></i></span>
+                    الامتحانات المتاحة:
+                </h3>
+                <div id="examsList" class="cards-grid">
+                    <div style="text-align: center; color: var(--text-muted); grid-column: 1 / -1; padding: 30px;">
+                        <i class='bx bx-loader-alt bx-spin' style="font-size: 32px; color: var(--primary);"></i>
+                        <p style="margin-top: 8px; font-weight: 700;">جاري البحث عن الامتحانات...</p>
+                    </div>
+                </div>
+
+                <!-- 🏆 منصة تتويج الأوائل -->
+                <div id="leaderboardSection" class="leaderboard-box" style="display: none;">
+                    <div class="leaderboard-header">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span style="background: linear-gradient(135deg, #fef3c7, #fde68a); color: #d97706; width: 42px; height: 42px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; font-size: 23px; box-shadow: 0 6px 15px rgba(245, 158, 11, 0.2);">
+                                <i class='bx bxs-crown'></i>
+                            </span>
+                            <div>
+                                <h3 id="leaderboardTitle" style="margin: 0; font-size: 17.5px; font-weight: 900; color: var(--text-main);">لوحة شرف الأوائل</h3>
+                                <span style="font-size: 11.5px; color: var(--text-muted); font-weight: 700;">اختر الامتحان لعرض أسرع وأعلى 5 طلاب</span>
+                            </div>
+                        </div>
+                        <select id="leaderboardExamSelect" class="leaderboard-select" onchange="renderSelectedLeaderboard()"></select>
+                    </div>
+                    <div id="leaderboardList"></div>
+                </div>
+            </div>
+
+            <!-- 2️⃣ تبويب الملازم -->
+            <div id="tabPDFs" class="content-tab">
+                <h3 class="section-heading">
+                    <span class="section-heading-badge" style="background: #fff1f2; color: #e11d48;"><i class='bx bxs-file-pdf'></i></span>
+                    ملفات الشرح والملازم:
+                </h3>
+                <div id="pdfsList" class="cards-grid"></div>
+            </div>
+
+            <!-- 3️⃣ تبويب الفيديوهات -->
+            <div id="tabVideos" class="content-tab">
+                <h3 class="section-heading">
+                    <span class="section-heading-badge" style="background: #e0f2fe; color: #0284c7;"><i class='bx bx-video'></i></span>
+                    الفيديوهات التعليمية:
+                </h3>
+                <div id="videosList" class="cards-grid"></div>
+            </div>
+
+            <!-- 4️⃣ تبويب الواجبات -->
+            <div id="tabHomework" class="content-tab">
+                <h3 class="section-heading">
+                    <span class="section-heading-badge" style="background: #fef3c7; color: #d97706;"><i class='bx bx-edit'></i></span>
+                    الواجبات المنزلية:
+                </h3>
+                <div id="homeworkList" class="cards-grid"></div>
+            </div>
+
+            <!-- 5️⃣ تبويب سجل درجاتي ومراجعة الإجابات -->
+            <div id="tabGrades" class="content-tab">
+                <h3 class="section-heading">
+                    <span class="section-heading-badge" style="background: #eef2ff; color: #4f46e5;"><i class='bx bx-bar-chart-alt-2'></i></span>
+                    سجل درجاتي ومستواي:
+                </h3>
+                
+                <div id="gradesStatsSummary" class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-val" id="statExamsCount">0</div>
+                        <div class="stat-lbl">امتحان مكتمل</div>
+                    </div>
+                    <div class="stat-box">
+                        <div style="position: relative; width: 68px; height: 68px; display: flex; align-items: center; justify-content: center;">
+                            <svg width="68" height="68" viewBox="0 0 68 68" style="transform: rotate(-90deg);">
+                                <circle cx="34" cy="34" r="28" fill="none" stroke="#e2e8f0" stroke-width="6"></circle>
+                                <circle id="avgRingCircle" cx="34" cy="34" r="28" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="175.9" style="transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);"></circle>
+                            </svg>
+                            <span id="statAvgPercent" style="position: absolute; font-size: 15px; font-weight: 900; color: #059669;">0%</span>
+                        </div>
+                        <div class="stat-lbl">متوسط النسبة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-val" id="statBestScore" style="color: #f59e0b;">-</div>
+                        <div class="stat-lbl">أعلى درجة</div>
+                    </div>
+                </div>
+
+                <div id="gradesList" class="cards-grid"></div>
+                <div id="dashboardReviewBox" class="review-box" style="background: var(--surface-solid); padding: 22px; border-radius: 24px; border: 1.5px solid #ffffff; box-shadow: var(--elevation-1);"></div>
+            </div>
+        </main>
+
+        <!-- 💬 زر واتساب سريع للتواصل مع المعلم -->
+        <button id="whatsappSupportBtn" class="whatsapp-float" style="display: none;" onclick="contactTeacherWhatsApp()">
+            <i class='bx bxl-whatsapp' style="font-size: 21px;"></i>
+            <span>تواصل مع المعلم</span>
+        </button>
+    </div>
+
+    <!-- 3️⃣ شاشة ورقة الامتحان -->
+    <div class="exam-container" id="examSection">
+        <div style="border-bottom: 2px solid #f1f5f9; padding-bottom: 16px; margin-bottom: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <div>
+                    <h2 id="displayExamTitle" style="color: var(--primary); margin: 0 0 8px 0; font-size: 21px; font-weight: 900;">جاري التحميل...</h2>
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <span id="displayExamStudentName" style="color: var(--text-sub); font-weight: 800; background: #f1f5f9; padding: 4px 12px; border-radius: 20px; font-size: 12.5px;"></span>
+                        <span id="examProgressPill" style="color: #059669; font-weight: 800; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 12px; border-radius: 20px; font-size: 12.5px;">تم حل: 0 / 0</span>
+                    </div>
+                </div>
+                <i class='bx bx-shield-quarter' style="font-size: 38px; color: var(--primary);"></i>
+            </div>
+            <div class="exam-live-progress-track">
+                <div class="exam-live-progress-fill" id="examProgressBarFill"></div>
+            </div>
+        </div>
+        
+        <div id="timerDisplay" class="timer-display"></div>
+        <div id="questionsContainer"></div>
+        
+        <button class="btn" onclick="submitExam()" style="background: linear-gradient(135deg, #10b981, #059669); margin-top: 24px; font-size: 16.5px; padding: 16px; box-shadow: 0 12px 26px -5px rgba(16, 185, 129, 0.42);">
+            <i class='bx bx-check-shield'></i> تسليم وإنهاء الاختبار
+        </button>
+    </div>
+
+    <!-- 4️⃣ شاشة النتيجة + مراجعة الإجابات -->
+    <div class="result-box" id="resultSection">
+        <i class='bx bx-check-circle' style="font-size: 80px; color: #10b981; margin-bottom: 10px;"></i>
+        <h2 style="color: var(--text-main); font-size: 24px; margin: 0;">تم التسليم بنجاح!</h2>
+        
+        <div id="scoreDisplay" style="display: none; margin-top: 24px; background: #f8fafc; padding: 24px; border-radius: 20px; border: 1px solid #e2e8f0;">
+            <p style="font-size: 15px; font-weight: 700; color: var(--text-muted); margin: 0 0 8px 0;">نتيجتك النهائية هي:</p>
+            <div style="font-size: 48px; font-weight: 900; color: var(--primary); direction: ltr; display: inline-block;" id="finalScoreText">0 / 0</div>
+            <p id="feedbackText" style="font-weight: 800; font-size: 17px; margin-top: 12px;"></p>
+        </div>
+        
+        <div id="hiddenResultMsg" style="display: none; margin-top: 24px; color: #b45309; background: #fef3c7; padding: 18px; border-radius: 16px; font-weight: 700; border: 1px solid #fde68a;">
+            النتيجة مخفية حالياً. سيقوم معلمك بإبلاغك بدرجتك لاحقاً.
+        </div>
+
+        <div id="examReviewContainer" class="review-box"></div>
+        
+        <button class="btn" onclick="location.reload()" style="margin-top: 24px;">العودة للرئيسية</button>
+    </div>
+
+    <div class="toast" id="toastMsg"></div>
+    <script src="main.js"></script>
+    
+    <script>
+        // ✨ إضاءة تفاعلية تتبع حركة الماوس واللمس على الكروت
+        document.addEventListener('pointermove', (e) => {
+            const card = e.target.closest('.material-card');
+            if (!card) return;
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+
+        // إعدادات Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDAbNo9AHi73rTNogXHpKk9MDp8HpY16Mw",
+            authDomain: "elalfey-app.firebaseapp.com",
+            projectId: "elalfey-app",
+            storageBucket: "elalfey-app.firebasestorage.app",
+            messagingSenderId: "676659616653",
+            appId: "1:676659616653:web:6a6e3ef338cc9a0e8bfbc4"
+        };
+        if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
+        
+        const db = firebase.firestore();
+        const auth = firebase.auth(); 
+
+        db.enablePersistence({synchronizeTabs:true}).catch(function(err) { console.log('خطأ في الكاش', err); });
+        
+        // 🚀 محرك الوقت الفولاذي للطالب (Zero Trust Monotonic Time Engine)
+        let trustedAnchorServerTime = 0;
+        let trustedAnchorPerfTime = 0;
+
+        function getCurrentTrustedTime() {
+            return trustedAnchorServerTime
+                ? trustedAnchorServerTime + (performance.now() - trustedAnchorPerfTime)
+                : Date.now();
+        }
+
+        async function getTrueTime() {
+            let localTime = Date.now();
+            let lastTrustedTime = parseInt(localStorage.getItem('mh_trusted_time')) || 0;
+            let realTime = null;
+
+            if (navigator.onLine) {
+                try {
+                    const r0 = await fetch(window.location.origin + '/?bypass=' + Math.random(), { method: 'HEAD', cache: 'no-store' });
+                    const dateHeader = r0.headers.get('Date');
+                    if (dateHeader) realTime = new Date(dateHeader).getTime();
+                } catch(e0) {}
+                
+                if (!realTime) {
+                    try {
+                        const r1 = await fetch('https://timeapi.io/api/Time/current/zone?timeZone=UTC', {cache: 'no-store'});
+                        const d1 = await r1.json();
+                        realTime = new Date(d1.dateTime).getTime();
+                    } catch(e1) {
+                        try {
+                            const r2 = await fetch('https://worldtimeapi.org/api/timezone/Etc/UTC', {cache: 'no-store'});
+                            const d2 = await r2.json();
+                            realTime = new Date(d2.utc_datetime).getTime();
+                        } catch(e2) {}
+                    }
+                }
+            }
+
+            if (realTime) {
+                localStorage.setItem('mh_trusted_time', realTime);
+                trustedAnchorServerTime = realTime;
+                trustedAnchorPerfTime = performance.now();
+                return { time: realTime, valid: true };
+            }
+
+            if (lastTrustedTime === 0) {
+                return { time: localTime, valid: false, msg: 'يرجى الاتصال بالإنترنت لمرة واحدة فقط لضبط وقت المنصة بشكل آمن.' };
+            }
+
+            if (localTime < (lastTrustedTime - 60000)) {
+                return { time: localTime, valid: false, msg: '⛔ تم اكتشاف تلاعب في تاريخ الجهاز! يرجى ضبط الوقت الحقيقي.' };
+            }
+
+            localStorage.setItem('mh_trusted_time', localTime);
+            if (!trustedAnchorServerTime) {
+                trustedAnchorServerTime = localTime;
+                trustedAnchorPerfTime = performance.now();
+            }
+            return { time: localTime, valid: true };
+        }
+
+        // ⏱️ حساب مدة كود الاشتراك بالمللي ثانية (يدعم الأيام والكسور والساعات والدقائق والثواني)
+        function calculateCodeDurationMs(codeData) {
+            const hasCustomUnits = (
+                codeData.validityDays !== undefined ||
+                codeData.validityHours !== undefined ||
+                codeData.validityMinutes !== undefined ||
+                codeData.validitySeconds !== undefined
+            );
+            if (!hasCustomUnits) {
+                return 30 * 24 * 60 * 60 * 1000;
+            }
+            const d = Number(codeData.validityDays) || 0;
+            const h = Number(codeData.validityHours) || 0;
+            const m = Number(codeData.validityMinutes) || 0;
+            const s = Number(codeData.validitySeconds) || 0;
+            const totalMs = (((d * 24 + h) * 60 + m) * 60 + s) * 1000;
+            return totalMs > 0 ? totalMs : (30 * 24 * 60 * 60 * 1000);
+        }
+
+        // =========================================================================
+        // ✅ دالة التصحيح الذكية
+        // =========================================================================
+        function normalizeAnswerValue(q, val) {
+            if (val === undefined || val === null) return '';
+            let s = String(val).trim();
+            if (!s || s === 'بدون إجابة') return '';
+
+            if (q.type === 'tf_inline') {
+                const lower = s.toLowerCase();
+                if (['ص', 'صح', 'صواب', 'true', '1', '✓', '✔'].includes(lower)) return 'ص';
+                if (['خ', 'خطأ', 'خطا', 'غلط', 'false', '0', '✗', '✖'].includes(lower)) return 'خ';
+                return lower;
+            }
+
+            if (q.type === 'mcq') {
+                let clean = s.replace(/[()\[\]\-\.]/g, '').trim().toLowerCase();
+                clean = clean.replace(/[أإآ]/g, 'ا');
+                return clean;
+            }
+
+            return s.toLowerCase();
+        }
+
+        function isStudentAnswerCorrect(q, userAns) {
+            const normUser = normalizeAnswerValue(q, userAns);
+            const normCorrect = normalizeAnswerValue(q, q.ans);
+            if (!normUser || !normCorrect) return false;
+            if (normUser === normCorrect) return true;
+
+            if (q.type === 'mcq' && Array.isArray(q.options)) {
+                const matchedOpt = q.options.find(o => normalizeAnswerValue(q, o.l) === normUser);
+                if (matchedOpt && normalizeAnswerValue(q, matchedOpt.t) === normCorrect) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // =========================================================================
+        // 🔒 محرك الصندوق الأسود (مع حفظ درجة كل امتحان في الفصل للأوائل)
+        // =========================================================================
+        const SecureExamEngine = (function() {
+            let _secretExamData = null;
+            let _examCode = null;
+            let _cheatWarnings = 0;
+            let _isExamActive = false;
+            let _devToolsInterval = null;
+
+            function preventShortcuts(e) {
+                if (_isExamActive) {
+                    if (e.key === 'F12' || 
+                       (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) ||
+                       (e.ctrlKey && (e.key === 'U' || e.key === 'u' || e.key === 'C' || e.key === 'c' || e.key === 'V' || e.key === 'v' || e.key === 'P' || e.key === 'p' || e.key === 'S' || e.key === 's'))) {
+                        e.preventDefault();
+                        showToast('⚠️ غير مسموح باستخدام اختصارات لوحة المفاتيح!', 'error');
+                    }
+                }
+            }
+
+            function preventContextMenu(e) {
+                if (_isExamActive) e.preventDefault();
+            }
+
+            function handleVisibilityChange() {
+                if (document.hidden && _isExamActive) {
+                    _cheatWarnings++;
+                    alert(`🚨 تحذير غش! لقد قمت بالخروج من صفحة الامتحان.\nهذا هو الإنذار رقم (${_cheatWarnings} من 3). سيتم سحب ورقتك إذا تكرر الأمر.`);
+                    if (_cheatWarnings >= 3) {
+                        alert('❌ تم سحب ورقة الامتحان بسبب محاولات الغش المتكررة!');
+                        submitExam(true); 
+                    }
+                }
+            }
+
+            function detectDevTools() {
+                if(!_isExamActive) return;
+                const threshold = 160;
+                if (window.outerWidth - window.innerWidth > threshold || window.outerHeight - window.innerHeight > threshold) {
+                    showToast('⚠️ تحذير: يُرجى إغلاق أدوات المطور (DevTools) فوراً.', 'error');
+                }
+                const start = performance.now();
+                debugger;
+                if (performance.now() - start > 100) {
+                    _cheatWarnings = 3; 
+                    alert('❌ محاولة غش تقنية (فتح الـ Console)! سيتم سحب الورقة فوراً.');
+                    submitExam(true);
+                }
+            }
+
+            function createWatermark() {
+                let oldWm = document.getElementById('cheatWatermark');
+                if (oldWm) oldWm.remove();
+                let stuName = localStorage.getItem('mh_student_name') || 'طالب';
+                let stuCode = localStorage.getItem('mh_student_id') || 'Unknown';
+                let shortCode = stuCode.substring(stuCode.length - 5); 
+                const watermarkText = `${stuName} - ${shortCode}`;
+                const wmDiv = document.createElement('div');
+                wmDiv.id = 'cheatWatermark';
+                wmDiv.style.cssText = `position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; display: flex; flex-wrap: wrap; overflow: hidden; opacity: 0.06;`;
+                for (let i = 0; i < 50; i++) {
+                    const span = document.createElement('span');
+                    span.innerText = watermarkText;
+                    span.style.cssText = `font-size: 24px; font-weight: bold; color: #0f172a; transform: rotate(-30deg); margin: 40px; white-space: nowrap;`;
+                    wmDiv.appendChild(span);
+                }
+                document.body.appendChild(wmDiv);
+            }
+
+            function removeWatermark() {
+                const wm = document.getElementById('cheatWatermark');
+                if (wm) wm.remove();
+            }
+
+            return {
+                loadExam: function(data, code) {
+                    _secretExamData = data;
+                    _examCode = code;
+                },
+                getSafeQuestions: function() {
+                    if (!_secretExamData) return null;
+                    let safeData = JSON.parse(JSON.stringify(_secretExamData)); 
+                    if(safeData.questions) {
+                        safeData.questions.forEach(q => { delete q.ans; });
+                    }
+                    return safeData;
+                },
+                gradeAndSave: async function(studentAnswers, stuId, stuName, teacherId, classId) {
+                    if (!_secretExamData) throw new Error("لا توجد بيانات للامتحان!");
+                    let correctCount = 0;
+                    let totalAutoGraded = 0;
+                    let reviewItems = [];
+
+                    const realQs = _secretExamData.questions.filter(q => q.type !== 'heading');
+                    realQs.forEach((q, index) => {
+                        let uAns = studentAnswers[`q_${index}`];
+                        let isCorrect = false;
+                        if (q.type === 'mcq' || q.type === 'tf_inline') {
+                            totalAutoGraded++;
+                            if (isStudentAnswerCorrect(q, uAns)) {
+                                correctCount++;
+                                isCorrect = true;
+                            }
+                        }
+                        if (_secretExamData.showResults) {
+                            reviewItems.push({
+                                num: index + 1,
+                                text: q.text,
+                                type: q.type,
+                                options: q.options || [],
+                                userAns: uAns || "بدون إجابة",
+                                correctAns: q.ans || "",
+                                isCorrect: isCorrect
+                            });
+                        }
+                    });
+
+                    await db.collection('online_exams').doc(_examCode).collection('results').doc(stuId).set({
+                        studentIdentifier: stuId,
+                        studentName: stuName,
+                        score: correctCount,
+                        total: totalAutoGraded,
+                        answers: studentAnswers,
+                        submittedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+
+                    const teacherRef = db.collection('users').doc(teacherId);
+                    const teacherSnap = await teacherRef.get();
+                    if(teacherSnap.exists) {
+                        let classrooms = teacherSnap.data().classrooms;
+                        let classIdx = classrooms.findIndex(c => c.id === classId);
+                        if(classIdx > -1) {
+                            let stuIdx = classrooms[classIdx].students.findIndex(s => s.id === stuId);
+                            if(stuIdx > -1) {
+                                classrooms[classIdx].students[stuIdx].lastScore = `${correctCount} / ${totalAutoGraded}`;
+                                if (!classrooms[classIdx].students[stuIdx].examScores) {
+                                    classrooms[classIdx].students[stuIdx].examScores = {};
+                                }
+                                classrooms[classIdx].students[stuIdx].examScores[_examCode] = {
+                                    score: correctCount,
+                                    total: totalAutoGraded,
+                                    at: Date.now()
+                                };
+                                await teacherRef.update({ classrooms: classrooms });
+                            }
+                        }
+                    }
+
+                    return { 
+                        correctCount, 
+                        totalAutoGraded, 
+                        showResults: _secretExamData.showResults,
+                        reviewItems: _secretExamData.showResults ? reviewItems : []
+                    };
+                },
+                activateSecurity: function() {
+                    _isExamActive = true;
+                    _cheatWarnings = 0;
+                    document.body.classList.add('anti-cheat-shield');
+                    createWatermark();
+                    
+                    document.addEventListener('contextmenu', preventContextMenu);
+                    document.addEventListener('keydown', preventShortcuts);
+                    document.addEventListener("visibilitychange", handleVisibilityChange);
+                    
+                    _devToolsInterval = setInterval(detectDevTools, 2500);
+                    showToast('🛡️ تم تفعيل درع المراقبة الصارم. يرجى عدم الخروج من الصفحة.', 'info');
+                },
+                deactivateSecurity: function() {
+                    _isExamActive = false;
+                    document.body.classList.remove('anti-cheat-shield');
+                    removeWatermark();
+                    
+                    document.removeEventListener('contextmenu', preventContextMenu);
+                    document.removeEventListener('keydown', preventShortcuts);
+                    document.removeEventListener("visibilitychange", handleVisibilityChange);
+                    
+                    if(_devToolsInterval) clearInterval(_devToolsInterval);
+                }
+            };
+        })();
+        // =========================================================================
+
+        let timerInterval = null;
+        let subscriptionTimerInterval = null;
+        let activeStudentId = "";
+        let myStudentId = localStorage.getItem('mh_student_id'); let myName = localStorage.getItem('mh_student_name');
+        let myClassCode = localStorage.getItem('mh_class_code'); let myTeacherId = localStorage.getItem('mh_teacher_id'); let myClassId = localStorage.getItem('mh_class_id');
+        let myExpiryDate = null; let myServerTimeNow = Date.now();
+        let teacherWhatsAppNumber = "";
+        let cachedClassStudents = [];
+        let cachedExamsMap = {};
+        let cachedStudentResultsMap = {};
+        let leaderboardExamsList = [];
+
+        function showToast(msg, type = 'info') {
+            const t = document.getElementById('toastMsg');
+            t.innerText = msg;
+            t.style.background = type === 'error' ? '#e11d48' : type === 'success' ? '#059669' : '#4f46e5';
+            t.style.display = 'block';
+            setTimeout(() => t.style.display = 'none', 4000);
+        }
+
+        function switchTab(tabId, element) {
+            if (myExpiryDate && getCurrentTrustedTime() >= myExpiryDate) {
+                document.getElementById('studentDashboard').style.display = 'none';
+                document.getElementById('renewalScreen').style.display = 'flex';
+                return;
+            }
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            if (element) element.classList.add('active');
+            document.querySelectorAll('.content-tab').forEach(el => el.style.display = 'none');
+            document.getElementById(tabId).style.display = 'flex';
+        }
+
+        function switchAuthMode(mode) {
+            document.getElementById('loginFormSection').style.display = mode === 'login' ? 'block' : 'none';
+            document.getElementById('registerFormSection').style.display = mode === 'register' ? 'block' : 'none';
+            document.getElementById('tabLogin').style.cssText = mode === 'login'
+                ? 'flex: 1; padding: 10px; border-radius: 12px; border: none; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; font-weight: 800; cursor: pointer; transition: 0.25s; font-family: inherit; box-shadow: 0 4px 12px rgba(79,70,229,0.25);'
+                : 'flex: 1; padding: 10px; border-radius: 12px; border: none; background: transparent; color: #64748b; font-weight: 800; cursor: pointer; transition: 0.25s; font-family: inherit;';
+            document.getElementById('tabRegister').style.cssText = mode === 'register'
+                ? 'flex: 1; padding: 10px; border-radius: 12px; border: none; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; font-weight: 800; cursor: pointer; transition: 0.25s; font-family: inherit; box-shadow: 0 4px 12px rgba(79,70,229,0.25);'
+                : 'flex: 1; padding: 10px; border-radius: 12px; border: none; background: transparent; color: #64748b; font-weight: 800; cursor: pointer; transition: 0.25s; font-family: inherit;';
+        }
+
+        function generateStrongFingerprint() {
+            try {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = 200; canvas.height = 50;
+                ctx.textBaseline = "top"; ctx.font = "14px 'Arial'";
+                ctx.fillStyle = "#ef4444"; ctx.fillRect(125, 1, 62, 20);
+                ctx.fillStyle = "#3b82f6"; ctx.fillText("MH_Student_Pro", 2, 15);
+                
+                const components = [
+                    canvas.toDataURL(), navigator.userAgent, navigator.language,
+                    screen.colorDepth, screen.width + 'x' + screen.height,
+                    navigator.hardwareConcurrency || 'unknown', navigator.deviceMemory || 'unknown',
+                    Intl.DateTimeFormat().resolvedOptions().timeZone || 'unknown'
+                ];
+                
+                const rawString = components.join('|');
+                let hash = 0;
+                for (let i = 0; i < rawString.length; i++) {
+                    hash = ((hash << 5) - hash) + rawString.charCodeAt(i);
+                    hash = hash & hash;
+                }
+                return "STU_DEV_V2_" + Math.abs(hash).toString(16);
+            } catch (err) {
+                return "STU_RND_V2_" + Math.random().toString(36).substring(2, 15);
+            }
+        }
+
+        function getOrSetDeviceFingerprint() {
+            let fp = localStorage.getItem('mh_stu_device_id_v2');
+            if (!fp) {
+                const match = document.cookie.match(new RegExp('(^| )mh_stu_device_id_v2=([^;]+)'));
+                if (match) {
+                    fp = match[2];
+                    localStorage.setItem('mh_stu_device_id_v2', fp);
+                } else {
+                    fp = generateStrongFingerprint();
+                    localStorage.setItem('mh_stu_device_id_v2', fp);
+                    document.cookie = `mh_stu_device_id_v2=${fp}; max-age=31536000; path=/`;
+                }
+            }
+            return fp;
+        }
+
+        let localStudentDeviceId = getOrSetDeviceFingerprint();
+
+        auth.onAuthStateChanged(async (user) => {
+            if (user) {
+                setTimeout(async () => {
+                    try {
+                        const teacherDoc = await db.collection('users').doc(user.uid).get();
+                        if (teacherDoc.exists) {
+                            document.getElementById('initialLoader').style.display = 'none'; 
+                            document.getElementById('studentDashboard').style.display = 'none';
+                            if(document.getElementById('renewalScreen')) document.getElementById('renewalScreen').style.display = 'none';
+                            
+                            document.getElementById('authScreen').style.display = 'flex';
+                            document.querySelector('#authScreen .auth-box').innerHTML = `
+                                <i class='bx bx-shield-quarter' style="font-size: 60px; color: #f59e0b; margin-bottom: 10px;"></i>
+                                <h2 style="margin-top: 0; color: #0f172a;">أنت في صفحة الطلاب</h2>
+                                <p style="color: #64748b; font-size: 14px; margin-bottom: 25px;">أنت مسجل دخول حالياً بحساب (معلم / إدارة). يرجى الذهاب لصفحة المعلم، أو تسجيل الخروج من هنا.</p>
+                                <button class="btn" onclick="logoutStudent()" style="background: linear-gradient(135deg, #f43f5e, #e11d48);">تسجيل خروج للعودة</button>
+                            `;
+                            return; 
+                        }
+
+                        const stuDoc = await db.collection('students').doc(user.uid).get();
+                        if (!stuDoc.exists) {
+                            document.getElementById('initialLoader').style.display = 'none'; 
+                            showToast('⚠️ تم إلغاء وحذف حسابك من قبل المعلم!', 'error');
+                            await user.delete().catch(e => console.warn(e));
+                            auth.signOut();
+                            localStorage.clear();
+                            location.reload();
+                            return;
+                        }
+
+                        const data = stuDoc.data();
+                        const timeData = await getTrueTime();
+                        
+                        if (!timeData.valid) {
+                            document.getElementById('initialLoader').style.display = 'none'; 
+                            document.getElementById('studentDashboard').style.display = 'none';
+                            document.getElementById('authScreen').style.display = 'flex';
+                            document.querySelector('#authScreen .auth-box').innerHTML = `
+                                <i class='bx bx-time-five' style="font-size: 60px; color: #f43f5e; margin-bottom: 10px;"></i>
+                                <h2 style="margin-top: 0; color: #0f172a;">خطأ في الوقت</h2>
+                                <p style="color: #64748b; font-size: 14px; margin-bottom: 25px;">${timeData.msg}</p>
+                                <button class="btn" onclick="location.reload()">تحديث الصفحة 🔄</button>
+                            `;
+                            return; 
+                        }
+                        
+                        if (data.expiryDate && timeData.time > data.expiryDate) {
+                            document.getElementById('initialLoader').style.display = 'none'; 
+                            document.getElementById('authScreen').style.display = 'none';
+                            document.getElementById('studentDashboard').style.display = 'none';
+                            document.getElementById('renewalScreen').style.display = 'flex';
+                            return; 
+                        }
+
+                        let devices = data.devices || [];
+                        if (!devices.includes(localStudentDeviceId)) {
+                            if (devices.length >= 2) {
+                                document.getElementById('initialLoader').style.display = 'none'; 
+                                let resetConfirm = confirm("⚠️ عذراً، لقد وصلت للحد الأقصى (جهازين فقط).\n\n- اضغط [إلغاء] لتسجيل الخروج من جهازك القديم.\n- اضغط [موافق] لتصفير الأجهزة وطرد أجهزتك السابقة.");
+                                if (resetConfirm) {
+                                    devices = [localStudentDeviceId];
+                                    await stuDoc.ref.update({ devices: devices });
+                                } else {
+                                    auth.signOut();
+                                    return;
+                                }
+                            } else {
+                                devices.push(localStudentDeviceId);
+                                await stuDoc.ref.update({ devices: devices });
+                            }
+                        }
+
+                        document.getElementById('initialLoader').style.display = 'none'; 
+                        document.getElementById('renewalScreen').style.display = 'none';
+                        document.getElementById('authScreen').style.display = 'none';
+                        document.getElementById('studentDashboard').style.display = 'flex';
+                        
+                        myStudentId = user.uid; 
+                        myName = data.name;
+                        myTeacherId = data.teacherId;
+                        myClassId = data.classId;
+                        myClassCode = data.classCode;
+                        myExpiryDate = data.expiryDate || null;
+                        myServerTimeNow = timeData.time;
+                        trustedAnchorServerTime = timeData.time;
+                        trustedAnchorPerfTime = performance.now();
+                        
+                        localStorage.setItem('mh_student_id', myStudentId);
+                        localStorage.setItem('mh_student_name', myName);
+                        localStorage.setItem('mh_teacher_id', myTeacherId);
+                        localStorage.setItem('mh_class_id', myClassId);
+                        if(myClassCode) localStorage.setItem('mh_class_code', myClassCode);
+                        
+                        updateSubscriptionBadge();
+                        initDashboard();
+                        
+                        db.collection('students').doc(user.uid).onSnapshot((snap) => {
+                            if (snap.exists) {
+                                let liveDevices = snap.data().devices || [];
+                                if (liveDevices.length > 0 && !liveDevices.includes(localStudentDeviceId)) {
+                                    alert('⚠️ تم تسجيل خروجك إجبارياً لأنك قمت بفتح حسابك من جهاز آخر وتخطيت الحد الأقصى للأجهزة!');
+                                    auth.signOut().then(() => {
+                                        localStorage.clear();
+                                        location.reload();
+                                    });
+                                }
+                            }
+                        });
+                        
+                    } catch(e) { 
+                        console.error(e); 
+                        document.getElementById('initialLoader').style.display = 'none'; 
+                    }
+                }, 2000); 
+            } else {
+                document.getElementById('initialLoader').style.display = 'none'; 
+                if (document.querySelector('#authScreen .auth-box').innerHTML.includes('أنت في صفحة الطلاب')) {
+                    location.reload(); 
+                } else {
+                    document.getElementById('authScreen').style.display = 'flex';
+                    document.getElementById('studentDashboard').style.display = 'none';
+                    if(document.getElementById('renewalScreen')) document.getElementById('renewalScreen').style.display = 'none';
+                }
+            }
+        });
+
+        // ⏳ تحديث مفاعل عداد الاشتراك الحي باليوم والساعة والدقيقة والثانية (يقفل تلقائياً فور الانتهاء)
+        function updateSubscriptionBadge() {
+            const badge = document.getElementById('subscriptionBadge');
+            const textEl = document.getElementById('subscriptionDaysText');
+            const statusPill = document.getElementById('subscriptionStatusPill');
+            const dEl = document.getElementById('subDaysVal');
+            const hEl = document.getElementById('subHoursVal');
+            const mEl = document.getElementById('subMinsVal');
+            const sEl = document.getElementById('subSecsVal');
+            if (!badge) return;
+
+            if (subscriptionTimerInterval) {
+                clearInterval(subscriptionTimerInterval);
+                subscriptionTimerInterval = null;
+            }
+
+            if (!myExpiryDate) {
+                badge.style.display = 'flex';
+                if (dEl) dEl.innerText = '∞';
+                if (hEl) hEl.innerText = '∞';
+                if (mEl) mEl.innerText = '∞';
+                if (sEl) sEl.innerText = '∞';
+                if (textEl) textEl.innerText = 'اشتراك مفتوح ونشط ✅';
+                return;
+            }
+
+            const pad = (n) => String(n).padStart(2, '0');
+            const pods = [document.getElementById('podDays'), document.getElementById('podHours'), document.getElementById('podMins'), document.getElementById('podSecs')];
+
+            const renderTick = () => {
+                const nowTrusted = getCurrentTrustedTime();
+                myServerTimeNow = nowTrusted;
+                const diffMs = myExpiryDate - nowTrusted;
+
+                if (diffMs <= 0) {
+                    if (subscriptionTimerInterval) {
+                        clearInterval(subscriptionTimerInterval);
+                        subscriptionTimerInterval = null;
+                    }
+                    badge.style.display = 'flex';
+                    if (dEl) dEl.innerText = '00';
+                    if (hEl) hEl.innerText = '00';
+                    if (mEl) mEl.innerText = '00';
+                    if (sEl) sEl.innerText = '00';
+                    if (textEl) textEl.innerText = 'باقي: 0 يوم | 00 ساعة | 00 دقيقة | 00 ثانية';
+
+                    const examSec = document.getElementById('examSection');
+                    const isExamHidden = !examSec || window.getComputedStyle(examSec).display === 'none';
+                    if (isExamHidden) {
+                        document.getElementById('studentDashboard').style.display = 'none';
+                        document.getElementById('renewalScreen').style.display = 'flex';
+                    }
+                    return;
+                }
+
+                const totalSeconds = Math.floor(diffMs / 1000);
+                const days = Math.floor(totalSeconds / 86400);
+                const hours = Math.floor((totalSeconds % 86400) / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+
+                badge.style.display = 'flex';
+                if (dEl) dEl.innerText = pad(days);
+                if (hEl) hEl.innerText = pad(hours);
+                if (mEl) mEl.innerText = pad(minutes);
+                if (sEl) sEl.innerText = pad(seconds);
+                if (textEl) textEl.innerText = `باقي: ${days} يوم | ${pad(hours)} ساعة | ${pad(minutes)} دقيقة | ${pad(seconds)} ثانية`;
+
+                if (days < 3) {
+                    pods.forEach(p => p && p.classList.add('warning-pod'));
+                    if (statusPill) {
+                        statusPill.innerText = 'قارب على الانتهاء ⚠️';
+                        statusPill.style.background = '#fffbeb';
+                        statusPill.style.color = '#d97706';
+                        statusPill.style.borderColor = '#fde68a';
+                    }
+                } else {
+                    pods.forEach(p => p && p.classList.remove('warning-pod'));
+                    if (statusPill) {
+                        statusPill.innerText = 'نشط ⚡';
+                        statusPill.style.background = '#ecfdf5';
+                        statusPill.style.color = '#059669';
+                        statusPill.style.borderColor = '#a7f3d0';
+                    }
+                }
+            };
+
+            renderTick();
+            subscriptionTimerInterval = setInterval(renderTick, 1000);
+        }
+
+        async function studentLogin() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const pass = document.getElementById('loginPass').value.trim();
+            if(!email || !pass) return showToast('يرجى كتابة البريد وكلمة المرور', 'error');
+
+            try {
+                showToast('جاري تسجيل الدخول...', 'info');
+                await auth.signInWithEmailAndPassword(email, pass);
+                showToast('✅ أهلاً بك مجدداً!', 'success');
+            } catch(e) { showToast('❌ البريد أو كلمة المرور غير صحيحة', 'error'); }
+        }
+
+        async function studentRegister() {
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const pass = document.getElementById('regPass').value.trim();
+            const classCode = document.getElementById('regClassCode').value.trim().toUpperCase();
+            const actCode = document.getElementById('regActivationCode').value.trim().toUpperCase();
+
+            if(!name || !email || !pass || !classCode || !actCode) return showToast('يرجى ملء جميع الحقول المطلوبة', 'error');
+
+            try {
+                showToast('جاري التحقق من الأكواد...', 'info');
+                
+                const codeDoc = await db.collection('class_codes').doc(classCode).get();
+                if (!codeDoc.exists) return showToast('❌ كود الفصل غير صحيح!', 'error');
+                const { teacherId, classId } = codeDoc.data();
+
+                const actDoc = await db.collection('student_codes').doc(actCode).get();
+                if (!actDoc.exists) return showToast('❌ كود التفعيل غير صحيح!', 'error');
+                const actData = actDoc.data();
+                if (actData.used) return showToast('❌ كود التفعيل هذا تم استخدامه من قبل!', 'error');
+                if (actData.teacherId !== teacherId) return showToast('❌ كود التفعيل هذا غير صالح لهذا الفصل!', 'error');
+
+                showToast('الأكواد سليمة، جاري إنشاء الحساب...', 'info');
+
+                const durationMs = calculateCodeDurationMs(actData); 
+                const timeData = await getTrueTime();
+                if (!timeData.valid) {
+                    return showToast(timeData.msg, 'error');
+                }
+                
+                const expiryDate = timeData.time + durationMs;
+
+                const cred = await auth.createUserWithEmailAndPassword(email, pass);
+                const studentUid = cred.user.uid;
+
+                await actDoc.ref.update({ used: true, usedBy: studentUid, usedAt: firebase.firestore.FieldValue.serverTimestamp() });
+
+                await db.collection('students').doc(studentUid).set({
+                    name: name, email: email, teacherId: teacherId, classId: classId, classCode: classCode,
+                    expiryDate: expiryDate, 
+                    devices: [localStudentDeviceId], 
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                const teacherRef = db.collection('users').doc(teacherId);
+                const teacherSnap = await teacherRef.get();
+                if(teacherSnap.exists) {
+                    let classrooms = teacherSnap.data().classrooms;
+                    let classIdx = classrooms.findIndex(c => c.id === classId);
+                    if(classIdx > -1) {
+                        classrooms[classIdx].students.push({ id: studentUid, name: name, lastScore: null, enrolledAt: Date.now() });
+                        await teacherRef.update({ classrooms: classrooms });
+                    }
+                }
+                
+                showToast('✅ تم إنشاء الحساب والانضمام للفصل بنجاح!', 'success');
+                setTimeout(() => location.reload(), 1500);
+
+            } catch(e) {
+                if (e.code === 'auth/email-already-in-use') showToast('❌ هذا البريد مسجل مسبقاً! قم بتسجيل الدخول.', 'error');
+                else if (e.code === 'auth/weak-password') showToast('❌ كلمة المرور ضعيفة جداً.', 'error');
+                else showToast('❌ خطأ: ' + e.message, 'error');
+            }
+        }
+
+        async function renewSubscription() {
+            const newCode = document.getElementById('renewalCodeInput').value.trim().toUpperCase();
+            if (!newCode) return showToast('يرجى إدخال كود التفعيل الجديد', 'error');
+
+            const user = auth.currentUser;
+            if (!user) return;
+
+            try {
+                showToast('جاري فحص الكود وتجديد اشتراكك...', 'info');
+                const stuDoc = await db.collection('students').doc(user.uid).get();
+                const studentData = stuDoc.data();
+
+                const codeDoc = await db.collection('student_codes').doc(newCode).get();
+                if (!codeDoc.exists) return showToast('❌ الكود غير صحيح!', 'error');
+                
+                const codeData = codeDoc.data();
+                if (codeData.used) return showToast('❌ هذا الكود مستخدم من قبل!', 'error');
+                if (codeData.teacherId !== studentData.teacherId) return showToast('❌ هذا الكود ليس تابعاً لمدرسك!', 'error');
+
+                const durationMs = calculateCodeDurationMs(codeData);
+                const timeData = await getTrueTime();
+                if (!timeData.valid) {
+                    return showToast(timeData.msg, 'error');
+                }
+                
+                let currentExpiry = studentData.expiryDate || timeData.time;
+                if (currentExpiry < timeData.time) currentExpiry = timeData.time; 
+                const newExpiryDate = currentExpiry + durationMs;
+
+                const batch = db.batch();
+                batch.update(codeDoc.ref, { used: true, usedBy: user.uid, usedAt: firebase.firestore.FieldValue.serverTimestamp() });
+                batch.update(stuDoc.ref, { expiryDate: newExpiryDate });
+                await batch.commit();
+
+                showToast('✅ مبروك! تم تجديد اشتراكك بنجاح.', 'success');
+                setTimeout(() => location.reload(), 1500);
+            } catch(e) { showToast('❌ خطأ في النظام: ' + e.message, 'error'); }
+        }
+
+        function logoutStudent() {
+            if (subscriptionTimerInterval) clearInterval(subscriptionTimerInterval);
+            auth.signOut().then(() => {
+                localStorage.clear();
+                location.reload();
+            });
+        }
+
+        async function initDashboard() {
+            if (!myStudentId || !myTeacherId) return; 
+            document.getElementById('displayStuName').innerText = myName;
+            const avatarEl = document.getElementById('stuAvatarInitial');
+            if (avatarEl && myName) avatarEl.innerText = myName.trim().charAt(0);
+
+            const hr = new Date().getHours();
+            const greetEl = document.getElementById('timeGreetingText');
+            if (greetEl) greetEl.innerText = hr < 12 ? 'صباح التفوق' : 'مساء الإنجاز';
+
+            try {
+                const [teacherSnap, examsSnap] = await Promise.all([
+                    db.collection('users').doc(myTeacherId).get(),
+                    db.collection('online_exams').where('teacherId', '==', myTeacherId).get()
+                ]);
+                
+                if (teacherSnap.exists) {
+                    const teacherData = teacherSnap.data();
+                    let classrooms = teacherData.classrooms || [];
+                    let myClass = classrooms.find(c => c.id === myClassId);
+                    
+                    // جلب رقم واتساب المدرس الخاص بهذا الطالب فقط
+                    const dbPhone = (myClass && myClass.whatsapp) || teacherData.whatsapp || teacherData.phone;
+                    const waBtn = document.getElementById('whatsappSupportBtn');
+                    if (dbPhone && String(dbPhone).trim()) {
+                        teacherWhatsAppNumber = String(dbPhone).trim();
+                        if (waBtn) waBtn.style.display = 'flex';
+                    } else {
+                        teacherWhatsAppNumber = "";
+                        if (waBtn) waBtn.style.display = 'none';
+                    }
+                    
+                    // تحديث شريط التنبيهات من رسالة المعلم الخاصة بالفصل تحديداً
+                    const defaultAnn = 'أهلاً بك في فصلك الدراسي! تابع مواعيد الامتحانات والملازم الجديدة باستمرار.';
+                    const customAnn = (myClass && typeof myClass.announcement === 'string')
+                        ? myClass.announcement.trim()
+                        : (teacherData.announcement || '').trim();
+                    const annEl = document.getElementById('teacherAnnouncementText');
+                    if (annEl) annEl.innerText = customAnn || defaultAnn;
+
+                    if (myClass) {
+                        cachedClassStudents = myClass.students || [];
+                        if(document.getElementById('displayClassName')) document.getElementById('displayClassName').innerText = myClass.name;
+                        renderMaterials('pdfsList', myClass.materials?.pdfs || [], 'linear-gradient(135deg, #f43f5e, #e11d48)', 'bxs-file-pdf');
+                        renderMaterials('videosList', myClass.materials?.videos || [], 'linear-gradient(135deg, #06b6d4, #0284c7)', 'bx-video');
+                        renderMaterials('homeworkList', myClass.materials?.homework || [], 'linear-gradient(135deg, #f59e0b, #d97706)', 'bx-edit');
+                    }
+                }
+
+                let examsHtml = '';
+                let pendingResultChecks = []; 
+                cachedExamsMap = {};
+                leaderboardExamsList = [];
+                
+                const timeData = await getTrueTime();
+                if (!timeData.valid) {
+                    document.getElementById('examsList').innerHTML = `<p style="color:#e11d48; text-align: center; font-weight:bold;">${timeData.msg}</p>`;
+                    return;
+                }
+
+                examsSnap.docs.forEach(doc => {
+                    let exam = doc.data();
+                    // إخفاء الامتحانات المخصصة للـ QR المباشر فقط من لوحة المنصة
+                    if (exam.accessMode === 'qr') return;
+                    if ((exam.classId === myClassId || exam.classId === 'all') && exam.active) {
+                        cachedExamsMap[doc.id] = exam;
+                        if (exam.showResults) {
+                            leaderboardExamsList.push({ id: doc.id, title: exam.title });
+                        }
+                        
+                        let isScheduled = exam.startTime && timeData.time < exam.startTime;
+                        let isExpired = exam.endTime && timeData.time > exam.endTime;
+                        let btnHtml = ''; let cardStyle = ''; let timeInfoHtml = '';
+                        let startStr = exam.startTime ? new Date(exam.startTime).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) : '';
+                        let endStr = exam.endTime ? new Date(exam.endTime).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) : 'متاح دائماً';
+
+                        if (isScheduled) {
+                            btnHtml = `<button disabled style="background: #ede9fe; color: #6d28d9; border: 1px solid #c4b5fd; padding: 8px 14px; font-weight: 800; cursor: not-allowed; white-space: nowrap;"><i class='bx bx-calendar'></i> قريباً (مجدول)</button>`;
+                            cardStyle = 'border-right: 5px solid #7c3aed !important; background: #f5f3ff !important;';
+                            timeInfoHtml = `🚀 يبدأ: <strong style="color:#6d28d9;">${startStr}</strong> &nbsp;|&nbsp; ⏱️ ينتهي: ${endStr}`;
+                        } else if (isExpired) {
+                            btnHtml = `<button disabled style="background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; padding: 8px 15px; font-weight: bold; cursor: not-allowed;"><i class='bx bx-time-five'></i> منتهي</button>`;
+                            cardStyle = 'border-right: 5px solid #f43f5e !important; opacity: 0.85;';
+                            timeInfoHtml = `⏱️ انتهى في: ${endStr}`;
+                        } else {
+                            btnHtml = `<button id="btn-exam-${doc.id}" class="exam-start-pulse" onclick="startDashboardExam('${doc.id}')" style="background: linear-gradient(135deg, #4f46e5, #7c3aed, #0284c7); color: white; border: none; padding: 10px 22px; font-weight: 800; cursor: pointer;">بدء 🚀</button>`;
+                            cardStyle = 'border-right: 5px solid #4f46e5 !important;';
+                            timeInfoHtml = `${exam.startTime ? '🚀 بدأ: ' + startStr + ' &nbsp;|&nbsp; ' : ''}⏱️ ينتهي: ${endStr}`;
+                        }
+                        
+                        pendingResultChecks.push(doc.id); 
+
+                        examsHtml += `
+                        <div class="material-card" id="exam-card-${doc.id}" style="${cardStyle}">
+                            <div style="display: flex; align-items: center; gap: 14px; overflow: hidden;">
+                                <div class="material-icon" style="background: ${isScheduled ? 'linear-gradient(135deg, #7c3aed, #a855f7)' : 'linear-gradient(135deg, #4f46e5, #06b6d4)'}; flex-shrink: 0;"><i class='bx ${isScheduled ? 'bx-calendar-event' : 'bx-terminal'}'></i></div>
+                                <div style="overflow: hidden;">
+                                    <h3 style="margin: 0 0 5px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${exam.title}</h3>
+                                    <span style="font-size: 12px; font-weight: 700;">${timeInfoHtml}</span>
+                                </div>
+                            </div>
+                            <div id="exam-btn-container-${doc.id}">${btnHtml}</div>
+                        </div>`;
+                    }
+                });
+
+                document.getElementById('examsList').innerHTML = examsHtml || '<p style="color:#64748b; text-align: center; grid-column: 1 / -1;">لا توجد امتحانات مخصصة للفصل حالياً.</p>';
+
+                cachedStudentResultsMap = {};
+                await Promise.all(pendingResultChecks.map(async (examId) => {
+                    try {
+                        const res = await db.collection('online_exams').doc(examId).collection('results').doc(myStudentId).get();
+                        if (res.exists) {
+                            const resData = res.data();
+                            cachedStudentResultsMap[examId] = resData;
+                            const examObj = cachedExamsMap[examId];
+                            const btnContainer = document.getElementById(`exam-btn-container-${examId}`);
+                            const card = document.getElementById(`exam-card-${examId}`);
+                            if (btnContainer && card) {
+                                let reviewBtn = (examObj && examObj.showResults) 
+                                    ? `<button onclick="openDashboardReview('${examId}')" style="background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; padding: 8px 12px; font-weight: 800; cursor: pointer; font-size: 12px;"><i class='bx bx-show'></i> مراجعة</button>` 
+                                    : '';
+                                btnContainer.innerHTML = `<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                                    <button disabled style="background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 8px 12px; font-weight: bold; cursor: not-allowed; font-size: 12px;"><i class='bx bx-check-double'></i> مكتمل</button>
+                                    ${reviewBtn}
+                                </div>`;
+                                card.style.borderRight = '5px solid #10b981';
+                            }
+                        }
+                    } catch(e) {}
+                }));
+
+                renderGradesHistory();
+                setupLeaderboardSection();
+
+            } catch (e) { document.getElementById('examsList').innerHTML = '<p style="color:#e11d48; text-align: center;">حدث خطأ في جلب البيانات.</p>'; }
+        }
+
+        // 📊 بناء تبويب سجل الدرجات والإحصائيات مع الحلقة الدائرية
+        function renderGradesHistory() {
+            const gradesListEl = document.getElementById('gradesList');
+            const submittedIds = Object.keys(cachedStudentResultsMap);
+            const ringCircle = document.getElementById('avgRingCircle');
+            const circumference = 175.9;
+            
+            if (submittedIds.length === 0) {
+                document.getElementById('statExamsCount').innerText = '0';
+                document.getElementById('statAvgPercent').innerText = '0%';
+                document.getElementById('statBestScore').innerText = '-';
+                if (ringCircle) ringCircle.style.strokeDashoffset = circumference;
+                gradesListEl.innerHTML = `<p style="color: #64748b; text-align: center; grid-column: 1 / -1; padding: 20px;">لم تقم بأداء أي امتحان بعد. ابدأ أول امتحان لك الآن! 🚀</p>`;
+                return;
+            }
+
+            let html = '';
+            let totalPercentSum = 0;
+            let visibleGradesCount = 0;
+            let bestPercent = -1;
+            let bestScoreLabel = '-';
+
+            submittedIds.forEach(examId => {
+                const res = cachedStudentResultsMap[examId];
+                const exam = cachedExamsMap[examId] || { title: 'امتحان سابق', showResults: false };
+                const dateStr = res.submittedAt && res.submittedAt.toDate ? res.submittedAt.toDate().toLocaleDateString('ar-EG') : 'مكتمل';
+
+                if (exam.showResults) {
+                    const realQs = (exam.questions || []).filter(q => q.type !== 'heading');
+                    let calcScore = res.score;
+                    let calcTotal = res.total;
+                    if (realQs.length > 0 && res.answers) {
+                        let s = 0, t = 0;
+                        realQs.forEach((q, idx) => {
+                            if (q.type === 'mcq' || q.type === 'tf_inline') {
+                                t++;
+                                if (isStudentAnswerCorrect(q, res.answers[`q_${idx}`])) s++;
+                            }
+                        });
+                        if (t > 0) { calcScore = s; calcTotal = t; }
+                    }
+
+                    const pct = calcTotal > 0 ? Math.round((calcScore / calcTotal) * 100) : 0;
+                    totalPercentSum += pct;
+                    visibleGradesCount++;
+                    if (pct > bestPercent) {
+                        bestPercent = pct;
+                        bestScoreLabel = `${calcScore}/${calcTotal}`;
+                    }
+                    const barColor = pct >= 85 ? '#10b981' : pct >= 50 ? '#4f46e5' : '#f43f5e';
+
+                    html += `
+                    <div class="material-card" style="flex-direction: column; align-items: stretch; border-right: 5px solid ${barColor} !important;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                            <div>
+                                <h4 style="margin: 0 0 4px 0;">${exam.title}</h4>
+                                <span style="font-size: 12px; font-weight: 700;">📅 التاريخ: ${dateStr}</span>
+                            </div>
+                            <div style="text-align: left;">
+                                <span style="font-size: 20px; font-weight: 900; color: ${barColor} !important; direction: ltr; display: inline-block;">${calcScore} / ${calcTotal}</span>
+                                <span style="display: block; font-size: 11px; font-weight: 800;">${pct}%</span>
+                            </div>
+                        </div>
+                        <div style="width: 100%; height: 8px; background: #e2e8f0; border-radius: 10px; overflow: hidden;">
+                            <div style="width: ${pct}%; height: 100%; background: ${barColor}; border-radius: 10px; transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);"></div>
+                        </div>
+                        <button onclick="openDashboardReview('${examId}')" style="background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; padding: 9px; font-weight: 800; font-size: 13px; cursor: pointer;">
+                            <i class='bx bx-list-check'></i> مراجعة إجاباتي بالتفصيل
+                        </button>
+                    </div>`;
+                } else {
+                    html += `
+                    <div class="material-card" style="border-right: 5px solid #f59e0b !important;">
+                        <div>
+                            <h4 style="margin: 0 0 4px 0;">${exam.title}</h4>
+                            <span style="font-size: 12px;">📅 التاريخ: ${dateStr}</span>
+                        </div>
+                        <span style="background: #fef3c7; color: #b45309 !important; border: 1px solid #fde68a; padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 800;">🔒 مخفية</span>
+                    </div>`;
+                }
+            });
+
+            const avgPct = visibleGradesCount > 0 ? Math.round(totalPercentSum / visibleGradesCount) : 0;
+            document.getElementById('statExamsCount').innerText = submittedIds.length;
+            document.getElementById('statAvgPercent').innerText = visibleGradesCount > 0 ? avgPct + '%' : '-';
+            document.getElementById('statBestScore').innerText = bestScoreLabel;
+            if (ringCircle) {
+                ringCircle.style.strokeDashoffset = circumference - (circumference * avgPct) / 100;
+            }
+            gradesListEl.innerHTML = html;
+        }
+
+        // 📋 فتح مراجعة الإجابات من الداشبورد
+        function openDashboardReview(examId) {
+            const exam = cachedExamsMap[examId];
+            const res = cachedStudentResultsMap[examId];
+            if (!exam || !exam.showResults || !res) return showToast('مراجعة هذا الامتحان غير متاحة حالياً', 'error');
+
+            const gradesTabBtn = document.getElementById('navGrades');
+            if (gradesTabBtn) switchTab('tabGrades', gradesTabBtn);
+
+            const reviewBox = document.getElementById('dashboardReviewBox');
+            const realQs = (exam.questions || []).filter(q => q.type !== 'heading');
+            const items = realQs.map((q, idx) => {
+                const uAns = (res.answers && res.answers[`q_${idx}`]) || "بدون إجابة";
+                const isCorrect = (q.type === 'mcq' || q.type === 'tf_inline') && isStudentAnswerCorrect(q, uAns);
+                return { num: idx + 1, text: q.text, type: q.type, options: q.options || [], userAns: uAns, correctAns: q.ans || "", isCorrect };
+            });
+
+            reviewBox.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <h3 style="margin:0; font-size:17px; color:var(--primary);">📋 نموذج مراجعة: ${exam.title}</h3>
+                <button onclick="document.getElementById('dashboardReviewBox').style.display='none'" style="background:#fee2e2; color:#e11d48; border:none; border-radius:8px; padding:4px 10px; font-weight:800; cursor:pointer; font-family:inherit;">إغلاق ✖</button>
+            </div>` + buildReviewHTML(items);
+            reviewBox.style.display = 'flex';
+            reviewBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function buildReviewHTML(items) {
+            return items.map(item => {
+                const getOptText = (val) => {
+                    if (item.type === 'tf_inline') {
+                        const norm = normalizeAnswerValue(item, val);
+                        if (norm === 'ص') return 'صح';
+                        if (norm === 'خ') return 'خطأ';
+                        return val;
+                    }
+                    if (item.type === 'mcq' && item.options) {
+                        const found = item.options.find(o => normalizeAnswerValue(item, o.l) === normalizeAnswerValue(item, val));
+                        return found ? `(${found.l}) ${found.t}` : val;
+                    }
+                    return val;
+                };
+
+                if (item.type === 'essay') {
+                    return `<div class="review-item essay">
+                        <div style="font-weight:800; margin-bottom:6px; color:#0f172a;">${item.num}. ${item.text.replace(/\\n/g, '<br>')}</div>
+                        <div style="font-size:13.5px; color:#1d4ed8; font-weight:700;">✍️ إجابتك: ${item.userAns || 'لم تتم الإجابة'}</div>
+                        <div style="font-size:12px; color:#3b82f6; margin-top:4px;">ℹ️ سؤال مقالي (يُصحح بواسطة المعلم)</div>
+                    </div>`;
+                }
+
+                const statusClass = item.isCorrect ? 'correct' : 'wrong';
+                const statusBadge = item.isCorrect 
+                    ? `<span style="color:#059669; font-weight:900; font-size:13px;">✅ إجابة صحيحة</span>`
+                    : `<span style="color:#e11d48; font-weight:900; font-size:13px;">❌ إجابة خاطئة</span>`;
+
+                return `<div class="review-item ${statusClass}">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+                        <div style="font-weight:800; color:#0f172a; line-height:1.5;">${item.num}. ${item.text.replace(/\\n/g, '<br>')}</div>
+                        <div style="flex-shrink:0;">${statusBadge}</div>
+                    </div>
+                    <div style="font-size:13.5px; font-weight:700; color:${item.isCorrect ? '#047857' : '#be123c'};">
+                        إجابتك: ${getOptText(item.userAns)}
+                    </div>
+                    ${!item.isCorrect ? `<div style="font-size:13.5px; font-weight:800; color:#047857; margin-top:4px;">✔️ الإجابة الصحيحة: ${getOptText(item.correctAns)}</div>` : ''}
+                </div>`;
+            }).join('');
+        }
+
+        // 🏆 لوحة شرف الأوائل مع القائمة المنسدلة لكل امتحان
+        function setupLeaderboardSection() {
+            const lbSection = document.getElementById('leaderboardSection');
+            const selectEl = document.getElementById('leaderboardExamSelect');
+            if (!lbSection || !selectEl) return;
+
+            if (leaderboardExamsList.length > 0) {
+                lbSection.style.display = 'block';
+                selectEl.style.display = 'inline-block';
+                selectEl.innerHTML = leaderboardExamsList.map(ex => `<option value="${ex.id}">${ex.title}</option>`).join('');
+                renderSelectedLeaderboard();
+            } else if (cachedClassStudents.length > 0) {
+                lbSection.style.display = 'block';
+                selectEl.style.display = 'none';
+                renderClassStudentsLeaderboard();
+            }
+        }
+
+        function renderClassStudentsLeaderboard() {
+            const listEl = document.getElementById('leaderboardList');
+            const titleEl = document.getElementById('leaderboardTitle');
+            if (titleEl) titleEl.innerText = 'لوحة شرف أوائل الفصل';
+
+            const scored = cachedClassStudents
+                .filter(s => s.lastScore && String(s.lastScore).includes('/'))
+                .map(s => {
+                    const parts = String(s.lastScore).split('/').map(x => parseFloat(x.trim()));
+                    const sc = parts[0] || 0;
+                    const tot = parts[1] || 1;
+                    return { id: s.id, name: s.name, score: sc, total: tot, pct: sc / tot, label: s.lastScore };
+                })
+                .sort((a, b) => b.pct - a.pct || b.score - a.score)
+                .slice(0, 5);
+
+            if (scored.length === 0) {
+                listEl.innerHTML = `<p style="text-align:center; color:#64748b; font-size:13px; margin:10px 0;">لم يقم طلاب الفصل بأداء امتحانات مصححة بعد. كن الأول! 🚀</p>`;
+                return;
+            }
+
+            listEl.innerHTML = scored.map((r, i) => {
+                const rankClass = i === 0 ? 'top-1' : i === 1 ? 'top-2' : i === 2 ? 'top-3' : '';
+                const isMeClass = r.id === myStudentId ? 'is-me' : '';
+                const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`;
+                return `
+                <div class="rank-row ${rankClass} ${isMeClass}" style="animation-delay: ${i * 0.06}s;">
+                    <div style="display:flex; align-items:center; gap:10px; overflow:hidden;">
+                        <div class="rank-badge">${medal}</div>
+                        <span style="font-weight:800; color:#0f172a; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                            ${r.name || 'طالب'} ${r.id === myStudentId ? '<small style="color:#4f46e5;">(أنت)</small>' : ''}
+                        </span>
+                    </div>
+                    <span style="font-weight:900; color:#4f46e5; font-size:15px; direction:ltr; flex-shrink:0;">${r.label}</span>
+                </div>`;
+            }).join('');
+        }
+
+        function renderSelectedLeaderboard() {
+            const examId = document.getElementById('leaderboardExamSelect').value;
+            const listEl = document.getElementById('leaderboardList');
+            if (!examId || !listEl) return;
+
+            let rows = cachedClassStudents
+                .filter(s => s.examScores && s.examScores[examId])
+                .map(s => ({
+                    id: s.id,
+                    name: s.name,
+                    score: s.examScores[examId].score || 0,
+                    total: s.examScores[examId].total || 0,
+                    at: s.examScores[examId].at || Number.MAX_SAFE_INTEGER
+                }))
+                .sort((a, b) => (b.score - a.score) || (a.at - b.at))
+                .slice(0, 5);
+
+            if (rows.length === 0 && leaderboardExamsList.length === 1) {
+                rows = cachedClassStudents
+                    .filter(s => s.lastScore && String(s.lastScore).includes('/'))
+                    .map(s => {
+                        const parts = String(s.lastScore).split('/').map(x => parseFloat(x.trim()));
+                        return { id: s.id, name: s.name, score: parts[0] || 0, total: parts[1] || 0, at: 0 };
+                    })
+                    .sort((a, b) => b.score - a.score)
+                    .slice(0, 5);
+            }
+
+            if (rows.length === 0) {
+                listEl.innerHTML = `<p style="text-align:center; color:#64748b; font-size:13px; margin:10px 0;">لم يقم أحد بتسليم هذا الامتحان بعد. كن الأول! 🚀</p>`;
+                return;
+            }
+
+            listEl.innerHTML = rows.map((r, i) => {
+                const rankClass = i === 0 ? 'top-1' : i === 1 ? 'top-2' : i === 2 ? 'top-3' : '';
+                const isMeClass = r.id === myStudentId ? 'is-me' : '';
+                const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`;
+                return `
+                <div class="rank-row ${rankClass} ${isMeClass}" style="animation-delay: ${i * 0.06}s;">
+                    <div style="display:flex; align-items:center; gap:10px; overflow:hidden;">
+                        <div class="rank-badge">${medal}</div>
+                        <span style="font-weight:800; color:#0f172a; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                            ${r.name || 'طالب'} ${r.id === myStudentId ? '<small style="color:#4f46e5;">(أنت)</small>' : ''}
+                        </span>
+                    </div>
+                    <span style="font-weight:900; color:#4f46e5; font-size:15px; direction:ltr; flex-shrink:0;">${r.score} / ${r.total}</span>
+                </div>`;
+            }).join('');
+        }
+
+        // 💬 زر تواصل واتساب سريع برقم المدرس الخاص بالطالب فقط
+        function contactTeacherWhatsApp() {
+            if (!teacherWhatsAppNumber) return;
+            let phone = String(teacherWhatsAppNumber).replace(/[^0-9]/g, '');
+            if (phone.startsWith('01')) phone = '2' + phone;
+            const className = document.getElementById('displayClassName')?.innerText || '';
+            const msg = encodeURIComponent(`السلام عليكم يا مستر، أنا الطالب (${myName || 'طالب'}) من فصل (${className}) على منصة M&H.`);
+            window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+        }
+
+        function renderMaterials(containerId, items, color, icon) {
+            const container = document.getElementById(containerId);
+            if (items.length === 0) {
+                container.innerHTML = `<p style="color: #64748b; text-align: center; width: 100%; grid-column: 1 / -1; font-size: 13px;">لا توجد مواد مرفوعة في هذا القسم حالياً.</p>`;
+                return;
+            }
+            let html = '';
+            items.forEach(item => {
+                let actionBtnHtml = '';
+                if (item.isExamMode) {
+                    actionBtnHtml = `<button onclick="startDashboardExam('${item.url}')" style="background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; border: none; padding: 8px 15px; font-weight: bold; font-size: 13px; cursor: pointer; white-space: nowrap;"><i class='bx bx-laptop'></i> بدء الواجب</button>`;
+                } else {
+                    let directUrl = item.url;
+                    if (directUrl.includes('drive.google.com/file/d/')) {
+                        const fileIdMatch = directUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+                        if (fileIdMatch && fileIdMatch[1]) directUrl = `https://drive.google.com/uc?export=download&id=${fileIdMatch[1]}`;
+                    }
+                    let btnText = icon.includes('video') ? 'مشاهدة' : 'فتح / تنزيل';
+                    let btnIcon = icon.includes('video') ? 'bx-play-circle' : 'bx-cloud-download';
+                    actionBtnHtml = `<a href="${directUrl}" target="_blank" style="background: #eef2ff; color: #4f46e5; text-decoration: none; padding: 8px 15px; font-weight: 800; font-size: 13px; border: 1px solid #c7d2fe; display: flex; align-items: center; gap: 5px; white-space: nowrap;"><i class='bx ${btnIcon}'></i> ${btnText}</a>`;
+                }
+                html += `
+                <div class="material-card">
+                    <div style="display: flex; align-items: center; gap: 14px; overflow: hidden;">
+                        <div class="material-icon" style="background: ${color}; flex-shrink: 0;"><i class='bx ${icon}'></i></div>
+                        <div style="overflow: hidden;">
+                            <h4 style="margin: 0 0 5px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.title}</h4>
+                            <span style="font-size: 11.5px; font-weight: 700;">📅 ${item.date}</span>
+                        </div>
+                    </div>
+                    ${actionBtnHtml}
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        async function startDashboardExam(examCode) {
+            if (myExpiryDate && getCurrentTrustedTime() > myExpiryDate) {
+                document.getElementById('studentDashboard').style.display = 'none';
+                document.getElementById('renewalScreen').style.display = 'flex';
+                return showToast('⛔ انتهى اشتراكك! يرجى تجديد الاشتراك أولاً.', 'error');
+            }
+
+            activeStudentId = myStudentId; 
+            const btnId = 'btn-exam-' + examCode;
+            const btn = document.getElementById(btnId);
+            const originalText = btn ? btn.innerHTML : '';
+            
+            if(btn) {
+                btn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> جاري التحميل...';
+                btn.style.opacity = '0.7'; btn.style.cursor = 'not-allowed'; btn.disabled = true;
+            }
+
+            try {
+                const [docSnap, resultSnap] = await Promise.all([
+                    db.collection('online_exams').doc(examCode).get(),
+                    db.collection('online_exams').doc(examCode).collection('results').doc(activeStudentId).get()
+                ]);
+
+                if (!docSnap.exists) {
+                    if(btn) { btn.innerHTML = originalText; btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer'; }
+                    return showToast('❌ كود الامتحان غير صحيح!', 'error');
+                }
+                
+                let rawExamData = docSnap.data();
+                const timeData = await getTrueTime();
+                if (!timeData.valid) {
+                    if(btn) { btn.innerHTML = originalText; btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer'; }
+                    return showToast(timeData.msg, 'error');
+                }
+
+                if (rawExamData.startTime && timeData.time < rawExamData.startTime) {
+                    if(btn) { btn.innerHTML = originalText; btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer'; }
+                    const startText = new Date(rawExamData.startTime).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' });
+                    return showToast(`🗓️ هذا الامتحان مجدول ولم يبدأ بعد! سيفتح في: ${startText}`, 'info');
+                }
+                if (rawExamData.endTime && timeData.time > rawExamData.endTime) {
+                    if(btn) { btn.innerHTML = originalText; btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer'; }
+                    return showToast('⏳ لقد انتهى الموعد المحدد لهذا الامتحان!', 'error');
+                }
+                if (!rawExamData.active) {
+                    if(btn) { btn.innerHTML = originalText; btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer'; }
+                    return showToast('⚠️ هذا الامتحان مغلق حالياً.', 'error');
+                }
+
+                if (resultSnap.exists) {
+                    if(btn) { 
+                        btn.innerHTML = `<i class='bx bx-check-double'></i> مكتمل`;
+                    }
+                    return showToast('✋ لقد قمت بتسليم هذا الامتحان مسبقاً!', 'error');
+                }
+
+                SecureExamEngine.loadExam(rawExamData, examCode);
+                SecureExamEngine.activateSecurity(); 
+
+                document.getElementById('studentDashboard').style.display = 'none';
+                document.getElementById('examSection').style.display = 'block';
+                document.getElementById('displayExamTitle').innerText = rawExamData.title;
+                document.getElementById('displayExamStudentName').innerText = "الطالب: " + myName;
+
+                renderQuestions();
+                if (rawExamData.endTime) startTimer(rawExamData.endTime);
+
+                if(btn) { btn.innerHTML = originalText; btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer'; }
+
+            } catch (error) {
+                if(btn) { btn.innerHTML = originalText; btn.disabled = false; btn.style.opacity = '1'; btn.style.cursor = 'pointer'; }
+                showToast('خطأ: ' + error.message, 'error');
+            }
+        }
+
+        async function startTimer(endTimeMillis) {
+            let timerDisplay = document.getElementById('timerDisplay');
+            timerDisplay.style.display = 'block'; 
+
+            const timeData = await getTrueTime();
+            if (!timeData.valid && !trustedAnchorServerTime) {
+                trustedAnchorServerTime = Date.now();
+                trustedAnchorPerfTime = performance.now();
+            }
+
+            const updateExamTimerTick = () => {
+                const diff = endTimeMillis - getCurrentTrustedTime();
+
+                if (diff <= 0) {
+                    clearInterval(timerInterval);
+                    timerDisplay.innerHTML = "انتهى الوقت! ⏳";
+                    alert("انتهى وقت الامتحان! سيتم تسليم إجاباتك الحالية آلياً.");
+                    submitExam(true);
+                } else {
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                    
+                    let timeString = "";
+                    if (days > 0) timeString += `${days} يوم و `;
+                    if (hours > 0) timeString += `${hours}:`;
+                    
+                    let minsStr = (minutes < 10 && hours > 0) ? '0' + minutes : minutes;
+                    let secsStr = seconds < 10 ? '0' + seconds : seconds;
+                    
+                    timerDisplay.innerHTML = `⏳ متبقي: ${timeString}${minsStr}:${secsStr}`;
+                }
+            };
+
+            updateExamTimerTick();
+            timerInterval = setInterval(updateExamTimerTick, 1000);
+        }
+
+        function updateExamProgressPill(totalCount) {
+            const pill = document.getElementById('examProgressPill');
+            const barFill = document.getElementById('examProgressBarFill');
+            let answered = 0;
+            for (let i = 0; i < totalCount; i++) {
+                const radio = document.querySelector(`input[name="q_${i}"]:checked`);
+                const text = document.querySelector(`textarea[name="q_${i}"]`);
+                if (radio || (text && text.value.trim().length > 0)) answered++;
+            }
+            if (pill) pill.innerText = `تم حل: ${answered} / ${totalCount}`;
+            if (barFill) {
+                const pct = totalCount > 0 ? Math.round((answered / totalCount) * 100) : 0;
+                barFill.style.width = `${pct}%`;
+            }
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            let html = '';
+            
+            const safeExamData = SecureExamEngine.getSafeQuestions();
+            const realQuestions = safeExamData.questions.filter(q => q.type !== 'heading');
+
+            realQuestions.forEach((q, index) => {
+                html += `<div class="question-card" style="animation: cardHoloReveal 0.35s ease backwards; animation-delay: ${Math.min(index * 0.04, 0.4)}s;">`;
+                html += `<div class="question-title">${index + 1}. ${q.text.replace(/\\n/g, '<br>')}</div>`;
+
+                if (q.type === 'mcq' && q.options) {
+                    q.options.forEach(opt => {
+                        html += `<label class="option-label"><input type="radio" name="q_${index}" value="${opt.l}" onchange="updateExamProgressPill(${realQuestions.length})"> (${opt.l}) ${opt.t}</label>`;
+                    });
+                } else if (q.type === 'tf_inline') {
+                    html += `<label class="option-label"><input type="radio" name="q_${index}" value="ص" onchange="updateExamProgressPill(${realQuestions.length})"> صح</label>
+                             <label class="option-label"><input type="radio" name="q_${index}" value="خ" onchange="updateExamProgressPill(${realQuestions.length})"> خطأ</label>`;
+                } else if (q.type === 'essay') {
+                    html += `<textarea name="q_${index}" class="ui-input" rows="3" placeholder="اكتب إجابتك هنا..." oninput="updateExamProgressPill(${realQuestions.length})"></textarea>`;
+                }
+                html += `</div>`;
+            });
+            container.innerHTML = html;
+            updateExamProgressPill(realQuestions.length);
+        }
+
+        async function submitExam(isAuto = false) {
+            if (!isAuto && !confirm('هل أنت متأكد من تسليم الإجابات؟ لن تتمكن من التعديل بعد التسليم.')) return;
+
+            SecureExamEngine.deactivateSecurity(); 
+
+            if (timerInterval) {
+                clearInterval(timerInterval); 
+                document.getElementById('timerDisplay').style.display = 'none'; 
+            }
+
+            const safeExamData = SecureExamEngine.getSafeQuestions();
+            const realQuestions = safeExamData.questions.filter(q => q.type !== 'heading');
+            let studentAnswers = {};
+
+            realQuestions.forEach((q, index) => {
+                if (q.type === 'mcq' || q.type === 'tf_inline') {
+                    const selectedOption = document.querySelector(`input[name="q_${index}"]:checked`);
+                    studentAnswers[`q_${index}`] = selectedOption ? selectedOption.value : "بدون إجابة";
+                } else {
+                    const textArea = document.querySelector(`textarea[name="q_${index}"]`);
+                    studentAnswers[`q_${index}`] = textArea ? textArea.value : "";
+                }
+            });
+
+            document.getElementById('examSection').style.display = 'none';
+            const resultSec = document.getElementById('resultSection');
+            resultSec.style.display = 'block';
+            resultSec.innerHTML = `<i class='bx bx-loader-alt bx-spin' style="font-size: 80px; color: var(--primary);"></i><h2 style="color: #0f172a;">جاري إرسال وتصحيح الإجابات... ⏳</h2>`;
+
+            try {
+                const result = await SecureExamEngine.gradeAndSave(studentAnswers, activeStudentId, myName, myTeacherId, myClassId);
+
+                let scoreHtml = '';
+                let reviewBtnHtml = '';
+                let reviewContainerHtml = '';
+
+                if (result.showResults) {
+                    let percentage = (result.correctCount / result.totalAutoGraded) * 100;
+                    let feedbackColor = percentage >= 85 ? "#059669" : percentage >= 50 ? "#4f46e5" : "#e11d48";
+                    let feedbackText = percentage >= 85 ? "أداء أسطوري! 🌟" : percentage >= 50 ? "لقد اجتزت الاختبار بنجاح 👍" : "تحتاج إلى مزيد من المذاكرة 📚";
+
+                    scoreHtml = `
+                        <div style="margin-top: 20px; background: #f8fafc; padding: 24px; border-radius: 20px; border: 1px solid #e2e8f0;">
+                            <p style="font-size: 16px; font-weight: bold; color: #64748b; margin: 0 0 8px 0;">نتيجتك هي:</p>
+                            <div style="font-size: 48px; font-weight: 900; color: var(--primary); direction: ltr; display: inline-block;">${result.correctCount} / ${result.totalAutoGraded}</div>
+                            <p style="font-weight: bold; margin-top: 10px; color: ${feedbackColor};">${feedbackText}</p>
+                        </div>`;
+
+                    if (result.reviewItems && result.reviewItems.length > 0) {
+                        reviewBtnHtml = `<button class="btn" onclick="const rb = document.getElementById('examReviewContainer'); rb.style.display = rb.style.display === 'flex' ? 'none' : 'flex';" style="background: #eef2ff; color: var(--primary); border: 1.5px solid #c7d2fe; box-shadow: none; margin-top: 16px;">
+                            <i class='bx bx-list-check'></i> مراجعة إجاباتي بالتفصيل
+                        </button>`;
+                        reviewContainerHtml = `<div id="examReviewContainer" class="review-box">${buildReviewHTML(result.reviewItems)}</div>`;
+                    }
+                } else {
+                    scoreHtml = `<div id="hiddenResultMsg" style="margin-top: 20px; color: #b45309; background: #fef3c7; padding: 15px; border-radius: 14px; font-weight: bold; border: 1px solid #fde68a;">النتيجة مخفية حالياً. سيقوم معلمك بإبلاغك بدرجتك لاحقاً.</div>`;
+                }
+
+                resultSec.innerHTML = `<i class='bx bx-check-circle' style="font-size: 80px; color: #10b981;"></i><h2 style="color: #0f172a;">تم تسليم الامتحان بنجاح!</h2>${scoreHtml}${reviewBtnHtml}${reviewContainerHtml}<button class="btn" onclick="location.reload()" style="margin-top: 20px;">العودة للرئيسية</button>`;
+            } catch (error) {
+                resultSec.innerHTML = `<i class='bx bx-error-circle' style="font-size: 80px; color: #f43f5e;"></i><h2 style="color: #e11d48;">فشل إرسال النتيجة!</h2><p style="font-weight: bold; color: #64748b;">${error.message}</p><button class="btn" onclick="submitExam(true)" style="background: linear-gradient(135deg, #f43f5e, #e11d48); margin-top: 15px;">حاول الإرسال مرة أخرى 🔄</button>`;
+            }
+        }
+
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.replace('bx-show', 'bx-hide');
+                icon.style.color = '#4f46e5';
+            } else {
+                input.type = "password";
+                icon.classList.replace('bx-hide', 'bx-show');
+                icon.style.color = '#94a3b8';
+            }
+        }
+
+        async function resetStudentPassword() {
+            const email = document.getElementById('loginEmail').value.trim();
+            if (!email) return showToast('يرجى كتابة بريدك الإلكتروني في خانة الدخول أولاً لإرسال الرابط', 'error');
+            try {
+                await auth.sendPasswordResetEmail(email);
+                showToast('✅ تم إرسال رابط استعادة كلمة المرور إلى بريدك', 'success');
+            } catch (e) {
+                showToast('❌ تأكد من صحة البريد الإلكتروني أو أنه مسجل لدينا', 'error');
+            }
+        }
+
+        async function changeStudentPassword() {
+            const newPassword = prompt('أدخل كلمة المرور الجديدة (6 أحرف على الأقل):');
+            if (!newPassword) return; 
+            if (newPassword.length < 6) return showToast('❌ كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'error');
+            
+            const user = auth.currentUser;
+            if (user) {
+                try {
+                    await user.updatePassword(newPassword);
+                    showToast('✅ تم تغيير كلمة المرور بنجاح!', 'success');
+                } catch (e) {
+                    if (e.code === 'auth/requires-recent-login') {
+                        alert('⚠️ لأسباب أمنية، يرجى تسجيل الخروج والدخول مجدداً قبل تغيير كلمة المرور.');
+                    } else {
+                        showToast('❌ خطأ: ' + e.message, 'error');
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>

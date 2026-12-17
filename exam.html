@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>الامتحان المباشر - M&H Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="icon.png" />
+
+  <!-- MathJax للمعادلات العلمية والرياضية -->
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- مكتبات Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <style>
+    /* =========================================================
+       🚀 NEO-SPATIAL HOLO-PRISM EXAM UI (M&H PRO DIRECT QR)
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-canvas: #eef2ff;
+      --surface-glass: rgba(255, 255, 255, 0.86);
+      --surface-solid: rgba(255, 255, 255, 0.95);
+      --surface-soft: #f8fafc;
+      --border-tech: rgba(99, 102, 241, 0.22);
+      --border-soft: #e2e8f0;
+      --primary: #4f46e5;
+      --indigo-deep: #1e1b4b;
+      --violet: #7c3aed;
+      --cyan: #0284c7;
+      --neon-cyan: #06b6d4;
+      --neon-emerald: #10b981;
+      --neon-amber: #f59e0b;
+      --neon-rose: #f43f5e;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --elevation-1: 0 18px 42px -12px rgba(30, 27, 75, 0.16), 0 2px 6px rgba(79, 70, 229, 0.08);
+      --elevation-2: 0 26px 60px -14px rgba(79, 70, 229, 0.28);
+      --grid-line: rgba(79, 70, 229, 0.05);
+      --orb-1: rgba(99, 102, 241, 0.24);
+      --orb-2: rgba(6, 182, 212, 0.24);
+    }
+
+    body.dark-mode {
+      --bg-canvas: #0b1020;
+      --surface-glass: rgba(17, 24, 48, 0.84);
+      --surface-solid: rgba(19, 27, 54, 0.95);
+      --surface-soft: rgba(30, 41, 75, 0.72);
+      --border-tech: rgba(129, 140, 248, 0.3);
+      --border-soft: rgba(148, 163, 184, 0.2);
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --indigo-deep: #e0e7ff;
+      --grid-line: rgba(129, 140, 248, 0.08);
+      --orb-1: rgba(79, 70, 229, 0.22);
+      --orb-2: rgba(6, 182, 212, 0.18);
+    }
+
+    html, body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* خلفية الشبكة الهندسية وهالات الطاقة */
+    .cyber-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(79, 70, 229, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(124, 58, 237, 0.12), transparent 48%);
+    }
+    .cyber-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 90%);
+    }
+    .holo-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      animation: driftOrb 18s ease-in-out infinite alternate;
+    }
+    .holo-orb.one {
+      width: 380px; height: 380px;
+      background: var(--orb-1);
+      top: -90px; right: -60px;
+    }
+    .holo-orb.two {
+      width: 340px; height: 340px;
+      background: var(--orb-2);
+      bottom: -80px; left: -60px;
+      animation-delay: -6s;
+    }
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-35px, 28px) scale(1.1); }
+    }
+
+    /* الحاوية الرئيسية */
+    .shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 14px 48px;
+    }
+
+    /* كبسولة الهيدر العلوية */
+    .top-bar {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      border-radius: 22px;
+      padding: 10px 16px;
+      box-shadow: var(--elevation-1);
+      margin-bottom: 18px;
+    }
+    body.dark-mode .top-bar { border-color: var(--border-tech); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 42px; height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1e1b4b, var(--primary), var(--neon-cyan));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 22px;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--indigo-deep);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #059669;
+    }
+    .live-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulseLive 1.8s infinite;
+    }
+    @keyframes pulseLive {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+
+    .theme-btn {
+      width: 40px; height: 40px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.25s ease;
+    }
+    .theme-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* البطاقات المركزية */
+    .stage-card {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface-solid);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 30px;
+      padding: 34px 26px 28px;
+      box-shadow: var(--elevation-1);
+      text-align: center;
+      overflow: hidden;
+      animation: portalAscend 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.dark-mode .stage-card { border-color: var(--border-tech); }
+
+    .stage-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 16%; right: 16%; height: 4px;
+      background: linear-gradient(90deg, transparent, var(--primary), var(--neon-cyan), transparent);
+      border-radius: 0 0 10px 10px;
+    }
+    .stage-card.wide {
+      max-width: 920px;
+      text-align: right;
+    }
+
+    @keyframes portalAscend {
+      from { opacity: 0; transform: translateY(24px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* شعار الحلقات المدارية */
+    .orbital-emblem {
+      position: relative;
+      width: 82px; height: 82px;
+      margin: 0 auto 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .orbital-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      border: 2px dashed rgba(79, 70, 229, 0.38);
+      animation: spinSlow 14s linear infinite;
+    }
+    .orbital-core {
+      width: 64px; height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--violet), var(--neon-cyan));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 32px;
+      box-shadow: 0 14px 28px rgba(79, 70, 229, 0.38);
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 11.5px;
+      font-weight: 900;
+      background: rgba(79, 70, 229, 0.1);
+      color: var(--primary);
+      border: 1px solid rgba(79, 70, 229, 0.22);
+      margin-bottom: 10px;
+    }
+
+    h1, h2, h3 { margin: 0; }
+    .title-lg {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin: 0 0 18px;
+    }
+
+    /* حقول الإدخال */
+    .field {
+      text-align: right;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+    .input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+    .input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14);
+      transform: translateY(-1px);
+    }
+
+    /* الأزرار */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--violet) 52%, var(--cyan) 100%);
+      background-size: 200% 200%;
+      box-shadow: 0 14px 28px -6px rgba(79, 70, 229, 0.45);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background-position: 100% 50%;
+      box-shadow: 0 18px 34px -6px rgba(79, 70, 229, 0.55);
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 14px 26px -6px rgba(16, 185, 129, 0.45);
+    }
+    .btn-soft {
+      background: rgba(79, 70, 229, 0.1);
+      color: var(--primary);
+      border: 1.5px solid rgba(79, 70, 229, 0.25);
+      box-shadow: none;
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-sm {
+      width: auto;
+      padding: 9px 16px;
+      font-size: 13px;
+      border-radius: 12px;
+    }
+
+    /* عداد المجدول */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+      direction: ltr;
+    }
+    .cd-pod {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-tech);
+      border-radius: 18px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+    .cd-val {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .cd-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* شريط المعلومات السريع قبل البدء */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+    .meta-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .meta-box strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .meta-box span {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* شريط الامتحان العلوي الثابت (HUD) */
+    .exam-hud {
+      position: sticky;
+      top: 10px;
+      z-index: 600;
+      width: 100%;
+      max-width: 920px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      border-radius: 22px;
+      padding: 12px 18px;
+      box-shadow: var(--elevation-1);
+      margin-bottom: 16px;
+    }
+    body.dark-mode .exam-hud { border-color: var(--border-tech); }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff1f2;
+      color: #e11d48;
+      border: 1.5px solid #fecdd3;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 13.5px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border-soft);
+      border-radius: 50px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--neon-cyan), var(--neon-emerald));
+      border-radius: 50px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* أزرار التبديل بين وضع سؤال بسؤال ووضع الكل */
+    .mode-switch {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--violet));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+
+    /* أزرار التنقل بين الأسئلة */
+    .q-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .q-pill {
+      width: 36px; height: 36px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .q-pill.answered {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #047857;
+    }
+    .q-pill.current {
+      background: linear-gradient(135deg, var(--primary), var(--violet));
+      border-color: transparent;
+      color: #fff;
+      transform: scale(1.08);
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.35);
+    }
+
+    /* كارت السؤال */
+    .q-card {
+      position: relative;
+      background: var(--surface-solid);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--elevation-1);
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+      animation: portalAscend 0.35s ease backwards;
+    }
+    .q-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(79, 70, 229, 0.08), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .q-card:hover::before { opacity: 1; }
+    .q-card:hover { border-color: rgba(99, 102, 241, 0.45); }
+
+    .q-num-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(79, 70, 229, 0.1);
+      color: var(--primary);
+      padding: 3px 12px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .q-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .q-title img { max-width: 100%; border-radius: 12px; margin-top: 8px; }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 15px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-sub);
+      transition: all 0.22s ease;
+    }
+    .opt-label:hover {
+      border-color: rgba(99, 102, 241, 0.55);
+      transform: translateX(-4px);
+    }
+    .opt-label:has(input:checked) {
+      border-color: var(--primary);
+      background: rgba(79, 70, 229, 0.12);
+      color: var(--text-main);
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.14);
+      transform: translateX(-5px);
+    }
+    .opt-label input[type="radio"] {
+      accent-color: var(--primary);
+      width: 19px; height: 19px;
+      flex-shrink: 0;
+    }
+
+    /* حلقة النتيجة الدائرية */
+    .score-ring-wrap {
+      position: relative;
+      width: 148px; height: 148px;
+      margin: 18px auto 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .score-ring-wrap svg { transform: rotate(-90deg); }
+    .score-ring-center {
+      position: absolute;
+      text-align: center;
+    }
+    .score-ring-center .pct {
+      display: block;
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .score-ring-center .frac {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      direction: ltr;
+    }
+
+    /* مراجعة الإجابات */
+    .review-list {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1.5px dashed var(--border-soft);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      text-align: right;
+    }
+    .review-item {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-soft);
+    }
+    .review-item.correct { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.45); border-right: 5px solid #10b981; }
+    .review-item.wrong { background: rgba(244, 63, 94, 0.09); border-color: rgba(244, 63, 94, 0.45); border-right: 5px solid #f43f5e; }
+    .review-item.essay { background: rgba(59, 130, 246, 0.09); border-color: rgba(59, 130, 246, 0.45); border-right: 5px solid #3b82f6; }
+
+    /* أزرار التنقل أسفل السؤال */
+    .step-nav {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* حماية ومراقبة */
+    .anti-cheat-shield {
+      -webkit-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    @media print { body { display: none !important; } }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 50px;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: none;
+      z-index: 999999;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.3);
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .stage-card { padding: 26px 18px 22px; border-radius: 24px; }
+      .title-lg { font-size: 20px; }
+      .cd-val { font-size: 21px; }
+      .q-card { padding: 18px 15px; border-radius: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cyber-backdrop">
+    <div class="cyber-grid-lines"></div>
+    <div class="holo-orb one"></div>
+    <div class="holo-orb two"></div>
+  </div>
+
+  <div class="shell">
+    <!-- الهيدر -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon"><i class="bx bx-qr-scan"></i></div>
+        <div>
+          <div class="brand-title">M&amp;H Direct Exam</div>
+          <div class="brand-sub"><span class="live-dot"></span> دخول مباشر آمن</div>
+        </div>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()" title="الوضع الليلي / النهاري">
+        <i class="bx bx-moon"></i>
+      </button>
+    </header>
+
+    <!-- 1. شاشة التحميل -->
+    <section id="viewLoading" class="stage-card">
+      <div class="orbital-emblem">
+        <div class="orbital-ring"></div>
+        <div class="orbital-core"><i class="bx bx-loader-alt bx-spin"></i></div>
+      </div>
+      <h2 class="title-lg">جاري تجهيز الامتحان...</h2>
+      <p class="subtitle">نتحقق من الكود والوقت الحقيقي من السيرفر</p>
+    </section>
+
+    <!-- 2. شاشة إدخال الكود يدوياً (لو فتح الصفحة بدون ?code=) -->
+    <section id="viewManualCode" class="stage-card hidden">
+      <div class="orbital-emblem">
+        <div class="orbital-ring"></div>
+        <div class="orbital-core"><i class="bx bx-key"></i></div>
+      </div>
+      <div class="badge-chip"><i class="bx bx-bolt-circle"></i> دخول فوري بدون حساب</div>
+      <h2 class="title-lg">أدخل كود الامتحان</h2>
+      <p class="subtitle">امسح الـ QR Code بكاميرا هاتفك أو اكتب كود الامتحان الذي أرسله معلمك هنا.</p>
+      <div class="field">
+        <label for="manualCodeInput">كود الامتحان</label>
+        <input id="manualCodeInput" class="input" type="text" placeholder="مثال: AB12C" style="text-align:center; letter-spacing:3px; text-transform:uppercase; font-size:18px;" />
+      </div>
+      <button type="button" class="btn" onclick="openManualExamCode()">
+        <i class="bx bx-right-arrow-circle"></i> فتح الامتحان الآن
+      </button>
+    </section>
+
+    <!-- 3. شاشة خطأ / مغلق / منتهي / تم التسليم -->
+    <section id="viewStatus" class="stage-card hidden">
+      <div class="orbital-emblem">
+        <div class="orbital-ring"></div>
+        <div class="orbital-core" id="statusIconWrap"><i class="bx bx-info-circle" id="statusIcon"></i></div>
+      </div>
+      <h2 class="title-lg" id="statusTitle">تنبيه</h2>
+      <p class="subtitle" id="statusMsg"></p>
+      <button type="button" class="btn btn-soft" onclick="location.href = location.pathname">
+        <i class="bx bx-refresh"></i> إدخال كود امتحان آخر
+      </button>
+    </section>
+
+    <!-- 4. شاشة الانتظار للامتحان المجدول (لم يبدأ بعد) -->
+    <section id="viewScheduled" class="stage-card hidden">
+      <div class="orbital-emblem">
+        <div class="orbital-ring"></div>
+        <div class="orbital-core" style="background: linear-gradient(135deg, #7c3aed, #a855f7);"><i class="bx bx-calendar-event"></i></div>
+      </div>
+      <div class="badge-chip" style="background: rgba(124,58,237,0.12); color:#7c3aed; border-color: rgba(124,58,237,0.28);">
+        <i class="bx bx-time-five"></i> امتحان مجدول — قريباً
+      </div>
+      <h2 class="title-lg" id="schedExamTitle">امتحان قادم</h2>
+      <p class="subtitle" id="schedSubtitle">سيبدأ الامتحان تلقائياً فور انتهاء العدّ التنازلي.</p>
+      <div class="countdown-grid">
+        <div class="cd-pod"><div class="cd-val" id="cdDays">00</div><div class="cd-lbl">يوم</div></div>
+        <div class="cd-pod"><div class="cd-val" id="cdHours">00</div><div class="cd-lbl">ساعة</div></div>
+        <div class="cd-pod"><div class="cd-val" id="cdMins">00</div><div class="cd-lbl">دقيقة</div></div>
+        <div class="cd-pod"><div class="cd-val" id="cdSecs" style="color: var(--neon-cyan);">00</div><div class="cd-lbl">ثانية</div></div>
+      </div>
+      <p style="font-size:12.5px; color: var(--text-muted); font-weight:700; margin:0;" id="schedTimesText"></p>
+    </section>
+
+    <!-- 5. شاشة الترحيب وتسجيل اسم الطالب -->
+    <section id="viewWelcome" class="stage-card hidden">
+      <div class="orbital-emblem">
+        <div class="orbital-ring"></div>
+        <div class="orbital-core"><i class="bx bxs-graduation"></i></div>
+      </div>
+      <div class="badge-chip"><i class="bx bx-shield-quarter"></i> امتحان مباشر محمي</div>
+      <h1 class="title-lg" id="welcomeTitle">عنوان الامتحان</h1>
+      <p class="subtitle" id="welcomeSub">سجّل بياناتك وابدأ الحل مباشرة بدون الحاجة لتسجيل الدخول.</p>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <strong id="metaQCount">0</strong>
+          <span>عدد الأسئلة</span>
+        </div>
+        <div class="meta-box">
+          <strong id="metaEndShort" style="font-size:13.5px;">مفتوح</strong>
+          <span>موعد الإغلاق</span>
+        </div>
+        <div class="meta-box">
+          <strong id="metaResultMode" style="font-size:13.5px;">فورية</strong>
+          <span>حالة النتيجة</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="studentNameInput">اسم الطالب بالكامل *</label>
+        <input id="studentNameInput" class="input" type="text" placeholder="اكتب اسمك الثلاثي هنا..." />
+      </div>
+      <div class="field">
+        <label for="studentCodeInput">رقم الجلوس أو رقم الهاتف <span style="color:var(--text-muted); font-weight:600;">(اختياري)</span></label>
+        <input id="studentCodeInput" class="input" type="text" placeholder="مثال: 01012345678 أو رقم الجلوس" />
+      </div>
+
+      <div style="background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); color: #b45309; padding: 10px 14px; border-radius: 14px; font-size: 12.5px; font-weight: 800; margin-bottom: 16px; text-align: right; line-height: 1.6;">
+        <i class="bx bx-shield-alt-2"></i> يعمل نظام المراقبة تلقائياً أثناء الامتحان: يُرجى عدم مغادرة الصفحة أو استخدام النسخ (3 تحذيرات وتُسحب الورقة تلقائياً).
+      </div>
+
+      <button type="button" class="btn btn-emerald" onclick="startDirectExam()">
+        <i class="bx bx-rocket"></i> ابدأ الامتحان الآن
+      </button>
+    </section>
+
+    <!-- 6. شاشة حل الامتحان (HUD + سؤال بسؤال / الكل) -->
+    <div id="viewExam" class="hidden" style="width:100%; max-width:920px; display:flex; flex-direction:column; align-items:center;">
+      <div class="exam-hud">
+        <div class="hud-row">
+          <div>
+            <div style="font-size:16px; font-weight:900; color:var(--text-main);" id="hudTitle">الامتحان</div>
+            <div style="font-size:12px; font-weight:700; color:var(--text-muted);" id="hudStudent"></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="timer-pill" id="hudTimer" style="display:none;"><i class="bx bx-time-five"></i> <span id="hudTimerText">--:--</span></span>
+            <span class="badge-chip" style="margin:0;" id="hudProgressPill">تم حل: 0 / 0</span>
+            <div class="mode-switch">
+              <button type="button" class="mode-btn active" id="modeStepBtn" onclick="setDisplayMode('step')">سؤال بسؤال</button>
+              <button type="button" class="mode-btn" id="modeAllBtn" onclick="setDisplayMode('all')">الكل</button>
+            </div>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="hudProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="stage-card wide" style="padding: 20px 18px;">
+        <div class="q-pills" id="questionPills"></div>
+        <div id="questionsWrap"></div>
+
+        <div class="step-nav" id="stepNavBar">
+          <button type="button" class="btn btn-soft btn-sm" id="prevQBtn" onclick="goQuestion(-1)">
+            <i class="bx bx-right-arrow-alt"></i> السابق
+          </button>
+          <span id="stepCounter" style="font-size:13px; font-weight:800; color:var(--text-muted);"></span>
+          <button type="button" class="btn btn-sm" id="nextQBtn" onclick="goQuestion(1)">
+            التالي <i class="bx bx-left-arrow-alt"></i>
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-emerald" id="submitExamBtn" onclick="submitDirectExam(false)" style="margin-top: 18px;">
+          <i class="bx bx-check-shield"></i> تسليم وإنهاء الامتحان
+        </button>
+      </div>
+    </div>
+
+    <!-- 7. شاشة النتيجة والمراجعة -->
+    <section id="viewResult" class="stage-card wide hidden" style="max-width: 720px; text-align:center;">
+      <div id="resultContent"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    // إضاءة تفاعلية تتبع حركة الماوس/اللمس على كروت الأسئلة
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target.closest('.q-card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+
+    // إعدادات الوضع الليلي/النهاري
+    if (localStorage.getItem('mh_direct_theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+      document.querySelector('#themeToggleBtn i').className = 'bx bx-sun';
+    }
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem('mh_direct_theme', isDark ? 'dark' : 'light');
+      document.querySelector('#themeToggleBtn i').className = isDark ? 'bx bx-sun' : 'bx bx-moon';
+    }
+
+    // إعدادات Firebase (مطابقة لمنصة M&H Pro)
+    const firebaseConfig = {
+      apiKey: "AIzaSyDAbNo9AHi73rTNogXHpKk9MDp8HpY16Mw",
+      authDomain: "elalfey-app.firebaseapp.com",
+      projectId: "elalfey-app",
+      storageBucket: "elalfey-app.firebasestorage.app",
+      messagingSenderId: "676659616653",
+      appId: "1:676659616653:web:6a6e3ef338cc9a0e8bfbc4"
+    };
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // معرّف فريد للجهاز لمنع تكرار التسليم لنفس الجهاز
+    function getDeviceId() {
+      let id = localStorage.getItem('mh_qr_device_id');
+      if (!id) {
+        const match = document.cookie.match(/(^| )mh_qr_device_id=([^;]+)/);
+        if (match) {
+          id = match[2];
+        } else {
+          id = 'QR_' + Date.now().toString(36).toUpperCase() + '_' + Math.random().toString(36).substring(2, 8).toUpperCase();
+          document.cookie = `mh_qr_device_id=${id}; max-age=31536000; path=/`;
+        }
+        localStorage.setItem('mh_qr_device_id', id);
+      }
+      return id;
+    }
+
+    const deviceId = getDeviceId();
+    let examCode = '';
+    let examData = null;
+    let realQuestions = [];
+    let studentAnswers = {};
+    let studentName = '';
+    let studentCode = '';
+    let currentIndex = 0;
+    let displayMode = 'step'; // 'step' | 'all'
+    let isExamActive = false;
+    let cheatWarnings = 0;
+    let examTimerInterval = null;
+    let schedInterval = null;
+
+    // 🚀 محرك الوقت الفولاذي (Zero Trust Monotonic Time Engine)
+    let trustedAnchorServerTime = 0;
+    let trustedAnchorPerfTime = 0;
+
+    function getCurrentTrustedTime() {
+      return trustedAnchorServerTime
+        ? trustedAnchorServerTime + (performance.now() - trustedAnchorPerfTime)
+        : Date.now();
+    }
+
+    async function getTrueTime() {
+      let localTime = Date.now();
+      let lastTrustedTime = parseInt(localStorage.getItem('mh_trusted_time')) || 0;
+      let realTime = null;
+
+      if (navigator.onLine) {
+        try {
+          const r0 = await fetch(window.location.origin + '/?bypass=' + Math.random(), { method: 'HEAD', cache: 'no-store' });
+          const dateHeader = r0.headers.get('Date');
+          if (dateHeader) realTime = new Date(dateHeader).getTime();
+        } catch (e0) {}
+
+        if (!realTime) {
+          try {
+            const r1 = await fetch('https://timeapi.io/api/Time/current/zone?timeZone=UTC', { cache: 'no-store' });
+            const d1 = await r1.json();
+            realTime = new Date(d1.dateTime).getTime();
+          } catch (e1) {
+            try {
+              const r2 = await fetch('https://worldtimeapi.org/api/timezone/Etc/UTC', { cache: 'no-store' });
+              const d2 = await r2.json();
+              realTime = new Date(d2.utc_datetime).getTime();
+            } catch (e2) {}
+          }
+        }
+      }
+
+      if (realTime) {
+        localStorage.setItem('mh_trusted_time', realTime);
+        trustedAnchorServerTime = realTime;
+        trustedAnchorPerfTime = performance.now();
+        return { time: realTime, valid: true };
+      }
+
+      if (lastTrustedTime > 0 && localTime < (lastTrustedTime - 60000)) {
+        return { time: localTime, valid: false, msg: '⛔ تم اكتشاف تلاعب في تاريخ الجهاز! يرجى ضبط الوقت الحقيقي ثم إعادة فتح الرابط.' };
+      }
+
+      if (!trustedAnchorServerTime) {
+        trustedAnchorServerTime = localTime;
+        trustedAnchorPerfTime = performance.now();
+      }
+      return { time: localTime, valid: true };
+    }
+
+    // دوال التصحيح الذكية (مطابقة لمنصة الطالب الجديدة)
+    function normalizeAnswerValue(q, val) {
+      if (val === undefined || val === null) return '';
+      let s = String(val).trim();
+      if (!s || s === 'بدون إجابة') return '';
+
+      if (q.type === 'tf_inline') {
+        const lower = s.toLowerCase();
+        if (['ص', 'صح', 'صواب', 'true', '1', '✓', '✔'].includes(lower)) return 'ص';
+        if (['خ', 'خطأ', 'خطا', 'غلط', 'false', '0', '✗', '✖'].includes(lower)) return 'خ';
+        return lower;
+      }
+
+      if (q.type === 'mcq') {
+        let clean = s.replace(/[()\[\]\-\.]/g, '').trim().toLowerCase();
+        clean = clean.replace(/[أإآ]/g, 'ا');
+        return clean;
+      }
+
+      return s.toLowerCase();
+    }
+
+    function isStudentAnswerCorrect(q, userAns) {
+      const normUser = normalizeAnswerValue(q, userAns);
+      const normCorrect = normalizeAnswerValue(q, q.ans);
+      if (!normUser || !normCorrect) return false;
+      if (normUser === normCorrect) return true;
+
+      if (q.type === 'mcq' && Array.isArray(q.options)) {
+        const matchedOpt = q.options.find(o => normalizeAnswerValue(q, o.l) === normUser);
+        if (matchedOpt && normalizeAnswerValue(q, matchedOpt.t) === normCorrect) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function showToast(msg, type = 'info') {
+      const t = document.getElementById('toastMsg');
+      t.innerText = msg;
+      t.style.background = type === 'error' ? '#e11d48' : type === 'success' ? '#059669' : '#4f46e5';
+      t.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600);
+    }
+
+    function showView(viewId) {
+      ['viewLoading', 'viewManualCode', 'viewStatus', 'viewScheduled', 'viewWelcome', 'viewExam', 'viewResult']
+        .forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById(viewId).classList.remove('hidden');
+    }
+
+    function showStatus(title, msg, iconClass = 'bx-info-circle', grad = 'linear-gradient(135deg, #f43f5e, #e11d48)') {
+      document.getElementById('statusTitle').innerText = title;
+      document.getElementById('statusMsg').innerText = msg;
+      document.getElementById('statusIcon').className = 'bx ' + iconClass;
+      document.getElementById('statusIconWrap').style.background = grad;
+      showView('viewStatus');
+    }
+
+    function openManualExamCode() {
+      const c = document.getElementById('manualCodeInput').value.trim().toUpperCase();
+      if (!c) return showToast('يرجى إدخال كود الامتحان أولاً', 'error');
+      location.href = `${location.pathname}?code=${encodeURIComponent(c)}`;
+    }
+
+    document.getElementById('manualCodeInput')?.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') openManualExamCode();
+    });
+
+    // تحميل الامتحان من الرابط
+    async function boot() {
+      const params = new URLSearchParams(location.search);
+      examCode = (params.get('code') || '').trim().toUpperCase();
+      if (!examCode) {
+        showView('viewManualCode');
+        return;
+      }
+
+      try {
+        const [docSnap, timeData] = await Promise.all([
+          db.collection('online_exams').doc(examCode).get(),
+          getTrueTime()
+        ]);
+
+        if (!timeData.valid) {
+          showStatus('خطأ في الوقت', timeData.msg, 'bx-time-five');
+          return;
+        }
+
+        if (!docSnap.exists) {
+          showStatus('الامتحان غير موجود', `الكود (${examCode}) غير صحيح أو تم حذف الامتحان.`, 'bx-error-circle');
+          return;
+        }
+
+        examData = docSnap.data();
+        if (!examData.active) {
+          showStatus('الامتحان مغلق', 'قام المعلم بإغلاق هذا الامتحان مؤقتاً.', 'bx-lock-alt');
+          return;
+        }
+
+        // منع فتح الامتحانات المخصصة للكود فقط عبر exam.html إلا لو كان qr أو both (احترام اختيار المدرس)
+        const accessMode = examData.accessMode || 'code';
+        if (accessMode === 'code') {
+          showStatus('الدخول عبر منصة الطالب فقط', 'هذا الامتحان مخصص للدخول من داخل بوابة الطالب فقط.', 'bx-shield-x', 'linear-gradient(135deg, #f59e0b, #d97706)');
+          return;
+        }
+
+        // فحص إذا كان هذا الجهاز قد سلّم بالفعل
+        try {
+          const prevRes = await db.collection('online_exams').doc(examCode).collection('results').doc(deviceId).get();
+          if (prevRes.exists) {
+            const p = prevRes.data();
+            const msg = examData.showResults
+              ? `تم التسليم سابقاً باسم (${p.studentName || 'طالب'}) — نتيجتك: ${p.score} / ${p.total}`
+              : `تم تسليم الامتحان سابقاً باسم (${p.studentName || 'طالب'}) بنجاح.`;
+            showStatus('لقد أتممت هذا الامتحان بالفعل', msg, 'bx-check-double', 'linear-gradient(135deg, #10b981, #059669)');
+            return;
+          }
+        } catch (e) {}
+
+        const now = getCurrentTrustedTime();
+
+        // فحص إذا كان الامتحان مجدولاً ولم يبدأ بعد
+        if (examData.startTime && now < examData.startTime) {
+          startScheduledCountdown(examData);
+          return;
+        }
+
+        // فحص إذا كان الامتحان منتهياً
+        if (examData.endTime && now > examData.endTime) {
+          const endStr = new Date(examData.endTime).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' });
+          showStatus('انتهى وقت الامتحان', `لقد أُغلق هذا الامتحان في: ${endStr}`, 'bx-time-five');
+          return;
+        }
+
+        // تجهيز الأسئلة وعرض شاشة الترحيب
+        realQuestions = (examData.questions || []).filter(q => q.type !== 'heading');
+        document.getElementById('welcomeTitle').innerText = examData.title || 'امتحان إلكتروني';
+        document.getElementById('metaQCount').innerText = realQuestions.length;
+        document.getElementById('metaEndShort').innerText = examData.endTime
+          ? new Date(examData.endTime).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' })
+          : 'مفتوح';
+        document.getElementById('metaResultMode').innerText = examData.showResults ? 'فورية مع مراجعة' : 'مخفية';
+
+        showView('viewWelcome');
+      } catch (err) {
+        showStatus('تعذّر التحميل', 'حدث خطأ أثناء الاتصال بالخادم: ' + err.message, 'bx-wifi-off');
+      }
+    }
+
+    // عدّ تنازلي للامتحان المجدول (Monotonic Trusted Clock)
+    function startScheduledCountdown(data) {
+      document.getElementById('schedExamTitle').innerText = data.title || 'امتحان مجدول';
+      const startStr = new Date(data.startTime).toLocaleString('ar-EG', { dateStyle: 'full', timeStyle: 'short' });
+      const endStr = data.endTime ? new Date(data.endTime).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) : 'مفتوح';
+      document.getElementById('schedTimesText').innerText = `🚀 يبدأ: ${startStr}  |  ⏰ ينتهي: ${endStr}`;
+      showView('viewScheduled');
+
+      const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+      const tick = () => {
+        const diff = data.startTime - getCurrentTrustedTime();
+        if (diff <= 0) {
+          clearInterval(schedInterval);
+          boot();
+          return;
+        }
+        const totalSec = Math.floor(diff / 1000);
+        document.getElementById('cdDays').innerText = pad(Math.floor(totalSec / 86400));
+        document.getElementById('cdHours').innerText = pad(Math.floor((totalSec % 86400) / 3600));
+        document.getElementById('cdMins').innerText = pad(Math.floor((totalSec % 3600) / 60));
+        document.getElementById('cdSecs').innerText = pad(totalSec % 60);
+      };
+      tick();
+      schedInterval = setInterval(tick, 1000);
+    }
+
+    // بدء حل الامتحان
+    function startDirectExam() {
+      studentName = document.getElementById('studentNameInput').value.trim();
+      studentCode = document.getElementById('studentCodeInput').value.trim();
+      if (studentName.length < 3) {
+        showToast('يرجى كتابة اسمك بالكامل (3 أحرف على الأقل)', 'error');
+        document.getElementById('studentNameInput').focus();
+        return;
+      }
+
+      if (examData.endTime && getCurrentTrustedTime() > examData.endTime) {
+        showStatus('انتهى وقت الامتحان', 'للأسف انتهى الوقت المحدد لهذا الامتحان.', 'bx-time-five');
+        return;
+      }
+
+      studentAnswers = {};
+      currentIndex = 0;
+      displayMode = 'step';
+
+      document.getElementById('hudTitle').innerText = examData.title || 'امتحان إلكتروني';
+      document.getElementById('hudStudent').innerText = studentCode ? `${studentName} • ${studentCode}` : studentName;
+
+      showView('viewExam');
+      activateAntiCheat();
+      renderExamView();
+
+      if (examData.endTime) startExamTimer(examData.endTime);
+    }
+
+    // مؤقت الامتحان
+    function startExamTimer(endTimeMs) {
+      const pill = document.getElementById('hudTimer');
+      const txt = document.getElementById('hudTimerText');
+      pill.style.display = 'inline-flex';
+
+      const pad = (n) => String(n).padStart(2, '0');
+      const tick = () => {
+        const diff = endTimeMs - getCurrentTrustedTime();
+        if (diff <= 0) {
+          clearInterval(examTimerInterval);
+          txt.innerText = 'انتهى!';
+          alert('انتهى وقت الامتحان! سيتم تسليم إجاباتك الحالية تلقائياً.');
+          submitDirectExam(true);
+          return;
+        }
+        const totalSec = Math.floor(diff / 1000);
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        txt.innerText = h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+      };
+      tick();
+      examTimerInterval = setInterval(tick, 1000);
+    }
+
+    // التبديل بين وضع سؤال بسؤال / الكل
+    function setDisplayMode(mode) {
+      displayMode = mode;
+      document.getElementById('modeStepBtn').classList.toggle('active', mode === 'step');
+      document.getElementById('modeAllBtn').classList.toggle('active', mode === 'all');
+      renderExamView();
+    }
+
+    function goQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < realQuestions.length) {
+        currentIndex = next;
+        renderExamView();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentIndex = idx;
+      if (displayMode !== 'step') {
+        const card = document.getElementById(`q-card-${idx}`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        renderExamView();
+      }
+    }
+
+    function recordAnswer(idx, value) {
+      studentAnswers[`q_${idx}`] = value;
+      updateHudProgress();
+      renderPills();
+    }
+
+    function updateHudProgress() {
+      let answered = 0;
+      for (let i = 0; i < realQuestions.length; i++) {
+        const v = studentAnswers[`q_${i}`];
+        if (v !== undefined && String(v).trim() !== '') answered++;
+      }
+      document.getElementById('hudProgressPill').innerText = `تم حل: ${answered} / ${realQuestions.length}`;
+      const pct = realQuestions.length > 0 ? Math.round((answered / realQuestions.length) * 100) : 0;
+      document.getElementById('hudProgressFill').style.width = `${pct}%`;
+    }
+
+    function renderPills() {
+      const wrap = document.getElementById('questionPills');
+      wrap.innerHTML = realQuestions.map((_, i) => {
+        const ans = studentAnswers[`q_${i}`];
+        const isAns = ans !== undefined && String(ans).trim() !== '';
+        const isCur = displayMode === 'step' && i === currentIndex;
+        return `<button type="button" class="q-pill ${isAns ? 'answered' : ''} ${isCur ? 'current' : ''}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function buildQuestionCardHTML(q, idx) {
+      const saved = studentAnswers[`q_${idx}`] || '';
+      const qText = (q.text || '').replace(/\n/g, '<br>').replace(/
+/g, '<br>');
+      let body = '';
+
+      if (q.type === 'mcq' && Array.isArray(q.options)) {
+        body = q.options.map(opt => {
+          const checked = String(saved) === String(opt.l) ? 'checked' : '';
+          const escVal = String(opt.l).replace(/'/g, "\'");
+          return `<label class="opt-label">
+            <input type="radio" name="q_${idx}" value="${opt.l}" ${checked} onchange="recordAnswer(${idx}, '${escVal}')" />
+            <span>(${opt.l}) ${opt.t}</span>
+          </label>`;
+        }).join('');
+      } else if (q.type === 'tf_inline') {
+        body = `
+          <label class="opt-label">
+            <input type="radio" name="q_${idx}" value="ص" ${saved === 'ص' ? 'checked' : ''} onchange="recordAnswer(${idx}, 'ص')" />
+            <span>صح</span>
+          </label>
+          <label class="opt-label">
+            <input type="radio" name="q_${idx}" value="خ" ${saved === 'خ' ? 'checked' : ''} onchange="recordAnswer(${idx}, 'خ')" />
+            <span>خطأ</span>
+          </label>`;
+      } else {
+        body = `<textarea class="input" rows="4" placeholder="اكتب إجابتك هنا..." oninput="recordAnswer(${idx}, this.value)">${saved}</textarea>`;
+      }
+
+      return `<div class="q-card" id="q-card-${idx}">
+        <div class="q-num-badge">سؤال ${idx + 1} من ${realQuestions.length}</div>
+        <div class="q-title">${qText}</div>
+        ${body}
+      </div>`;
+    }
+
+    function renderExamView() {
+      const wrap = document.getElementById('questionsWrap');
+      const stepNav = document.getElementById('stepNavBar');
+
+      if (displayMode === 'step') {
+        wrap.innerHTML = buildQuestionCardHTML(realQuestions[currentIndex], currentIndex);
+        stepNav.style.display = 'flex';
+        document.getElementById('prevQBtn').disabled = currentIndex === 0;
+        document.getElementById('nextQBtn').disabled = currentIndex === realQuestions.length - 1;
+        document.getElementById('stepCounter').innerText = `السؤال ${currentIndex + 1} من ${realQuestions.length}`;
+      } else {
+        wrap.innerHTML = realQuestions.map((q, i) => buildQuestionCardHTML(q, i)).join('');
+        stepNav.style.display = 'none';
+      }
+
+      renderPills();
+      updateHudProgress();
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([wrap]).catch(() => {});
+      }
+    }
+
+    // بناء نموذج المراجعة
+    function buildReviewHTML(items) {
+      return items.map(item => {
+        const getOptText = (val) => {
+          if (item.type === 'tf_inline') {
+            const norm = normalizeAnswerValue(item, val);
+            if (norm === 'ص') return 'صح';
+            if (norm === 'خ') return 'خطأ';
+            return val;
+          }
+          if (item.type === 'mcq' && item.options) {
+            const found = item.options.find(o => normalizeAnswerValue(item, o.l) === normalizeAnswerValue(item, val));
+            return found ? `(${found.l}) ${found.t}` : val;
+          }
+          return val;
+        };
+
+        const qText = (item.text || '').replace(/\n/g, '<br>').replace(/
+/g, '<br>');
+
+        if (item.type === 'essay') {
+          return `<div class="review-item essay">
+            <div style="font-weight:800; margin-bottom:6px;">${item.num}. ${qText}</div>
+            <div style="font-size:13.5px; color:#2563eb; font-weight:700;">✍️ إجابتك: ${item.userAns || 'لم تتم الإجابة'}</div>
+            <div style="font-size:12px; color:#3b82f6; margin-top:4px;">ℹ️ سؤال مقالي (يُصحح بواسطة المعلم)</div>
+          </div>`;
+        }
+
+        const cls = item.isCorrect ? 'correct' : 'wrong';
+        const badge = item.isCorrect
+          ? `<span style="color:#059669; font-weight:900; font-size:13px;">✅ صحيحة</span>`
+          : `<span style="color:#e11d48; font-weight:900; font-size:13px;">❌ خاطئة</span>`;
+
+        return `<div class="review-item ${cls}">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+            <div style="font-weight:800; line-height:1.6;">${item.num}. ${qText}</div>
+            <div style="flex-shrink:0;">${badge}</div>
+          </div>
+          <div style="font-size:13.5px; font-weight:700; color:${item.isCorrect ? '#047857' : '#be123c'};">إجابتك: ${getOptText(item.userAns)}</div>
+          ${!item.isCorrect ? `<div style="font-size:13.5px; font-weight:800; color:#047857; margin-top:4px;">✔️ الإجابة الصحيحة: ${getOptText(item.correctAns)}</div>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    // تسليم الامتحان وحفظه في Firestore
+    async function submitDirectExam(isAuto = false) {
+      if (!isExamActive && !isAuto) return;
+      if (!isAuto) {
+        const ok = confirm('هل أنت متأكد من تسليم إجاباتك؟ لن يمكنك التعديل بعد التسليم.');
+        if (!ok) return;
+      }
+
+      deactivateAntiCheat();
+      if (examTimerInterval) clearInterval(examTimerInterval);
+
+      const finalAnswers = {};
+      let correctCount = 0;
+      let totalAuto = 0;
+      const reviewItems = [];
+
+      realQuestions.forEach((q, idx) => {
+        const uAns = (studentAnswers[`q_${idx}`] !== undefined && String(studentAnswers[`q_${idx}`]).trim() !== '')
+          ? String(studentAnswers[`q_${idx}`]).trim()
+          : 'بدون إجابة';
+        finalAnswers[`q_${idx}`] = uAns;
+
+        let isCorrect = false;
+        if (q.type === 'mcq' || q.type === 'tf_inline') {
+          totalAuto++;
+          if (isStudentAnswerCorrect(q, uAns)) {
+            correctCount++;
+            isCorrect = true;
+          }
+        }
+        if (examData.showResults) {
+          reviewItems.push({
+            num: idx + 1,
+            text: q.text,
+            type: q.type,
+            options: q.options || [],
+            userAns: uAns,
+            correctAns: q.ans || '',
+            isCorrect
+          });
+        }
+      });
+
+      const resContent = document.getElementById('resultContent');
+      resContent.innerHTML = `<div class="orbital-emblem"><div class="orbital-ring"></div><div class="orbital-core"><i class="bx bx-loader-alt bx-spin"></i></div></div>
+        <h2 class="title-lg">جاري إرسال وتصحيح إجاباتك...</h2>`;
+      showView('viewResult');
+
+      try {
+        await db.collection('online_exams').doc(examCode).collection('results').doc(deviceId).set({
+          studentIdentifier: studentCode || studentName,
+          studentName: studentName,
+          score: correctCount,
+          total: totalAuto,
+          answers: finalAnswers,
+          accessMode: 'qr',
+          submittedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        if (examData.showResults) {
+          const pct = totalAuto > 0 ? Math.round((correctCount / totalAuto) * 100) : 0;
+          const color = pct >= 85 ? '#10b981' : pct >= 50 ? '#4f46e5' : '#f43f5e';
+          const feedback = pct >= 85 ? 'أداء أسطوري وممتاز! 🌟' : pct >= 50 ? 'أحسنت! اجتزت الامتحان بنجاح 👍' : 'مجهود طيب، راجع الإجابات وحاول مرة أخرى 📚';
+          const circ = 2 * Math.PI * 60;
+          const targetOffset = circ - (circ * pct) / 100;
+
+          resContent.innerHTML = `
+            <div class="badge-chip" style="background:rgba(16,185,129,0.12); color:#059669; border-color:rgba(16,185,129,0.3);">
+              <i class="bx bx-check-double"></i> تم التسليم بنجاح
+            </div>
+            <h2 class="title-lg">${studentName}</h2>
+            <p class="subtitle" style="margin-bottom:4px;">${examData.title || ''}</p>
+            <div class="score-ring-wrap">
+              <svg width="148" height="148" viewBox="0 0 148 148">
+                <circle cx="74" cy="74" r="60" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="11"></circle>
+                <circle id="scoreRingArc" cx="74" cy="74" r="60" fill="none" stroke="${color}" stroke-width="11" stroke-linecap="round"
+                  stroke-dasharray="${circ}" stroke-dashoffset="${circ}" style="transition: stroke-dashoffset 1s cubic-bezier(0.22,1,0.36,1);"></circle>
+              </svg>
+              <div class="score-ring-center">
+                <span class="pct" style="color:${color};">${pct}%</span>
+                <span class="frac">${correctCount} / ${totalAuto}</span>
+              </div>
+            </div>
+            <p style="font-size:16px; font-weight:900; color:${color}; margin:0 0 18px;">${feedback}</p>
+            <button type="button" class="btn btn-soft" onclick="const rl = document.getElementById('reviewList'); rl.style.display = rl.style.display === 'flex' ? 'none' : 'flex';">
+              <i class="bx bx-list-check"></i> مراجعة إجاباتي بالتفصيل
+            </button>
+            <div class="review-list" id="reviewList">${buildReviewHTML(reviewItems)}</div>
+          `;
+          setTimeout(() => {
+            const arc = document.getElementById('scoreRingArc');
+            if (arc) arc.style.strokeDashoffset = targetOffset;
+          }, 80);
+          if (window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise([resContent]).catch(() => {});
+          }
+        } else {
+          resContent.innerHTML = `
+            <div class="orbital-emblem"><div class="orbital-ring"></div><div class="orbital-core" style="background:linear-gradient(135deg,#10b981,#059669);"><i class="bx bx-check-circle"></i></div></div>
+            <h2 class="title-lg">تم تسليم إجاباتك بنجاح!</h2>
+            <p class="subtitle">شكراً لك يا ${studentName}. تم حفظ إجاباتك وإرسالها لمعلمك بأمان، والنتيجة مخفية حالياً.</p>`;
+        }
+      } catch (err) {
+        resContent.innerHTML = `
+          <div class="orbital-emblem"><div class="orbital-ring"></div><div class="orbital-core" style="background:linear-gradient(135deg,#f43f5e,#e11d48);"><i class="bx bx-error-circle"></i></div></div>
+          <h2 class="title-lg" style="color:#e11d48;">تعذّر حفظ النتيجة</h2>
+          <p class="subtitle">${err.message}</p>
+          <button type="button" class="btn" onclick="submitDirectExam(true)"><i class="bx bx-refresh"></i> إعادة المحاولة</button>`;
+      }
+    }
+
+    // 🛡️ درع المراقبة ومنع الغش
+    function preventShortcuts(e) {
+      if (!isExamActive) return;
+      if (e.key === 'F12' ||
+         (e.ctrlKey && e.shiftKey && ['I','i','J','j','C','c'].includes(e.key)) ||
+         (e.ctrlKey && ['U','u','C','c','V','v','P','p','S','s'].includes(e.key))) {
+        e.preventDefault();
+        showToast('⚠️ غير مسموح باستخدام اختصارات لوحة المفاتيح!', 'error');
+      }
+    }
+    function preventContext(e) { if (isExamActive) e.preventDefault(); }
+    function handleVisibility() {
+      if (document.hidden && isExamActive) {
+        cheatWarnings++;
+        alert(`🚨 تحذير مراقبة!
+لقد غادرت صفحة الامتحان. التحذير رقم (${cheatWarnings} من 3).`);
+        if (cheatWarnings >= 3) {
+          alert('❌ تم سحب ورقة الامتحان بسبب مغادرة الصفحة بشكل متكرر.');
+          submitDirectExam(true);
+        }
+      }
+    }
+    function createWatermark() {
+      removeWatermark();
+      const label = `${studentName} • ${deviceId.slice(-5)}`;
+      const wm = document.createElement('div');
+      wm.id = 'cheatWatermark';
+      wm.style.cssText = 'position:fixed; inset:0; pointer-events:none; z-index:9999; display:flex; flex-wrap:wrap; overflow:hidden; opacity:0.055;';
+      for (let i = 0; i < 45; i++) {
+        const s = document.createElement('span');
+        s.innerText = label;
+        s.style.cssText = 'font-size:20px; font-weight:900; color:var(--text-main); transform:rotate(-28deg); margin:36px; white-space:nowrap;';
+        wm.appendChild(s);
+      }
+      document.body.appendChild(wm);
+    }
+    function removeWatermark() {
+      const old = document.getElementById('cheatWatermark');
+      if (old) old.remove();
+    }
+    function activateAntiCheat() {
+      isExamActive = true;
+      cheatWarnings = 0;
+      document.body.classList.add('anti-cheat-shield');
+      createWatermark();
+      document.addEventListener('contextmenu', preventContext);
+      document.addEventListener('keydown', preventShortcuts);
+      document.addEventListener('visibilitychange', handleVisibility);
+    }
+    function deactivateAntiCheat() {
+      isExamActive = false;
+      document.body.classList.remove('anti-cheat-shield');
+      removeWatermark();
+      document.removeEventListener('contextmenu', preventContext);
+      document.removeEventListener('keydown', preventShortcuts);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    }
+
+    boot();
+  </script>
+</body>
+</html>
